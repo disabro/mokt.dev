@@ -1,6 +1,6 @@
 # Mokt
 
-> A local MCP server and skill that let an AI coding agent capture a web page with its styles, fonts, images and interactive states, and recreate it in the user's project. Runs on the user's computer in its own Chrome window: no server, no account, no telemetry. Free for you and your team.
+> A local MCP server and skill that let an AI coding agent capture a live web page with its styles, fonts, images and interactive states, rebuild it in the user's project and check the rebuild against the original. Runs on the user's computer in its own Chrome window: no server, no account, no telemetry. Free for you and your team.
 
 Mokt is a plugin for Claude Code and Codex; a ChatGPT desktop plugin is coming soon. It needs Node.js 22 or newer and Google Chrome (macOS, Windows, Linux). Source and install guide: https://github.com/disabro/mokt
 
@@ -74,6 +74,7 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 - [Full reference for agents](https://mokt.dev/llms-full.txt)
 - [For AI agents: install in any client, workflows](https://mokt.dev/ai/)
 - [Docs page](https://mokt.dev/docs/)
+- [Benchmark: with and without Mokt, and against Playwright MCP](https://mokt.dev/benchmark/)
 - [Docs in Markdown](https://mokt.dev/docs.md)
 - [Privacy](https://mokt.dev/privacy/)
 - [Terms and licence](https://mokt.dev/terms/)

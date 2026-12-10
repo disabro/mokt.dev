@@ -66,7 +66,7 @@ First check after install: ask the agent "Open example.com with Mokt and show me
 - `extract` brings only the CSS the block uses, not the site's whole stylesheet.
 - `act` returns what changed after a step, not the whole page again; it waits for the effect itself, so no sleep-and-retry loops.
 - `run` keeps intermediate results out of the context: one call for many pages.
-- Measured on 11 public sites of different kinds (landing pages, SPAs, web components, shops, documentation, a heavy page), Claude Sonnet, three runs each: copying a page took 3.6× less time and 57% fewer tokens than the same agent with only its built-in tools (median across sites; a complete copy in 30 of 33 runs vs 16 of 33). No gain on simple documentation pages or on taking a single menu screenshot. On a video-player states task Playwright MCP was about 25% cheaper.
+- Measured on 11 public sites of different kinds (landing pages, SPAs, web components, shops, documentation, a heavy page), Claude Sonnet, three runs each: copying a page took 3.6× less time and 57% fewer tokens than the same agent with only its built-in tools (median across sites; a complete copy in 30 of 33 runs vs 16 of 33). No gain on simple documentation pages or on taking a single menu screenshot. On a video-player states task Playwright MCP was as cheap or cheaper. Full results: https://mokt.dev/benchmark/
 
 ## Report honestly
 

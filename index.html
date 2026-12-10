@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mokt — See it. Mokt it.</title>
-<meta name="description" content="Let your AI agent recreate web pages in your project, including styles, images and interactive states">
+<meta name="description" content="Let your AI agent capture a live web page with its styles and states, rebuild it in your project and check the rebuild against the original">
 <meta property="og:title" content="Mokt — See it. Mokt it.">
-<meta property="og:description" content="Let your AI agent recreate web pages in your project, including styles, images and interactive states">
+<meta property="og:description" content="Let your AI agent capture a live web page with its styles and states, rebuild it in your project and check the rebuild against the original">
 <meta property="og:image" content="https://mokt.dev/og/mokt-og.png">
 <meta property="og:url" content="https://mokt.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="msvalidate.01" content="A78DEFFFDF89C15284FEEFFE09B743BC">
 <link rel="canonical" href="https://mokt.dev/">
 <link rel="alternate" type="text/plain" title="Mokt for AI agents" href="https://mokt.dev/llms.txt">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mokt","url":"https://mokt.dev/","description":"A local MCP server and skill that let an AI coding agent capture a web page with its styles, fonts, images and interactive states, and recreate it in the user's project. No server, no account, no telemetry.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","softwareRequirements":"Node.js 22+, Google Chrome, Claude Code","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://github.com/disabro/mokt/blob/main/LICENSE","codeRepository":"https://github.com/disabro/mokt","image":"https://mokt.dev/og/mokt-og.png","author":{"@type":"Person","name":"Denis Zhelonkin","url":"https://www.linkedin.com/in/disabro"},"publisher":{"@type":"Organization","name":"IE Denis Zhelonkin","url":"https://mokt.dev/","email":"denism@kakao.com"}},{"@context":"https://schema.org","@type":"WebSite","name":"Mokt","url":"https://mokt.dev/","inLanguage":"en"}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mokt","url":"https://mokt.dev/","description":"A local MCP server and skill that let an AI coding agent capture a web page with its styles, fonts, images and interactive states, rebuild it in the user's project and check the rebuild against the original. No server, no account, no telemetry.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","softwareRequirements":"Node.js 22+, Google Chrome, Claude Code","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://github.com/disabro/mokt/blob/main/LICENSE","codeRepository":"https://github.com/disabro/mokt","image":"https://mokt.dev/og/mokt-og.png","author":{"@type":"Person","name":"Denis Zhelonkin","url":"https://www.linkedin.com/in/disabro"},"publisher":{"@type":"Organization","name":"IE Denis Zhelonkin","url":"https://mokt.dev/","email":"denism@kakao.com"}},{"@context":"https://schema.org","@type":"WebSite","name":"Mokt","url":"https://mokt.dev/","inLanguage":"en"}]</script>
 <link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="mokt-face.svg?v=4">
@@ -262,9 +262,9 @@ html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate 
   <div class="hero-in">
     <div class="hero-t">
       <h1><span class="sel">See it. <img class="h1-face" src="mokt-face.svg?v=4" alt="">Mokt it.<i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i><span class="seltag" aria-hidden="true">h1 · Newsreader</span></span></h1>
-      <p class="lede">Let your AI agent recreate web pages in your project, including styles, images and interactive states</p>
+      <p class="lede">Let your AI agent capture a live web page with its styles and states, rebuild it in your project and check the rebuild against the original</p>
       <div class="cta"><a class="cta-p" href="#start">Install Mokt</a><a class="cta-s" href="#uses">See what it does</a></div>
-      <p class="hero-trust">A local plugin for Claude Code.<br>Your agent <a href="#numbers">copies a page 3.6× faster with 57% fewer tokens</a> than without it, <a class="ht-m" href="#numbers">median of 11 sites</a></p>
+      <p class="hero-trust">A local plugin for Claude Code.<br>Your agent <a href="#numbers">copies a page 3.6× faster with 57% fewer tokens</a> than without it, <a class="ht-m" href="/benchmark/">median of 11 sites</a></p>
     </div>
     <ol class="flow" aria-label="How it works">
       <li class="s1">
@@ -277,7 +277,7 @@ html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate 
       </li>
       <li class="s3">
         <svg viewBox="0 0 48 36" aria-hidden="true"><circle cx="15.5" cy="9.5" r="7.5" fill="#d97757"/><rect x="25" y="2" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="19" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32.5 21.5v10M27.5 26.5h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        <span class="t">It rebuilds them in your&nbsp;project</span>
+        <span class="t">It rebuilds them and checks against the&nbsp;original</span>
       </li>
     </ol>
   </div>
@@ -295,7 +295,7 @@ html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate 
 
 <section class="band cmp" id="numbers"><div class="wrap">
   <h2>Less time. Fewer tokens.</h2>
-  <p class="lede">We asked Claude Code to copy 11 different sites with and without Mokt, three runs each, and measured the difference</p>
+  <p class="lede">We asked Claude Code to copy 11 different sites with and without Mokt, three runs each, and measured the difference. <a href="/benchmark/">Full results</a>, including where Mokt does not help</p>
   <div class="cmp-t" role="table" aria-label="Claude Code without Mokt compared with Claude Code with Mokt">
     <div class="cmp-col" aria-hidden="true"></div>
     <div class="cmp-r cmp-h"><div class="cmp-k"></div><div class="cmp-a">Without Mokt</div><div class="cmp-m">With Mokt</div></div>
@@ -359,7 +359,7 @@ html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate 
     <a class="ft-brand" href="#top"><img src="mokt-face.svg?v=4" alt=""><span><b>Mokt</b><small>See it. Mokt it.</small></span></a>
     <nav class="ft-cols" aria-label="Footer">
       <div><h4>Product</h4><a href="#uses">What it can do</a><a href="#numbers">Numbers</a><a href="#parts2">Toolkit</a><a href="#start">Install</a></div>
-      <div><h4>Resources</h4><a href="/docs/">Docs</a><a href="/ai/">For AI agents</a><a href="https://github.com/disabro/mokt">GitHub</a><a href="https://github.com/disabro/mokt#readme">Install guide</a><a href="https://github.com/disabro/mokt/blob/main/LICENSE">Licence</a></div>
+      <div><h4>Resources</h4><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="https://github.com/disabro/mokt">GitHub</a><a href="https://github.com/disabro/mokt#readme">Install guide</a><a href="https://github.com/disabro/mokt/blob/main/LICENSE">Licence</a></div>
       <div><h4>Support</h4><a href="/support/">Help</a><a href="mailto:denism@kakao.com">Contact me</a><a href="https://www.linkedin.com/in/disabro" rel="me noopener" target="_blank">LinkedIn</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
     </nav>
   </div>
