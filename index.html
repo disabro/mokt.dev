@@ -46,7 +46,7 @@ h1{font-size:clamp(44px,8.4vw,136px);white-space:nowrap;line-height:.95;letter-s
 .flow .s2{transform:rotate(2deg) translateY(-8px);z-index:1}
 .flow .s3{transform:rotate(-2deg) translateY(10px)}
 @media(prefers-reduced-motion:no-preference){.flow li{transition:transform .25s ease}.flow li:hover{transform:rotate(0) translateY(-4px)}}
-.hero-trust{margin:22px 0 0;font-size:14px;color:var(--soft)}.hero-trust a{color:var(--clay-ink);text-decoration:none;font-weight:600}.hero-trust a:hover{text-decoration:underline}
+.hero-trust{margin:24px 0 0;font-size:15px;line-height:1.55;color:var(--soft)}.hero-trust a{color:var(--clay-ink);text-decoration:none;font-weight:600}.hero-trust a:hover{text-decoration:underline}
 .works{position:absolute;z-index:1;left:0;right:0;bottom:clamp(16px,2.4vw,32px);margin:0;text-align:center;font-size:13px;color:var(--soft)}
 .chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--soft);background:var(--card)}
 h2{font-size:clamp(30px,3.6vw,44px)}
@@ -156,7 +156,7 @@ code{overflow-wrap:anywhere}
 .end-pane[hidden]{display:none}
 /* v3: hero CTA, prompt install */
 .cta{display:flex;justify-content:center;gap:12px;margin-top:32px;flex-wrap:wrap}
-.cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:500 16px/1 "Hanken Grotesk",sans-serif;text-decoration:none;transition:background-color .15s,transform .15s}
+.cta a{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;font:500 18px/1 "Hanken Grotesk",sans-serif;text-decoration:none;transition:background-color .15s,transform .15s}
 .cta-p{background:var(--ink);color:var(--bg)}
 .cta-p:hover{background:color-mix(in srgb,var(--ink) 80%,var(--bg))}
 .cta-s{color:var(--ink);border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent)}
@@ -222,7 +222,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
       <h1><span class="sel">See it. <img class="h1-face" src="mokt-face.svg?v=3" alt="">Mokt it.<i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i><span class="seltag" aria-hidden="true">h1 · Newsreader</span></span></h1>
       <p class="lede">Give your AI agent the real design of a page: styles, images and interactive states, rebuilt in your project</p>
       <div class="cta"><a class="cta-p" href="#start">Install Mokt</a><a class="cta-s" href="#uses">See what it does</a></div>
-      <p class="hero-trust">A local plugin for Claude Code and Codex · <a href="#numbers">copies a page 5.7× faster and 62% cheaper</a> than the same agent without it</p>
+      <p class="hero-trust">A local plugin for Claude Code and Codex.<br>Your agent <a href="#numbers">copies a page 5.7× faster on fewer tokens</a> than without it</p>
     </div>
     <ol class="flow" aria-label="How it works">
       <li class="s1">
