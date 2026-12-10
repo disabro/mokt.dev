@@ -233,6 +233,7 @@ footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
 .ft-cols h4{margin:0 0 14px;font-size:15px;font-weight:600;color:var(--ink)}
 .ft-cols a{display:block;width:max-content;margin:0 0 10px;color:var(--soft);text-decoration:none;transition:color .15s}
 .ft-cols a:hover{color:var(--ink)}
+.ft-l{margin:clamp(40px,5vw,64px) 0 0;text-align:center;font:400 12px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--soft)}.ft-l a{color:inherit;text-decoration:underline;text-underline-offset:2px}.ft-l+.ft-c{margin-top:10px}
 .ft-c{margin:clamp(56px,6vw,88px) 0 0;text-align:center;font:400 12px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--soft);opacity:.85}
 @media(max-width:720px){.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.hero-in{min-height:0;grid-template-columns:minmax(0,1fr)}h1{white-space:normal}.flow{grid-template-columns:minmax(0,1fr);gap:14px}.flow .s1,.flow .s2,.flow .s3{transform:none}.panes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pane.p3{grid-column:1/-1;border-top:1px solid var(--line)}.pane.p2{border-right:0}.parts{grid-template-columns:minmax(0,1fr)}.install,.two{grid-template-columns:minmax(0,1fr)}}
@@ -361,7 +362,8 @@ html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate 
       <div><h4>Support</h4><a href="/support/">Help</a><a href="mailto:denism@kakao.com">Contact me</a><a href="https://www.linkedin.com/in/disabro" rel="me noopener" target="_blank">LinkedIn</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
     </nav>
   </div>
-  <p class="ft-c">© 2026 IE Denis Zhelonkin · Free for your team, commercial licence for products</p>
+  <p class="ft-l">Listed on: <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.disabro/mokt">official MCP Registry</a> · <a href="https://www.npmjs.com/package/mokt-mcp">npm</a> · <a href="https://context7.com/disabro/mokt">Context7</a> · <a href="https://llms-txt.io/validator">llms-txt.io</a> (100/100)</p>
+<p class="ft-c">© 2026 IE Denis Zhelonkin · Free for your team, commercial licence for products</p>
 </footer>
 
 <script>
@@ -425,7 +427,7 @@ for (const t of document.querySelectorAll('.uc-t')) t.addEventListener('click', 
   // остальные блоки: заголовок → подзаголовок → содержимое по элементам
   q('main > section.band, footer.ft').forEach(function(sec){
     var items = [].concat(q(':scope > .wrap > h2, :scope > .wrap > .lede', sec),
-      q('.uc-tabs, .uc-card, .cmp-r, .rg-r, .end-l, .end-r, .ft-brand, .ft-cols > div, .ft-c', sec));
+      q('.uc-tabs, .uc-card, .cmp-r, .rg-r, .end-l, .end-r, .ft-brand, .ft-cols > div, .ft-l, .ft-c', sec));
     if (!items.length) return;
     mark(items);
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; io.disconnect(); show(items); }); }, { rootMargin: '0px 0px -12% 0px' });

@@ -134,10 +134,18 @@ Then enable Mokt in `/plugins` and restart Codex.
 
 ChatGPT (desktop app): coming soon, as a local "Desktop only" plugin.
 
+Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `mokt-mcp`, listed in the official MCP Registry as `io.github.disabro/mokt`:
+
+```json
+{ "mcpServers": { "mokt": { "command": "npx", "args": ["-y", "mokt-mcp"] } } }
+```
+
 ## Links
 
 - [Website](https://mokt.dev)
 - [Source, install guide, license](https://github.com/disabro/mokt)
+- [npm package mokt-mcp](https://www.npmjs.com/package/mokt-mcp)
+- [Context7 docs](https://context7.com/disabro/mokt)
 - [Privacy](https://mokt.dev/privacy/)
 - [Terms and licence](https://mokt.dev/terms/)
 - [Support](https://mokt.dev/support/)
