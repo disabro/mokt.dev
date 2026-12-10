@@ -240,7 +240,7 @@ footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
 @media(max-width:600px){.panes{grid-template-columns:minmax(0,1fr)}.pane{border-right:0;border-bottom:1px solid var(--line)}textarea{min-height:220px}.stage iframe{min-height:160px}}
 @media(prefers-reduced-motion:no-preference){#dump.fresh{animation:in .5s ease-out}@keyframes in{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}}
 
-/* Появление по очереди — как на cybershoke.net: подъём на несколько px + прозрачность, каждый следующий чуть позже.
+/* Появление по очереди: подъём на несколько px + прозрачность, каждый следующий чуть позже.
    Первый экран — при загрузке, остальные блоки — когда доходят до экрана. translate, а не transform: у карточек .flow свой поворот.
    Без JS и при «уменьшить движение» всё видно сразу (класс rv-on ставит скрипт) */
 html.rv-on .rv{opacity:0;translate:0 14px;will-change:opacity,translate}
