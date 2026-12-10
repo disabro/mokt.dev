@@ -124,7 +124,7 @@ claude plugin install mokt@mokt
 
 No `claude` command (for example, only the Claude desktop app is installed)? Install Claude Code first with the official installer: `curl -fsSL https://claude.ai/install.sh | bash` on macOS and Linux, `irm https://claude.ai/install.ps1 | iex` in Windows PowerShell. The plugin then shows up in the desktop app too (**+** → Plugins).
 
-Restart the agent and say "Set up Mokt" - the skill checks Node and Chrome.
+Restart the agent and say "Set up Mokt" - the skill checks Node and Chrome, then shows a first capture and suggests what to try.
 
 Codex:
 
