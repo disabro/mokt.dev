@@ -104,7 +104,7 @@ Close a tab (id from open) and return the person to the tab that was active befo
 
 ## Measured results
 
-One task, two runs each, Claude Sonnet: copy a public product page into a local page at 1440 px. With Mokt the agent finished 5.7× faster and used 71% fewer tokens than the same agent with only its built-in tools. This is one test page; a wider benchmark is in progress. Method and numbers: https://mokt.dev/#numbers
+Measured on 11 public sites of different kinds (landing pages, SPAs, web components, shops, documentation, a heavy page), Claude Sonnet, three runs each: copying a page took 3.6× less time and 57% fewer tokens than the same agent with only its built-in tools (median across sites; a complete copy in 30 of 33 runs vs 16 of 33). No gain on simple documentation pages or on taking a single menu screenshot. Method and numbers: https://mokt.dev/#numbers
 
 ## FAQ
 
