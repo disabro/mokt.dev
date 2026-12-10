@@ -41,6 +41,8 @@ Listed in the official MCP Registry as `io.github.disabro/mokt`; npm package `mo
 claude plugin marketplace add disabro/mokt
 claude plugin install mokt@mokt
 ```
+
+No `claude` command (for example, only the Claude desktop app is installed)? Install Claude Code first with the official installer: `curl -fsSL https://claude.ai/install.sh | bash` on macOS and Linux, `irm https://claude.ai/install.ps1 | iex` in Windows PowerShell. The plugin then shows up in the desktop app too (**+** → Plugins).
 - Claude Code, MCP server only, for all projects: `claude mcp add --scope user mokt -- npx -y mokt-mcp`
 - Codex, plugin: `codex plugin marketplace add disabro/mokt`, then enable Mokt in `/plugins`
 - Codex, MCP server only: `codex mcp add mokt -- npx -y mokt-mcp`

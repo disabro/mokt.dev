@@ -321,13 +321,14 @@ html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate 
   <div class="end-r">
     <!-- Codex временно скрыт до Verified: убрать hidden, вернуть «and Codex» в hero-trust --><div class="end-tabs" role="tablist" aria-label="Agent" hidden><button type="button" role="tab" class="on" aria-selected="true" data-tab="cc">Claude Code</button><button type="button" role="tab" aria-selected="false" data-tab="cx">Codex</button></div>
     <div class="end-pane" data-pane="cc">
-      <button class="end-prompt" type="button" data-copy="Install the Mokt plugin: run `claude plugin marketplace add disabro/mokt` and `claude plugin install mokt@mokt`. Then tell me to restart Claude Code and say “Set up Mokt”." aria-label="Copy the install prompt">
+      <button class="end-prompt" type="button" data-copy="Install the Mokt plugin: run `claude plugin marketplace add disabro/mokt` and `claude plugin install mokt@mokt`. No `claude` command? Install Claude Code first from claude.ai/install.sh (macOS, Linux) or claude.ai/install.ps1 (Windows). Then tell me to restart Claude Code and say “Set up Mokt”." aria-label="Copy the install prompt">
         <span class="end-pl">Send to Claude Code</span>
-        <span class="end-pt">Install the Mokt plugin: run `claude plugin marketplace add disabro/mokt` and `claude plugin install mokt@mokt`. Then tell me to restart Claude Code and say “Set up Mokt”.</span>
+        <span class="end-pt">Install the Mokt plugin: run `claude plugin marketplace add disabro/mokt` and `claude plugin install mokt@mokt`. No `claude` command? Install Claude Code first from claude.ai/install.sh (macOS, Linux) or claude.ai/install.ps1 (Windows). Then tell me to restart Claude Code and say “Set up Mokt”.</span>
         <span class="end-pc"><i>Copy prompt</i><i>Copied</i></span>
       </button>
       <details class="end-more"><summary>Or do it yourself</summary>
         <div class="cmd"><code>claude plugin marketplace add disabro/mokt</code><button class="btn cp" type="button">Copy</button></div><div class="cmd"><code>claude plugin install mokt@mokt</code><button class="btn cp" type="button">Copy</button></div>
+        <p>No <code>claude</code> command, for example only the Claude desktop app? Install Claude Code first: <code>curl -fsSL https://claude.ai/install.sh | bash</code> on macOS and Linux, <code>irm https://claude.ai/install.ps1 | iex</code> in Windows PowerShell.</p>
         <p>Needs Node 22 or newer and Google Chrome. macOS, Windows and Linux. Step-by-step guide on <a href="https://github.com/disabro/mokt#readme">GitHub</a></p>
       </details>
       <p class="end-lic">Free for you and your team. Building Mokt into a product or service? <a href="https://mokt.dev/terms/">Commercial licence</a></p>
