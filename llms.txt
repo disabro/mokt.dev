@@ -72,6 +72,7 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 - [npm package mokt-mcp](https://www.npmjs.com/package/mokt-mcp)
 - [Context7 docs](https://context7.com/disabro/mokt)
 - [Full reference for agents](https://mokt.dev/llms-full.txt)
+- [For AI agents: install in any client, workflows](https://mokt.dev/ai/)
 - [Docs page](https://mokt.dev/docs/)
 - [Docs in Markdown](https://mokt.dev/docs.md)
 - [Privacy](https://mokt.dev/privacy/)
