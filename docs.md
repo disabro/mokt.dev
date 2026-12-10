@@ -104,7 +104,7 @@ Close a tab (id from open) and return the person to the tab that was active befo
 
 ## Measured results
 
-Measured on 11 public sites of different kinds (landing pages, SPAs, web components, shops, documentation, a heavy page), Claude Sonnet, three runs each: copying a page took 3.6× less time and 57% fewer tokens than the same agent with only its built-in tools (median across sites; a complete copy in 30 of 33 runs vs 16 of 33). No gain on simple documentation pages or on taking a single menu screenshot. Method and full results: https://mokt.dev/benchmark/
+Measured on 11 public sites of different kinds (landing pages, SPAs, web components, shops, documentation, a heavy page), Claude Sonnet, three runs each: copying a page took 3.6× less time and 57% fewer tokens than the same agent with only its built-in tools (median across sites; a complete copy in 30 of 33 runs vs 16 of 33). No gain on simple documentation pages or on taking a single menu screenshot. With Mokt, Claude Haiku made complete copies as often as Sonnet without it, at about 1/16 of the cost. Method and full results: https://mokt.dev/benchmark/
 
 ## FAQ
 
