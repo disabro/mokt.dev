@@ -136,8 +136,8 @@ ChatGPT (desktop app): coming soon, as a local "Desktop only" plugin.
 
 ## Links
 
-- Website: https://mokt.dev
-- Source, install guide, license: https://github.com/disabro/mokt
-- Privacy: https://mokt.dev/privacy/
-- Terms and licence: https://mokt.dev/terms/
-- Support: https://mokt.dev/support/
+- [Website](https://mokt.dev)
+- [Source, install guide, license](https://github.com/disabro/mokt)
+- [Privacy](https://mokt.dev/privacy/)
+- [Terms and licence](https://mokt.dev/terms/)
+- [Support](https://mokt.dev/support/)
