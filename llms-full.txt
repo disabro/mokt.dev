@@ -2,7 +2,7 @@
 
 > A local MCP server and skill that let an AI coding agent capture a web page with its styles, fonts, images and interactive states, and recreate it in the user's project. Runs on the user's computer in its own Chrome window: no server, no account, no telemetry. Free for you and your team.
 
-Mokt is a plugin for Claude Code. It needs Node.js 22 or newer and Google Chrome (macOS, Windows, Linux). Source and install guide: https://github.com/disabro/mokt
+Mokt is a plugin for Claude Code and Codex; a ChatGPT desktop plugin is coming soon. It needs Node.js 22 or newer and Google Chrome (macOS, Windows, Linux). Source and install guide: https://github.com/disabro/mokt
 
 ## Agent Instructions
 
@@ -111,7 +111,7 @@ One task, two runs each, Claude Sonnet: copy a public product page into a local 
 - Does Mokt send data anywhere? No. It has no server and no telemetry. Pages are fetched by Chrome on the user's computer; results stay in `~/Downloads/mokt`. The agent's provider sees the tool results, as with any tool.
 - Does it work with sites that need a sign-in? The user signs in in Mokt's Chrome window; Mokt never asks for passwords and does not bypass access controls.
 - Is it free? Yes, for personal and commercial work by you and your team. Building Mokt into a product or service for others needs a commercial licence: https://mokt.dev/terms/
-- Which agents? Claude Code. Requirements: Node.js 22+, Google Chrome.
+- Which agents? Claude Code and Codex now, ChatGPT desktop soon. Requirements: Node.js 22+, Google Chrome.
 
 ## Install
 
@@ -123,6 +123,16 @@ claude plugin install mokt@mokt
 ```
 
 Restart the agent and say "Set up Mokt" - the skill checks Node and Chrome.
+
+Codex:
+
+```
+codex plugin marketplace add disabro/mokt
+```
+
+Then enable Mokt in `/plugins` and restart Codex.
+
+ChatGPT (desktop app): coming soon, as a local "Desktop only" plugin.
 
 ## Links
 
