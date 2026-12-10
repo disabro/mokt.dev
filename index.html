@@ -216,10 +216,27 @@ code{overflow-wrap:anywhere}
 .end-soon{font-size:13px;color:color-mix(in srgb,var(--bg) 50%,transparent)}
 footer{margin-top:clamp(64px,7vw,112px)}
 @media(max-width:900px){.rg-r{grid-template-columns:1fr}.rg-t{justify-self:start}.end{grid-template-columns:1fr}}
-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+.ft{padding-top:clamp(48px,5vw,72px);padding-bottom:40px}
+.ft-top{display:flex;justify-content:space-between;align-items:flex-start;gap:48px;flex-wrap:wrap;max-width:1160px;margin:0 auto}
+.ft-brand{display:flex;gap:14px;align-items:center;color:var(--ink);text-decoration:none}
+.ft-brand img{width:46px;height:auto}
+.ft-brand b{display:block;font-weight:600;font-size:17px}.ft-brand small{display:block;margin-top:2px;font-size:14px;color:var(--soft);max-width:260px;line-height:1.4}
+.ft-cols{display:grid;grid-template-columns:repeat(3,minmax(140px,auto));gap:24px clamp(32px,5vw,80px)}
+.ft-cols h4{margin:0 0 14px;font-size:15px;font-weight:600;color:var(--ink)}
+.ft-cols a{display:block;width:max-content;margin:0 0 10px;color:var(--soft);text-decoration:none;transition:color .15s}
+.ft-cols a:hover{color:var(--ink)}
+.ft-c{margin:clamp(56px,6vw,88px) 0 0;text-align:center;font:400 12px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--soft);opacity:.85}
+@media(max-width:720px){.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.hero-in{min-height:0;grid-template-columns:minmax(0,1fr)}h1{white-space:normal}.flow{grid-template-columns:minmax(0,1fr);gap:14px}.flow .s1,.flow .s2,.flow .s3{transform:none}.panes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pane.p3{grid-column:1/-1;border-top:1px solid var(--line)}.pane.p2{border-right:0}.parts{grid-template-columns:minmax(0,1fr)}.install,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.panes{grid-template-columns:minmax(0,1fr)}.pane{border-right:0;border-bottom:1px solid var(--line)}textarea{min-height:220px}.stage iframe{min-height:160px}}
 @media(prefers-reduced-motion:no-preference){#dump.fresh{animation:in .5s ease-out}@keyframes in{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+/* Появление по очереди — как на cybershoke.net: подъём на несколько px + прозрачность, каждый следующий чуть позже.
+   Первый экран — при загрузке, остальные блоки — когда доходят до экрана. translate, а не transform: у карточек .flow свой поворот.
+   Без JS и при «уменьшить движение» всё видно сразу (класс rv-on ставит скрипт) */
+html.rv-on .rv{opacity:0;translate:0 14px}
+html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .55s ease,translate .7s cubic-bezier(.22,.8,.24,1);transition-delay:var(--rv-d,0ms)}
 </style>
 </head>
 <body>
@@ -318,7 +335,17 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
 
 
 
-<footer class="band"><span>Mokt · <a href="https://github.com/disabro/mokt">GitHub</a> · Free for your team · <a href="https://github.com/disabro/mokt/blob/main/LICENSE">Commercial licence</a></span><span>Runs locally. No accounts, no telemetry.</span><span>© 2026 IE Denis Zhelonkin · Contact me: <a href="mailto:denism@kakao.com">denism@kakao.com</a> · <a href="https://www.linkedin.com/in/disabro" rel="me noopener" target="_blank">LinkedIn</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/support/">Support</a></span></footer>
+<footer class="band ft">
+  <div class="ft-top">
+    <a class="ft-brand" href="#top"><img src="mokt-face.svg?v=3" alt=""><span><b>Mokt</b><small>See it. Mokt it. Runs locally, no accounts, no telemetry</small></span></a>
+    <nav class="ft-cols" aria-label="Footer">
+      <div><h4>Product</h4><a href="#uses">What it can do</a><a href="#numbers">Numbers</a><a href="#parts2">Toolkit</a><a href="#start">Install</a></div>
+      <div><h4>Resources</h4><a href="https://github.com/disabro/mokt">GitHub</a><a href="https://github.com/disabro/mokt#readme">Install guide</a><a href="https://github.com/disabro/mokt/blob/main/LICENSE">Licence</a></div>
+      <div><h4>Support</h4><a href="/support/">Help</a><a href="mailto:denism@kakao.com">Contact me</a><a href="https://www.linkedin.com/in/disabro" rel="me noopener" target="_blank">LinkedIn</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+    </nav>
+  </div>
+  <p class="ft-c">© 2026 IE Denis Zhelonkin · Free for your team, commercial licence for products</p>
+</footer>
 
 <script>
 {
@@ -365,6 +392,29 @@ for (const t of document.querySelectorAll('.uc-t')) t.addEventListener('click', 
   for (const o of document.querySelectorAll('.uc-t')) { const on = o === t; o.classList.toggle('on', on); o.setAttribute('aria-selected', on); $(o.getAttribute('aria-controls')).hidden = !on }
 })
 }
+</script>
+<script>
+/* появление по очереди: группы и порядок внутри них */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+  var root = document.documentElement; root.classList.add('rv-on');
+  var STEP = 70, MAX = 12;   // шаг между соседями и предел, чтобы длинная таблица не тянулась секундами
+  function mark(els, base){ var n = 0; els.forEach(function(el){ if (!el) return; el.classList.add('rv'); el.style.setProperty('--rv-d', (base || 0) + Math.min(n++, MAX) * STEP + 'ms'); }); return els; }
+  function q(sel, ctx){ return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+  function show(els){ els.forEach(function(el){ el && el.classList.add('in'); }); }
+  // первый экран: заголовок → подзаголовок → кнопки → строка доверия → три шага → подпись
+  var hero = document.querySelector('.hero');
+  if (hero) { var h = mark([].concat(q('h1, .lede, .cta, .hero-trust', hero), q('.flow li', hero), q('.works'))); requestAnimationFrame(function(){ requestAnimationFrame(function(){ show(h); }); }); }
+  // остальные блоки: заголовок → подзаголовок → содержимое по элементам
+  q('main > section.band, footer.ft').forEach(function(sec){
+    var items = [].concat(q(':scope > .wrap > h2, :scope > .wrap > .lede', sec),
+      q('.uc-tabs, .uc-card, .cmp-r, .rg-r, .end-l, .end-r, .ft-brand, .ft-cols > div, .ft-c', sec));
+    if (!items.length) return;
+    mark(items);
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; io.disconnect(); show(items); }); }, { rootMargin: '0px 0px -12% 0px' });
+    io.observe(sec);
+  });
+})();
 </script>
 </body>
 </html>
