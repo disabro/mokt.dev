@@ -235,8 +235,10 @@ footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
 /* Появление по очереди — как на cybershoke.net: подъём на несколько px + прозрачность, каждый следующий чуть позже.
    Первый экран — при загрузке, остальные блоки — когда доходят до экрана. translate, а не transform: у карточек .flow свой поворот.
    Без JS и при «уменьшить движение» всё видно сразу (класс rv-on ставит скрипт) */
-html.rv-on .rv{opacity:0;translate:0 14px}
-html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .55s ease,translate .7s cubic-bezier(.22,.8,.24,1);transition-delay:var(--rv-d,0ms)}
+html.rv-on .rv{opacity:0;translate:0 14px;will-change:opacity,translate}
+html.rv-on .rv.rv-done{will-change:auto}
+html.rv-on .flow li.rv{backface-visibility:hidden}
+html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate .8s cubic-bezier(.22,.8,.24,1);transition-delay:var(--rv-d,0ms)}
 </style>
 </head>
 <body>
@@ -337,7 +339,7 @@ html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .55s ease,translate
 
 <footer class="band ft">
   <div class="ft-top">
-    <a class="ft-brand" href="#top"><img src="mokt-face.svg?v=3" alt=""><span><b>Mokt</b><small>See it. Mokt it.<br>All local. All yours.</small></span></a>
+    <a class="ft-brand" href="#top"><img src="mokt-face.svg?v=3" alt=""><span><b>Mokt</b><small>See it. Mokt it.</small></span></a>
     <nav class="ft-cols" aria-label="Footer">
       <div><h4>Product</h4><a href="#uses">What it can do</a><a href="#numbers">Numbers</a><a href="#parts2">Toolkit</a><a href="#start">Install</a></div>
       <div><h4>Resources</h4><a href="https://github.com/disabro/mokt">GitHub</a><a href="https://github.com/disabro/mokt#readme">Install guide</a><a href="https://github.com/disabro/mokt/blob/main/LICENSE">Licence</a></div>
@@ -401,10 +403,10 @@ for (const t of document.querySelectorAll('.uc-t')) t.addEventListener('click', 
   var STEP = 70, MAX = 12;   // шаг между соседями и предел, чтобы длинная таблица не тянулась секундами
   function mark(els, base){ var n = 0; els.forEach(function(el){ if (!el) return; el.classList.add('rv'); el.style.setProperty('--rv-d', (base || 0) + Math.min(n++, MAX) * STEP + 'ms'); }); return els; }
   function q(sel, ctx){ return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
-  function show(els){ els.forEach(function(el){ el && el.classList.add('in'); }); }
+  function show(els){ els.forEach(function(el){ if (!el) return; el.classList.add('in'); el.addEventListener('transitionend', function f(e){ if (e.propertyName !== 'translate') return; el.removeEventListener('transitionend', f); el.classList.add('rv-done'); }); }); }
   // первый экран: заголовок → подзаголовок → кнопки → строка доверия → три шага → подпись
   var hero = document.querySelector('.hero');
-  if (hero) { var h = mark([].concat(q('h1, .lede, .cta, .hero-trust', hero), q('.flow li', hero), q('.works'))); requestAnimationFrame(function(){ requestAnimationFrame(function(){ show(h); }); }); }
+  if (hero) { var h = mark([].concat(q('h1, .lede, .cta, .hero-trust', hero), q('.flow li', hero), q('.works'))); /* старт — когда шрифты на месте и главный поток свободен: иначе тяжёлый скрипт демо на загрузке рвёт кадры */ var go = function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ show(h); }); }); }; var idle = function(){ window.requestIdleCallback ? requestIdleCallback(go, { timeout: 400 }) : setTimeout(go, 120); }; Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(function(r){ setTimeout(r, 700); })]).then(idle); }
   // остальные блоки: заголовок → подзаголовок → содержимое по элементам
   q('main > section.band, footer.ft').forEach(function(sec){
     var items = [].concat(q(':scope > .wrap > h2, :scope > .wrap > .lede', sec),
