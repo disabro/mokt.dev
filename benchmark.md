@@ -51,21 +51,10 @@ Prompt: open the main menu and save a screenshot with it open. 10 sites, 30 runs
 
 No gain here. For one known state the agent writes a short headless Chrome script and is done in about 30 seconds. With Mokt it looks at screenshots, and images stay in the context for the rest of the session. In 2 runs on one site Mokt took the screenshot while the menu was still fading in. Use Mokt when you need many states or a copy, not one picture.
 
-## Against Playwright MCP
-
-Task: find every control of a web video player and capture each state. Claude Sonnet 5.5, 3 runs per variant, two series on different days. Medians shown.
-
-| Series | Playwright MCP | Mokt |
-|---|---|---|
-| December 5 | $0.32 · 115 s · 100% of criteria | $0.31 · 181 s · 100% of criteria |
-| December 6 | $0.26 · 99 s · 100% of criteria | $0.34 · 110 s · 92% of criteria |
-
-On this task Playwright MCP was as cheap or cheaper and a little faster. It is a good tool for actions you can name in advance. Mokt's advantage is in copying sections and pages with their styles, finding states nobody listed and checking a rebuild against the original. We have not yet measured those against Playwright MCP and Chrome DevTools MCP.
-
 ## What comes next
 
 - the same tasks on Claude Haiku and Opus;
-- Playwright MCP and Chrome DevTools MCP on section copy and rebuild checks, scored by an external script;
+- copying one section and checking a rebuild against the original, scored by an external script;
 - carrying shadow DOM into page copies, and waiting for animations to finish before a screenshot.
 
 Questions or a different result on your sites: [GitHub issues](https://github.com/disabro/mokt/issues). Install and tool reference: [mokt.dev/docs](https://mokt.dev/docs/).
