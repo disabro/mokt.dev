@@ -72,7 +72,7 @@ code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;p
 <h2>FAQ</h2>
 <ul><li>Does Mokt send data anywhere? No. It has no server and no telemetry. Pages are fetched by Chrome on the user's computer; results stay in <code>~/Downloads/mokt</code>. The agent's provider sees the tool results, as with any tool.</li><li>Does it work with sites that need a sign-in? The user signs in in Mokt's Chrome window; Mokt never asks for passwords and does not bypass access controls.</li><li>Is it free? Yes, for personal and commercial work by you and your team. Building Mokt into a product or service for others needs a commercial licence: <a href="https://mokt.dev/terms/">https://mokt.dev/terms/</a></li><li>Which agents? Claude Code and Codex now, ChatGPT desktop soon. Requirements: Node.js 22+, Google Chrome.</li></ul>
 <h2>Install</h2>
-<p>Claude Code:</p>
+<p>Claude Code, straight from the GitHub repository (the first command connects <code>disabro/mokt</code>, the second installs the plugin from it):</p>
 <pre><code>claude plugin marketplace add disabro/mokt
 claude plugin install mokt@mokt</code></pre>
 <p>No <code>claude</code> command (for example, only the Claude desktop app is installed)? Install Claude Code first with the official installer: <code>curl -fsSL <a href="https://claude.ai/install.sh">https://claude.ai/install.sh</a> | bash</code> on macOS and Linux, <code>irm <a href="https://claude.ai/install.ps1">https://claude.ai/install.ps1</a> | iex</code> in Windows PowerShell. The plugin then shows up in the desktop app too (<b>+</b> → Plugins).</p>

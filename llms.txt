@@ -40,7 +40,7 @@ How to report honestly:
 
 ## Install
 
-Claude Code:
+Claude Code, straight from the GitHub repository (the first command connects `disabro/mokt`, the second installs the plugin from it):
 
 ```
 claude plugin marketplace add disabro/mokt

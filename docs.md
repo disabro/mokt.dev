@@ -115,7 +115,7 @@ Measured on 11 public sites of different kinds (landing pages, SPAs, web compone
 
 ## Install
 
-Claude Code:
+Claude Code, straight from the GitHub repository (the first command connects `disabro/mokt`, the second installs the plugin from it):
 
 ```
 claude plugin marketplace add disabro/mokt

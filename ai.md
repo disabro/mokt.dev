@@ -36,7 +36,7 @@ Requirements: Node.js 22+ and Google Chrome (macOS, Windows, Linux). On first us
 
 Listed in the official MCP Registry as `io.github.disabro/mokt`; npm package `mokt-mcp`; docs on Context7 as `/disabro/mokt`.
 
-- Claude Code, plugin with the skill (recommended — the skill teaches the workflow):
+- Claude Code, plugin with the skill, straight from the GitHub repository (recommended — the skill teaches the workflow; the first command connects `disabro/mokt`, the second installs the plugin):
 ```
 claude plugin marketplace add disabro/mokt
 claude plugin install mokt@mokt
