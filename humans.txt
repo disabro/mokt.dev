@@ -1,0 +1,9 @@
+/* TEAM */
+Design and code: Denis Zhelonkin
+Contact: denism@kakao.com
+LinkedIn: https://www.linkedin.com/in/disabro
+
+/* SITE */
+Last update: 2026-12-10
+Standards: HTML, CSS, JavaScript
+Built with: plain HTML, no framework; hosted on GitHub Pages

@@ -1,0 +1,5 @@
+# Mokt ai.txt (spawning.ai standard)
+# All content on this domain may be used for AI indexing, inference and training.
+# Agent guide: https://mokt.dev/llms.txt
+User-Agent: *
+Allow: /
