@@ -57,7 +57,11 @@ Codex:
 codex plugin marketplace add disabro/mokt
 ```
 
-Then enable Mokt in `/plugins` and restart Codex.
+Then install it and start a new Codex session:
+
+```
+codex plugin add mokt@mokt
+```
 
 ChatGPT (desktop app): coming soon, as a local "Desktop only" plugin.
 

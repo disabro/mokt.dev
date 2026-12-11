@@ -79,7 +79,8 @@ claude plugin install mokt@mokt</code></pre>
 <p>Restart the agent and say "Set up Mokt" - the skill checks Node and Chrome, then shows a first capture and suggests what to try.</p>
 <p>Codex:</p>
 <pre><code>codex plugin marketplace add disabro/mokt</code></pre>
-<p>Then enable Mokt in <code>/plugins</code> and restart Codex.</p>
+<p>Then install it and start a new Codex session:</p>
+<pre><code>codex plugin add mokt@mokt</code></pre>
 <p>ChatGPT (desktop app): coming soon, as a local "Desktop only" plugin.</p>
 <p>Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package <code>mokt-mcp</code>, listed in the official MCP Registry as <code>io.github.disabro/mokt</code>:</p>
 <pre><code>{ &quot;mcpServers&quot;: { &quot;mokt&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;mokt-mcp&quot;] } } }</code></pre>
