@@ -248,7 +248,9 @@ html.rv-on .rv{opacity:0;translate:0 14px;will-change:opacity,translate}
 html.rv-on .rv.rv-done{will-change:auto}
 /* у карточек свой переход наведения — правило появления его не должно гасить; задержка — только у появления */
 html.rv-on .flow li.rv.in{transition:opacity .6s ease,translate .8s cubic-bezier(.22,.8,.24,1),transform .32s cubic-bezier(.23,1,.32,1),box-shadow .32s cubic-bezier(.23,1,.32,1);transition-delay:var(--rv-d,0ms),var(--rv-d,0ms),0s,0s}
-html.rv-on .flow li.rv{backface-visibility:hidden}
+/* отдельный слой — только на время появления: повёрнутые карточки с backface-visibility и will-change
+   Chrome при быстрой прокрутке вверх-вниз иногда не дорисовывает — карточка пропадает. После появления слой снимаем */
+html.rv-on .flow li.rv:not(.rv-done){backface-visibility:hidden}
 html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate .8s cubic-bezier(.22,.8,.24,1);transition-delay:var(--rv-d,0ms)}
 .end-lic{margin:14px 0 0;padding:0 24px;color:color-mix(in srgb,var(--bg) 65%,transparent);font-size:14px;line-height:1.5}
 .end-lic a{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -452,7 +454,7 @@ for (const t of document.querySelectorAll('.uc-t')) t.addEventListener('click', 
   var STEP = 70, MAX = 12;   // шаг между соседями и предел, чтобы длинная таблица не тянулась секундами
   function mark(els, base){ var n = 0; els.forEach(function(el){ if (!el) return; el.classList.add('rv'); el.style.setProperty('--rv-d', (base || 0) + Math.min(n++, MAX) * STEP + 'ms'); }); return els; }
   function q(sel, ctx){ return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
-  function show(els){ els.forEach(function(el){ if (!el) return; el.classList.add('in'); el.addEventListener('transitionend', function f(e){ if (e.propertyName !== 'translate') return; el.removeEventListener('transitionend', f); el.classList.add('rv-done'); }); }); }
+  function show(els){ els.forEach(function(el){ if (!el) return; el.classList.add('in'); var done = function(){ el.removeEventListener('transitionend', f); el.classList.add('rv-done'); }; var f = function(e){ if (e.propertyName === 'translate') done(); }; el.addEventListener('transitionend', f); /* transitionend может не прийти (вкладка в фоне, переход прерван) — тогда слой остался бы навсегда */ setTimeout(done, (parseFloat(el.style.getPropertyValue('--rv-d')) || 0) + 1200); }); }
   // первый экран: заголовок → подзаголовок → кнопки → строка доверия → три шага → подпись
   var hero = document.querySelector('.hero');
   if (hero) { var h = mark([].concat(q('h1, .lede, .cta, .hero-trust', hero), q('.flow li', hero), q('.works'))); /* старт — когда шрифты на месте и главный поток свободен: иначе тяжёлый скрипт демо на загрузке рвёт кадры */ var go = function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ show(h); }); }); }; var idle = function(){ window.requestIdleCallback ? requestIdleCallback(go, { timeout: 400 }) : setTimeout(go, 120); }; Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(function(r){ setTimeout(r, 700); })]).then(idle); }

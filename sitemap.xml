@@ -12,4 +12,13 @@
   <url><loc>https://mokt.dev/support/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://mokt.dev/llms.txt</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://mokt.dev/llms-full.txt</loc><lastmod>2026-12-10</lastmod></url>
+  <!-- blog -->
+  <url><loc>https://mokt.dev/blog/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://mokt.dev/blog/copy-a-website-with-ai/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://mokt.dev/blog/claude-fable-5-2-landing-copy/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://mokt.dev/blog/give-claude-code-a-browser/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://mokt.dev/blog/make-claude-haiku-better-at-web-pages/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://mokt.dev/blog/copy-a-web-page-best-model/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://mokt.dev/blog/best-ai-model-for-browser-tasks/</loc><lastmod>2026-12-11</lastmod></url>
+  <!-- /blog -->
 </urlset>

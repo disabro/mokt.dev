@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to make Claude Haiku better at copying web pages</title>
+<meta name="description" content="Claude Haiku alone left 17 of 30 page copies incomplete. With a page-capture tool it matched Sonnet: 16 complete copies of 30, $0.018 a page instead of $0.29.">
+<link rel="canonical" href="https://mokt.dev/blog/make-claude-haiku-better-at-web-pages/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="How to make Claude Haiku better at copying web pages">
+<meta property="og:description" content="Claude Haiku alone left 17 of 30 page copies incomplete. With a page-capture tool it matched Sonnet: 16 complete copies of 30, $0.018 a page instead of $0.29.">
+<meta property="og:url" content="https://mokt.dev/blog/make-claude-haiku-better-at-web-pages/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:modified_time" content="2026-12-11">
+<meta property="article:tag" content="Claude Haiku">
+<meta property="article:tag" content="Small models">
+<meta property="article:tag" content="Copy a page">
+<meta property="article:tag" content="Benchmarks">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/blog/make-claude-haiku-better-at-web-pages.md">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "How to make Claude Haiku copy web pages as well as Sonnet, at 1/16 of the cost",
+ "description": "Claude Haiku alone left 17 of 30 page copies incomplete. With a page-capture tool it matched Sonnet: 16 complete copies of 30, $0.018 a page instead of $0.29.",
+ "url": "https://mokt.dev/blog/make-claude-haiku-better-at-web-pages/",
+ "mainEntityOfPage": "https://mokt.dev/blog/make-claude-haiku-better-at-web-pages/",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "keywords": [
+  "Claude Haiku",
+  "Small models",
+  "Copy a page",
+  "Benchmarks"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "en",
+ "articleSection": "Small model, full result"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "How to make Claude Haiku copy web pages as well as Sonnet, at 1/16 of the cost",
+   "item": "https://mokt.dev/blog/make-claude-haiku-better-at-web-pages/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I make Claude Haiku better at copying web pages?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give it a tool that captures the whole page in one call, such as the Mokt MCP server, so it does not spend the run writing browser scripts. With Mokt, Haiku 5.5 made complete copies as often as Sonnet 5.5 without it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Claude Haiku copy a website?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. With Mokt, Claude Haiku 5.5 made complete copies of live pages in 16 of 30 runs, at a median of $0.018 a page at API prices."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Claude Haiku cheaper than Sonnet for web pages?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. A page copy cost $0.018 with Haiku and Mokt against $0.29 with Sonnet alone at API prices, about 16 times less, with the same share of complete copies."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does Claude Haiku refuse to copy a page?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In some runs Haiku treated a copy of a third-party page as a copyright problem and offered an original design instead. Saying what the copy is for, such as a local mock-up, makes the intent clear."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When should I use Sonnet instead of Haiku?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For sites built on web components and for documentation sites, and when a complete copy matters more than cost: Sonnet with Mokt made 30 complete copies of 33."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<h1>How to make Claude Haiku copy web pages as well as Sonnet, at 1/16 of the cost</h1>
+<p class="post-meta">Small model, full result · 11 December 2026 · <a href="/blog/make-claude-haiku-better-at-web-pages.md">Markdown for agents</a></p>
+<p class="lead">Give Claude Haiku a tool that captures the whole page in one call instead of letting it write browser scripts. In our measurement on 11 sites, Claude Haiku 5.5 with Mokt made a complete copy of a live page as often as Claude Sonnet 5.5 without it (16 of 30 runs against 16 of 33) for $0.018 a page instead of $0.29 at API prices. December 2026.</p>
+<p>Haiku is the cheapest Claude model, and for most web work it is good enough at reasoning. Where it loses is the browser: the work around the task, not the task itself. Below is what goes wrong, what we measured, and four things that help. Full method and every site: <a href="https://mokt.dev/benchmark/">benchmark</a>.</p>
+<h2>What goes wrong when Haiku copies a page on its own</h2>
+<p>The task: copy a live page into a local <code>index.html</code> that looks the same at 1440 px, including everything below the fold. With only its built-in tools, Haiku does what a junior developer would: writes a headless Chrome script, sees that images did not load, rewrites the script, saves the HTML, finds that the bottom of the page is missing, tries again.</p>
+<p>That loop is where the time and the tokens go. A median run took 356 seconds and 2.0 million tokens, and 17 of 30 copies were still incomplete: images missing, or sections below the fold lost.</p>
+<h2>1. Give it a tool that returns the whole page</h2>
+<p>This is the change that matters. With the Mokt MCP server the agent asks for the page once and gets back a copy with its styles, images and the sections that load on scroll. Haiku only has to check it and save it.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Haiku alone</th><th>Haiku with Mokt</th><th>Sonnet alone</th></tr></thead><tbody><tr><td>Complete copy</td><td>13 of 30</td><td>16 of 30</td><td>16 of 33</td></tr><tr><td>Time, median</td><td>356 s</td><td>149 s</td><td>183 s</td></tr><tr><td>Tokens, median</td><td>2.0M</td><td>830k</td><td>641k</td></tr><tr><td>Cost at API prices, median</td><td>$0.048</td><td>$0.018</td><td>$0.29</td></tr></tbody></table></div>
+<p>Haiku with Mokt was 2.2 times faster than Haiku alone and used 64% fewer tokens. Against Sonnet alone it made complete copies just as often, a little faster, at about 1/16 of the cost.</p>
+<h2>2. Say what the copy is for</h2>
+<p>In 7 runs with Mokt and 2 without, Haiku declined to copy a third-party page and offered to design an original one instead. Sonnet never did. These runs count as failures in the table above, so they are the biggest gap between Haiku and Sonnet.</p>
+<p>The task gave no reason for the copy. Telling the model what it is for, such as a local mock-up for a design review or a test page for your own project, makes the intent clear. We have not re-measured this yet; it is the next run.</p>
+<h2>3. Name the tool in the prompt</h2>
+<p>In 7 runs Haiku had Mokt connected but did not call it, wrote its own Chrome scripts instead, and the images broke. Smaller models pick tools less reliably. One line in the prompt removes the guesswork:</p>
+<pre><code>Use Mokt to capture the page, then save the result as ./out/index.html.</code></pre>
+<h2>4. Know when to switch to Sonnet</h2>
+<p>Some pages are hard for both models: sites built on web components (shadow DOM) and documentation sites. On those, Sonnet with Mokt is the safer choice; it made 30 complete copies of 33 across all 11 sites. Haiku with Mokt did best on landing pages, online shops and app pages.</p>
+<h2>How to repeat it</h2>
+<p>Install Mokt with one prompt on <a href="https://mokt.dev/#install">mokt.dev</a>, switch your agent to Haiku and give it the task:</p>
+<pre><code>Copy the page &lt;URL&gt; into a local page: save it as ./out/index.html (put any images, fonts and styles it needs in ./out) so that opening ./out/index.html locally at 1440 px wide looks like the original, including all sections further down the page, not just the top.</code></pre>
+<h2>FAQ</h2>
+<h3>How do I make Claude Haiku better at copying web pages?</h3>
+<p>Give it a tool that captures the whole page in one call, such as the Mokt MCP server, so it does not spend the run writing browser scripts. With Mokt, Haiku 5.5 made complete copies as often as Sonnet 5.5 without it.</p>
+<h3>Can Claude Haiku copy a website?</h3>
+<p>Yes. With Mokt, Claude Haiku 5.5 made complete copies of live pages in 16 of 30 runs, at a median of $0.018 a page at API prices.</p>
+<h3>Is Claude Haiku cheaper than Sonnet for web pages?</h3>
+<p>Yes. A page copy cost $0.018 with Haiku and Mokt against $0.29 with Sonnet alone at API prices, about 16 times less, with the same share of complete copies.</p>
+<h3>Why does Claude Haiku refuse to copy a page?</h3>
+<p>In some runs Haiku treated a copy of a third-party page as a copyright problem and offered an original design instead. Saying what the copy is for, such as a local mock-up, makes the intent clear.</p>
+<h3>When should I use Sonnet instead of Haiku?</h3>
+<p>For sites built on web components and for documentation sites, and when a complete copy matters more than cost: Sonnet with Mokt made 30 complete copies of 33.</p>
+<h2>Source</h2>
+<p>Measured by Mokt in December 2026: Claude Code with Claude Haiku 5.5 and Claude Sonnet 5.5, run headless (<code>claude -p</code>), 11 public sites of different kinds, 3 runs per site and variant. Without Mokt the agent had Bash, Read, Write, Edit and WebFetch; with Mokt, the same plus the Mokt MCP server. Cost is what Claude Code reported at API prices, not a subscription bill. Full tables: <a href="https://mokt.dev/benchmark/">mokt.dev/benchmark</a>.</p>
+</main>
+<footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>

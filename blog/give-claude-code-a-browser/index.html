@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to give Claude Code a browser</title>
+<meta name="description" content="Claude Code cannot see web pages on its own. One plugin gives it a real Chrome: open pages, take screenshots, click, hover and copy pages with their CSS.">
+<link rel="canonical" href="https://mokt.dev/blog/give-claude-code-a-browser/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="How to give Claude Code a browser">
+<meta property="og:description" content="Claude Code cannot see web pages on its own. One plugin gives it a real Chrome: open pages, take screenshots, click, hover and copy pages with their CSS.">
+<meta property="og:url" content="https://mokt.dev/blog/give-claude-code-a-browser/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:modified_time" content="2026-12-11">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="Browser">
+<meta property="article:tag" content="MCP">
+<meta property="article:tag" content="Guides">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/blog/give-claude-code-a-browser.md">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "How to give Claude Code a browser (and Codex, Gemini CLI, Antigravity)",
+ "description": "Claude Code cannot see web pages on its own. One plugin gives it a real Chrome: open pages, take screenshots, click, hover and copy pages with their CSS.",
+ "url": "https://mokt.dev/blog/give-claude-code-a-browser/",
+ "mainEntityOfPage": "https://mokt.dev/blog/give-claude-code-a-browser/",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "keywords": [
+  "Claude Code",
+  "Browser",
+  "MCP",
+  "Guides"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "en",
+ "articleSection": "Guides"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "How to give Claude Code a browser (and Codex, Gemini CLI, Antigravity)",
+   "item": "https://mokt.dev/blog/give-claude-code-a-browser/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can Claude Code browse the web?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On its own Claude Code can fetch a page as text. To see the layout, take screenshots, click and hover, it needs a browser tool such as the Mokt plugin, which drives a real Chrome on your computer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I let Claude Code take a screenshot of a website?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Install the Mokt plugin and ask \"take a screenshot of <URL> at 1440 px\". Mokt opens the page in its own Chrome window and returns a PNG of the page, a block or the window."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Claude Code need Chrome?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For visual work, yes. Mokt uses Google Chrome on your computer and needs Node.js 22 or newer. It works on macOS, Windows and Linux."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work in Codex and Gemini CLI too?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The same plugin installs in Claude Code, Codex, Gemini CLI and Antigravity; each has a one-line install on mokt.dev."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<h1>How to give Claude Code a browser (and Codex, Gemini CLI, Antigravity)</h1>
+<p class="post-meta">Guides · 11 December 2026 · <a href="/blog/give-claude-code-a-browser.md">Markdown for agents</a></p>
+<p class="lead">Install a browser MCP server as a plugin. With Mokt, one prompt installs it, and Claude Code can then open any page in its own Chrome window, take screenshots at any width, click and hover, and save a page with its real CSS, fonts and images. It runs on your computer: no account, no cloud service.</p>
+<p>Out of the box Claude Code reads the web only as text: it can fetch a URL, but it does not see the layout, the styles, what happens on hover or what a menu looks like when it opens. For anything visual, it needs a real browser it can drive.</p>
+<h2>Install it in one prompt</h2>
+<p>Paste this into Claude Code:</p>
+<pre><code>Install the Mokt plugin from its GitHub repository disabro/mokt: run `claude plugin marketplace add disabro/mokt` and `claude plugin install mokt@mokt`. Then tell me in one sentence what Mokt lets me do, and to restart Claude Code and say “Set up Mokt”: it checks everything and shows me a first result.</code></pre>
+<p>Restart Claude Code and say "Set up Mokt". It checks that Node.js 22+ and Google Chrome are installed and takes a first screenshot. The same plugin works in Codex, Gemini CLI and Antigravity: the install prompts for each are on <a href="https://mokt.dev/#install">mokt.dev</a>.</p>
+<h2>What Claude Code can do with a browser</h2>
+<ul><li><b>See a page.</b> <code>shot</code> takes a PNG of the whole page, one block or the window, at any width: 375 px for mobile, 1440 px for desktop.</li><li><b>Understand a page cheaply.</b> <code>outline</code> returns a map of the page in 1–3k tokens: structure, repeated items, what opens what. The agent reads that instead of megabytes of HTML.</li><li><b>Click, hover and type.</b> <code>act</code> performs steps and returns what changed: a menu that opened, a label that switched, a new URL.</li><li><b>Find hidden states.</b> <code>probe</code> hovers everything that reacts to the mouse and reports tooltips, popups and hidden buttons.</li><li><b>Copy a page or a block.</b> <code>page</code> saves the whole page as one HTML file; <code>extract</code> returns one block with only the CSS it uses.</li><li><b>Check its own work.</b> <code>compare</code> measures the live page and your local build and lists the differences.</li></ul>
+<h2>Things to ask it</h2>
+<ul><li>"Take screenshots of my site at 375 and 1440 px."</li><li>"Open the menu on this page and show me what is inside."</li><li>"What changes on hover on this card?"</li><li>"Copy this pricing section into my project."</li><li>"Does my local build match the live page?"</li></ul>
+<h2>Is it safe</h2>
+<p>The browser runs on your computer, in a separate Chrome window with its own profile, so your own tabs and sign-ins are not touched. Mokt has no server and sends nothing anywhere; results are saved to <code>~/Downloads/mokt</code>. If a page needs a sign-in, you sign in yourself in that window. Mokt does not ask for passwords and does not get past paywalls or bot protection.</p>
+<h2>FAQ</h2>
+<h3>Can Claude Code browse the web?</h3>
+<p>On its own Claude Code can fetch a page as text. To see the layout, take screenshots, click and hover, it needs a browser tool such as the Mokt plugin, which drives a real Chrome on your computer.</p>
+<h3>How do I let Claude Code take a screenshot of a website?</h3>
+<p>Install the Mokt plugin and ask "take a screenshot of &lt;URL&gt; at 1440 px". Mokt opens the page in its own Chrome window and returns a PNG of the page, a block or the window.</p>
+<h3>Does Claude Code need Chrome?</h3>
+<p>For visual work, yes. Mokt uses Google Chrome on your computer and needs Node.js 22 or newer. It works on macOS, Windows and Linux.</p>
+<h3>Does it work in Codex and Gemini CLI too?</h3>
+<p>Yes. The same plugin installs in Claude Code, Codex, Gemini CLI and Antigravity; each has a one-line install on mokt.dev.</p>
+<h2>Source</h2>
+<p>Tool names and behaviour are from the Mokt documentation (<a href="https://mokt.dev/docs/">mokt.dev/docs</a>), Mokt 1.0.0, December 2026.</p>
+</main>
+<footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>
