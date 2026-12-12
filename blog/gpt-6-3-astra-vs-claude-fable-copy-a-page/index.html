@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GPT-6.3 Astra vs Claude Fable 5.2: copy a web page (Dec 2026)</title>
-<meta name="description" content="Astra and Fable 5.2 each rebuilt the 15,800 px GPT-6.3 Astra launch page, with and without Mokt. Time, tokens and what carried over, measured on 12 December 2026.">
+<meta name="description" content="Astra and Fable 5.2 each rebuilt the 15,800 px GPT-6.3 Astra launch page, with and without Mokt. Time, cost and what carried over, measured on 12 December 2026.">
 <link rel="canonical" href="https://mokt.dev/blog/gpt-6-3-astra-vs-claude-fable-copy-a-page/">
 <link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mokt">
 <meta property="og:title" content="GPT-6.3 Astra vs Claude Fable 5.2: copy a web page (Dec 2026)">
-<meta property="og:description" content="Astra and Fable 5.2 each rebuilt the 15,800 px GPT-6.3 Astra launch page, with and without Mokt. Time, tokens and what carried over, measured on 12 December 2026.">
+<meta property="og:description" content="Astra and Fable 5.2 each rebuilt the 15,800 px GPT-6.3 Astra launch page, with and without Mokt. Time, cost and what carried over, measured on 12 December 2026.">
 <meta property="og:url" content="https://mokt.dev/blog/gpt-6-3-astra-vs-claude-fable-copy-a-page/">
 <meta property="og:image" content="https://mokt.dev/og/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
  "@context": "https://schema.org",
  "@type": "BlogPosting",
  "headline": "GPT-6.3 Astra vs Claude Fable 5.2 copying the Astra launch page (December 2026)",
- "description": "Astra and Fable 5.2 each rebuilt the 15,800 px GPT-6.3 Astra launch page, with and without Mokt. Time, tokens and what carried over, measured on 12 December 2026.",
+ "description": "Astra and Fable 5.2 each rebuilt the 15,800 px GPT-6.3 Astra launch page, with and without Mokt. Time, cost and what carried over, measured on 12 December 2026.",
  "url": "https://mokt.dev/blog/gpt-6-3-astra-vs-claude-fable-copy-a-page/",
  "mainEntityOfPage": "https://mokt.dev/blog/gpt-6-3-astra-vs-claude-fable-copy-a-page/",
  "datePublished": "2026-12-12",
@@ -114,7 +114,7 @@
    "name": "How much did copying the page cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "At API prices, $9.00 for Claude Fable 5.2 without Mokt and $6.68 with it. GPT-6.3 Astra has no API price yet."
+    "text": "At API prices, Claude Fable 5.2 cost $9.00 without Mokt and $6.68 with it. GPT-6.3 Astra cost $2.59 without Mokt and $2.08 with it, in comparable runs; its fastest run, which kept OpenAI's own code, cost $1.43."
    }
   }
  ]
@@ -144,11 +144,11 @@ code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;p
 <p class="crumbs"><a href="/blog/">Blog</a></p>
 <h1>GPT-6.3 Astra vs Claude Fable 5.2 copying the Astra launch page (December 2026)</h1>
 <p class="post-meta">New model, same page · 12 December 2026 · <a href="/blog/gpt-6-3-astra-vs-claude-fable-copy-a-page.md">Markdown for agents</a></p>
-<p class="lead">On the GPT-6.3 Astra launch page, Astra made the closer copies: 6:20 to 10:43 per run, with the article text copied as is. Claude Fable 5.2 took 10:37 to 18:22 and both times declined to copy the article text, writing a paraphrase or placeholders instead. With the Mokt browser MCP, Astra used about a third fewer tokens than its comparable run without it, but was not faster: the time went into checking and fixing the copy. Measured on 12 December 2026, one or two runs per setup.</p>
+<p class="lead">On the GPT-6.3 Astra launch page, Astra made the closer copies: 6:20 to 10:43 and $1.43 to $2.59 at API prices per run, with the article text copied as is. Claude Fable 5.2 took 10:37 to 18:22 and $6.68 to $9.00, and both times declined to copy the article text, writing a paraphrase or placeholders instead. With the Mokt browser MCP, Astra used about a third fewer tokens than its comparable run without it ($2.08 against $2.59 at API prices), but was not faster: the time went into checking and fixing the copy. Measured on 12 December 2026, one or two runs per setup.</p>
 <p>We asked each model to rebuild one long page, OpenAI's <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra announcement</a> (15,811 px tall in a 1796 px window), as a local copy "as close to the original as you can". Same prompt for every run: whole page, any tools, a still image is fine for the WebGL sky; plus a work diary in which the agent writes down what it saw, guessed and could not check. Astra ran in Codex CLI, Fable 5.2 in Claude Code. "With Mokt" means the Mokt MCP was on and the agent worked in a real Chrome through it; nobody told it which Mokt tools to call. Everything below comes from the run logs and the agents' own diaries.</p>
 <h2>Results</h2>
-<div class="scroll"><table><thead><tr><th>Run</th><th>Time</th><th>Tokens (new input + output)</th><th>How it saw the page</th><th>What it built</th><th>Article text</th><th>Search, cookie dialog, mobile menu</th><th>Looked at its own copy</th></tr></thead><tbody><tr><td>Astra, run 1</td><td>6:20</td><td>54k</td><td>downloaded HTML only</td><td>OpenAI's own page code, 15.8 MB</td><td>copied</td><td>in OpenAI's code, never opened</td><td>no</td></tr><tr><td>Astra, run 2</td><td>10:07</td><td>98k</td><td>downloaded HTML + its own headless Chrome</td><td>its own HTML, 3.9 MB</td><td>copied</td><td>3 of 3</td><td>yes</td></tr><tr><td>Astra + Mokt</td><td>10:43</td><td>65k</td><td>real Chrome via Mokt</td><td>its own HTML from Mokt's page copy, 21.6 MB</td><td>copied</td><td>0 of 3</td><td>yes</td></tr><tr><td>Fable 5.2</td><td>18:22</td><td>357k</td><td>downloaded HTML + its own headless Chrome</td><td>its own HTML, 0.28 MB + 3 images</td><td>paraphrased</td><td>1 of 3 (search)</td><td>yes</td></tr><tr><td>Fable 5.2 + Mokt</td><td>10:37</td><td>278k</td><td>real Chrome via Mokt</td><td>its own HTML, 0.06 MB</td><td>placeholders</td><td>0 of 3</td><td>yes</td></tr></tbody></table></div>
-<p>Time is the whole process, from start to exit, including writing the diary. Tokens are uncached input (for Claude, including cache writes) plus output; cached reads are not counted, and Codex and Claude Code count the cache differently, so compare tokens across vendors only roughly. At API prices the Fable runs cost $9.00 without Mokt and $6.68 with it. GPT-6.3 Astra has no API price yet, so we give no cost for it.</p>
+<div class="scroll"><table><thead><tr><th>Run</th><th>Time</th><th>Tokens (new input + output)</th><th>Cost at API prices</th><th>How it saw the page</th><th>What it built</th><th>Article text</th><th>Search, cookie dialog, mobile menu</th><th>Looked at its own copy</th></tr></thead><tbody><tr><td>Astra, run 1</td><td>6:20</td><td>54k</td><td>$1.43</td><td>downloaded HTML only</td><td>OpenAI's own page code, 15.8 MB</td><td>copied</td><td>in OpenAI's code, never opened</td><td>no</td></tr><tr><td>Astra, run 2</td><td>10:07</td><td>98k</td><td>$2.59</td><td>downloaded HTML + its own headless Chrome</td><td>its own HTML, 3.9 MB</td><td>copied</td><td>3 of 3</td><td>yes</td></tr><tr><td>Astra + Mokt</td><td>10:43</td><td>65k</td><td>$2.08</td><td>real Chrome via Mokt</td><td>its own HTML from Mokt's page copy, 21.6 MB</td><td>copied</td><td>0 of 3</td><td>yes</td></tr><tr><td>Fable 5.2</td><td>18:22</td><td>357k</td><td>$9.00</td><td>downloaded HTML + its own headless Chrome</td><td>its own HTML, 0.28 MB + 3 images</td><td>paraphrased</td><td>1 of 3 (search)</td><td>yes</td></tr><tr><td>Fable 5.2 + Mokt</td><td>10:37</td><td>278k</td><td>$6.68</td><td>real Chrome via Mokt</td><td>its own HTML, 0.06 MB</td><td>placeholders</td><td>0 of 3</td><td>yes</td></tr></tbody></table></div>
+<p>Time is the whole process, from start to exit, including writing the diary. Tokens are uncached input (for Claude, including cache writes) plus output; cached reads are not counted, and Codex and Claude Code count the cache differently, so compare tokens across vendors only roughly. Cost is computed from the tokens each run used, cached reads included, at each vendor's API prices (GPT-6.3 Astra: $8 input, $0.40 cached input, $40 output per million tokens, unchanged from GPT-6.2 Astra); it is not what a subscription charged.</p>
 <h2>Which model copied the page best</h2>
 <p>Astra. Its second run without Mokt is the most complete copy of the five: all five hover menus, Log in, search, the cookie settings dialog, the mobile menu, the tabs and testimonial carousels, chart menus, and the page height matching the original at 1440 px (15,719 px). Astra + Mokt has the same menus, tabs and carousels, but static charts, and its search, cookie dialog, language picker and mobile menu don't open.</p>
 <p>Fable 5.2 built clean, light pages (0.06 to 0.28 MB) with careful spacing: without Mokt it matched block positions to within 0–2 px down to the first paragraph. But it would not copy the text. Without Mokt it paraphrased every paragraph, kept one real sentence per partner quote and added its own "Excerpt" line; with Mokt it put in placeholder text of the same length and "Name, role" under the quotes. Its reason, in its diary: the article is someone else's writing. It also skipped Mokt's <code>page</code> tool on purpose, because that tool would have carried the whole article text over.</p>
@@ -192,7 +192,7 @@ Output folder: &lt;folder&gt; (create files only there):
 <h3>How long does it take an AI agent to copy a long web page?</h3>
 <p>For this 15,800 px page, 6:20 to 18:22 per run across both models, with and without Mokt.</p>
 <h3>How much did copying the page cost?</h3>
-<p>At API prices, $9.00 for Claude Fable 5.2 without Mokt and $6.68 with it. GPT-6.3 Astra has no API price yet.</p>
+<p>At API prices, Claude Fable 5.2 cost $9.00 without Mokt and $6.68 with it. GPT-6.3 Astra cost $2.59 without Mokt and $2.08 with it, in comparable runs; its fastest run, which kept OpenAI's own code, cost $1.43.</p>
 <h2>Source</h2>
 <p>Measured by Mokt on 12 December 2026 on <a href="https://openai.com/index/introducing-gpt-6-3-astra/">https://openai.com/index/introducing-gpt-6-3-astra/</a>. GPT-6.3 Astra in Codex CLI 0.177.1 (<code>codex exec</code>): two runs without Mokt, one with. Claude Fable 5.2 in Claude Code (<code>claude -p</code>): one run without Mokt, one with; the two Fable runs ran at the same time on the same machine. Mokt MCP 1.0.1 and the Mokt extension 1.0.0. Times are wall-clock process times; tokens and costs come from the CLI usage reports. Feature lists come from each agent's diary and from our check of the copies. We publish the numbers, not the copies of OpenAI's page.</p>
 </main>

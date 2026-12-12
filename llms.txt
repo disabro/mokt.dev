@@ -103,7 +103,7 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 <!-- blog -->
 ## Blog
 
-- [GPT-6.3 Astra vs Claude Fable 5.2 copying the Astra launch page (December 2026)](https://mokt.dev/blog/gpt-6-3-astra-vs-claude-fable-copy-a-page.md): Astra and Fable 5.2 each rebuilt the 15,800 px GPT-6.3 Astra launch page, with and without Mokt. Time, tokens and what carried over, measured on 12 December 2026.
+- [GPT-6.3 Astra vs Claude Fable 5.2 copying the Astra launch page (December 2026)](https://mokt.dev/blog/gpt-6-3-astra-vs-claude-fable-copy-a-page.md): Astra and Fable 5.2 each rebuilt the 15,800 px GPT-6.3 Astra launch page, with and without Mokt. Time, cost and what carried over, measured on 12 December 2026.
 - [How to copy a website with AI: a local copy with real CSS in about a minute](https://mokt.dev/blog/copy-a-website-with-ai.md): How to have an AI coding agent copy a web page into a local HTML file with its real styles, fonts and images, and why a screenshot is not enough.
 - [We asked four Claude models to copy the Claude Fable 5.2 launch page](https://mokt.dev/blog/claude-fable-5-2-landing-copy.md): Haiku, Sonnet, Opus and Fable 5.2 each copied the Fable 5.2 launch page, with and without Mokt. With Mokt every model finished in about a minute, 2.5 to 9 times faster.
 - [How to give Claude Code a browser (and Codex, Gemini CLI, Antigravity)](https://mokt.dev/blog/give-claude-code-a-browser.md): Claude Code cannot see web pages on its own. One plugin gives it a real Chrome: open pages, take screenshots, click, hover and copy pages with their CSS.
