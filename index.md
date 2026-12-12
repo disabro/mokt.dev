@@ -1,0 +1,71 @@
+# Mokt — See it. Mokt it.
+
+> Let your AI agent capture a live web page with its styles and states, rebuild it in your project and check the rebuild against the original.
+
+Mokt is a local plugin for Claude Code, Codex, Gemini CLI and Antigravity: an MCP server and a skill. It runs on your computer in its own Chrome window. No server, no account, no telemetry. Free for you and your team. Needs Node.js 22 or newer and Google Chrome (macOS, Windows, Linux).
+
+With Mokt, an agent copies a page 3.6× faster with 57% fewer tokens than without it (median of 11 sites, see the [benchmark](https://mokt.dev/benchmark/)).
+
+How it works:
+
+1. Open a site you like.
+2. Your agent captures its design, styles and interactions.
+3. It rebuilds them and checks against the original.
+
+## What your agent can do
+
+- **See the page as code, not screenshots.** Headings, buttons, fields and links, each with a number the agent can click, and the real CSS behind them. Example ask: "How is the checkout page on our site built?"
+- **Use the browser.** The agent clicks, types and presses keys like a person, and after every step it sees what changed and what appeared. Example ask: "Search our help center for refunds and list every article that mentions them."
+- **Copy an element into your code.** A button, a card or a menu: the agent reads it, clicks through it, gathers its styles, fonts and images and brings them into your project. Example ask: "Copy the pricing card from our old site into the new landing page."
+- **Go beyond the screenshot.** Buttons, menus, pop-ups, hovers and tooltips: the agent works through each one, so the copy behaves like the original. Example ask: "Copy the signup form with all its states."
+- **Check the build against your design.** The agent measures both and lists what differs: sizes, spacing, colours and fonts, in pixels. Example ask: "Compare the new header on staging with my design."
+
+## Numbers
+
+Claude Code copied 11 different sites with and without Mokt, three runs each (Sonnet 5.5, December 2026):
+
+| | Without Mokt | With Mokt |
+| --- | --- | --- |
+| Time to copy the whole page | 183 s | 63 s (3.6× faster) |
+| Tokens used | 641k | 275k (57% fewer) |
+| Cost in Claude Code | $0.29 | $0.13 (60% cheaper) |
+| Complete copies | 16 / 33 | 30 / 33 |
+
+Biggest gains on landing pages and shops, none on simple documentation pages. Full results, including where Mokt does not help: https://mokt.dev/benchmark.md
+
+## Install
+
+Claude Code:
+
+```
+claude plugin marketplace add disabro/mokt
+claude plugin install mokt@mokt
+```
+
+Codex:
+
+```
+codex plugin marketplace add disabro/mokt
+codex plugin add mokt@mokt
+```
+
+Antigravity: `agy plugin install https://github.com/disabro/mokt`. Gemini CLI: `gemini extensions install https://github.com/disabro/mokt --consent`.
+
+Any MCP client: `npx -y mokt-mcp` (stdio).
+
+Then start a new session and say "Set up Mokt": the skill checks Node and Chrome and shows a first result. Step-by-step guide: https://github.com/disabro/mokt#readme
+
+Coming soon: a Chrome extension (save any block as PNG or HTML, or let the agent work in your own signed-in Chrome) and a Figma plugin (frames to text an agent can build from, and back).
+
+## Licence
+
+Mokt is source-available, not open source: the code is public on GitHub, and it is free for you and your team, including client work. Building Mokt into a product or service for others needs a commercial licence: https://mokt.dev/terms/
+
+## More for agents
+
+- [Mokt for AI agents](https://mokt.dev/ai.md): which tool to use for which request
+- [Docs](https://mokt.dev/docs.md)
+- [Benchmark](https://mokt.dev/benchmark.md)
+- [llms.txt](https://mokt.dev/llms.txt) · [llms-full.txt](https://mokt.dev/llms-full.txt)
+- [Blog](https://mokt.dev/blog/index.md)
+- [Support](https://mokt.dev/support/)

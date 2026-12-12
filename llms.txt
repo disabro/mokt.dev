@@ -95,6 +95,7 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 - [For AI agents: install in any client, workflows](https://mokt.dev/ai/)
 - [Docs page](https://mokt.dev/docs/)
 - [Benchmark: the same agent with and without Mokt](https://mokt.dev/benchmark/)
+- [Home page in Markdown](https://mokt.dev/index.md)
 - [Docs in Markdown](https://mokt.dev/docs.md)
 - [Privacy](https://mokt.dev/privacy/)
 - [Terms and licence](https://mokt.dev/terms/)
