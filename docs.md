@@ -110,7 +110,7 @@ Measured on 11 public sites of different kinds (landing pages, SPAs, web compone
 
 - Does Mokt send data anywhere? No. It has no server and no telemetry. Pages are fetched by Chrome on the user's computer; results stay in `~/Downloads/mokt`. The agent's provider sees the tool results, as with any tool.
 - Does it work with sites that need a sign-in? The user signs in in Mokt's Chrome window; Mokt never asks for passwords and does not bypass access controls.
-- Is it free? Yes, for personal and commercial work by you and your team. Building Mokt into a product or service for others needs a commercial licence: https://mokt.dev/terms/
+- Is it free? Yes, for personal and commercial work by you and your team, including client projects. Mokt is source-available, not open source: the code is public on GitHub, and building Mokt into a product or service for others needs a commercial licence: https://mokt.dev/terms/
 - Which agents? Claude Code, Codex, Gemini CLI and Antigravity now, ChatGPT desktop soon. Requirements: Node.js 22+, Google Chrome.
 
 ## Install
