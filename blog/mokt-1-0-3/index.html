@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mokt 1.0.3 release</title>
+<meta name="description" content="Mokt 1.0.3 makes page copies faster and helps your agent see what&#x27;s in the way, find more menus and check its own copy. How to update, and what&#x27;s coming next.">
+<link rel="canonical" href="https://mokt.dev/blog/mokt-1-0-3/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="Mokt 1.0.3 release">
+<meta property="og:description" content="Mokt 1.0.3 makes page copies faster and helps your agent see what&#x27;s in the way, find more menus and check its own copy. How to update, and what&#x27;s coming next.">
+<meta property="og:url" content="https://mokt.dev/blog/mokt-1-0-3/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:tag" content="Mokt">
+<meta property="article:tag" content="Release">
+<meta property="article:tag" content="MCP">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/blog/mokt-1-0-3.md">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Mokt 1.0.3: faster page copies, and getting ready for what's next",
+ "description": "Mokt 1.0.3 makes page copies faster and helps your agent see what's in the way, find more menus and check its own copy. How to update, and what's coming next.",
+ "url": "https://mokt.dev/blog/mokt-1-0-3/",
+ "mainEntityOfPage": "https://mokt.dev/blog/mokt-1-0-3/",
+ "datePublished": "2026-12-13",
+ "dateModified": "2026-12-13",
+ "keywords": [
+  "Mokt",
+  "Release",
+  "MCP"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "en"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Mokt 1.0.3: faster page copies, and getting ready for what's next",
+   "item": "https://mokt.dev/blog/mokt-1-0-3/"
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<h1>Mokt 1.0.3: faster page copies, and getting ready for what's next</h1>
+<p class="post-meta">13 December 2026 · <a href="/blog/mokt-1-0-3.md">Markdown for agents</a></p>
+<p class="lead">Mokt 1.0.3 is out. Copying a page is faster, and your agent gets a clearer picture of the page it is working on. It's a free update for everyone on 1.0.x, and the version the upcoming Mokt Chrome extension is built to work with, so now is a good time to update.</p>
+<h2>What's new</h2>
+<ul><li><b>Faster copies.</b> Copying a page by its address no longer waits several minutes after the copy is ready.</li><li><b>See what's in the way.</b> Your agent now knows what is open on top of the page and which buttons are covered or cut off, so it scrolls or closes the right thing first instead of guessing.</li><li><b>Find more menus.</b> Mokt picks up more menus that open on hover, so your agent can show you what's inside them.</li><li><b>Match the motion.</b> When a panel slides into view, your agent can reuse the original timing and easing instead of inventing its own.</li><li><b>Review the copy.</b> Comparing a copy with the original gives a similarity score and lists the biggest differences first: a missing section comes before a slightly different color. Ask for a screenshot with the differing pixels marked in red.</li><li><b>More room for your task.</b> Mokt takes up less of your agent's context on every request.</li></ul>
+<h2>How much faster</h2>
+<p>With Sonnet 5.5 across 11 sites, the median page copy with Mokt was 4.2× faster and used 76% fewer tokens than without it (runs without Mokt are from December 10). All 33 copies were complete.</p>
+<h2>How to update</h2>
+<p><b>Claude Code</b> — two commands, then restart Claude Code:</p>
+<pre><code>claude plugin marketplace update mokt
+claude plugin update mokt@mokt</code></pre>
+<p><b>Any other MCP client with <code>npx -y mokt-mcp</code></b> — restart the client. npx can keep an older copy around; to always get the newest version, use <code>mokt-mcp@latest</code> in the config.</p>
+<p><b>Codex and setups from the repository</b> — pull <a href="https://github.com/disabro/mokt">github.com/disabro/mokt</a> again or download the 1.0.3 archive from <a href="https://github.com/disabro/mokt/releases/latest">Releases</a>, copy the skill again and restart.</p>
+<h2>What's next</h2>
+<p>Two more ways to use Mokt are on the way:</p>
+<ul><li><b>The Mokt Chrome extension</b> — work with your agent in the Chrome you already use, signed in, with your tabs.</li><li><b>The Mokt Figma plugin</b> — hand your agent a Figma layout as text it can build from.</li></ul>
+<p>Both are coming soon. Update to 1.0.3 now and you'll be ready when they arrive. To hear first, follow <a href="https://mokt.dev/blog/rss.xml">the blog feed</a> or watch <a href="https://github.com/disabro/mokt">the repository</a>.</p>
+</main>
+<footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>
