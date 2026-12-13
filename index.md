@@ -1,8 +1,8 @@
 # Mokt — See it. Mokt it.
 
-> Let your AI agent capture a live web page with its styles and states, rebuild it in your project and check the rebuild against the original.
+> Give your AI agent the real design of a live page: styles, fonts, menus and hover states. It rebuilds the page in your project, reuses the components you already have and checks the result against the original.
 
-Mokt is a local plugin for Claude Code, Codex, Gemini CLI and Antigravity: an MCP server and a skill. It runs on your computer in its own Chrome window. No server, no account, no telemetry. Free for you and your team. Needs Node.js 22 or newer and Google Chrome (macOS, Windows, Linux).
+Mokt is for designers and front-end developers who work with AI agents. It is a local plugin for Claude Code, Codex, Gemini CLI and Antigravity: an MCP server and a skill. It runs on your computer in its own Chrome window. No server, no account, no telemetry. Free for you and your team. Needs Node.js 22 or newer and Google Chrome (macOS, Windows, Linux).
 
 With Mokt, an agent copies a page 3.6× faster with 57% fewer tokens than without it (median of 11 sites, see the [benchmark](https://mokt.dev/benchmark/)).
 
@@ -10,12 +10,12 @@ How it works:
 
 1. Open a site you like.
 2. Your agent captures its design, styles and interactions.
-3. It rebuilds them and checks against the original.
+3. It rebuilds them with your components and checks against the original.
 
 ## What your agent can do
 
+- **Find it in your own code.** Point at an element on a page and Mokt finds the closest component in your project: the file, what matches and what differs, so the agent reuses it instead of writing a near-copy. In our test on three open-source design systems, the right component was in the top three for 26 of 26 elements. Example ask: "Find this component in my project and reuse it instead of writing a new one."
 - **See the page as code, not screenshots.** Headings, buttons, fields and links, each with a number the agent can click, and the real CSS behind them. Example ask: "How is the checkout page on our site built?"
-- **Use the browser without misclicks.** From a screenshot an agent guesses where to click; with Mokt it sees the buttons and fields themselves and what is covered or off-screen, clicks the element, types like a person and checks what changed after every step. Example ask: "Search our help center for refunds and list every article that mentions them."
 - **Copy an element into your code.** A button, a card or a menu: the agent reads it, clicks through it, gathers its styles, fonts and images and brings them into your project. Example ask: "Copy the pricing card from our old site into the new landing page."
 - **Go beyond the screenshot.** Buttons, menus, pop-ups, hovers and tooltips: the agent works through each one, so the copy behaves like the original. Example ask: "Copy the signup form with all its states."
 - **Check the build against your design.** The agent measures both and lists what differs: sizes, spacing, colours and fonts, in pixels. Example ask: "Compare the new header on staging with my design."

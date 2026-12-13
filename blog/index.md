@@ -2,6 +2,8 @@
 
 > Measurements and guides: which model and which setup an AI coding agent should use to copy, rebuild and check web pages.
 
+- ["Mokt 1.1: find the same component in your code"](https://mokt.dev/blog/mokt-1-1.md) (2026-12-14): Mokt 1.1 lets your agent find the component you already have in your project and reuse it instead of writing a near-copy. How well it works, and how to update.
+- [How to make an AI agent reuse your existing component instead of rebuilding it from a screenshot](https://mokt.dev/blog/find-the-same-component-in-your-code.md) (2026-12-14): Point your agent at an element on a page and Mokt finds the closest component you already have in your project, with what matches and what differs. In our test the right file was in the top three for 26 of 26 elements.
 - [Mokt 1.0.3: faster page copies, and getting ready for what's next](https://mokt.dev/blog/mokt-1-0-3.md) (2026-12-13): Mokt 1.0.3 makes page copies faster and helps your agent see what's in the way, find more menus and check its own copy. How to update, and what's coming next.
 - [GPT-6.3 Astra vs Claude Fable 5.2 copying the Astra launch page (December 2026)](https://mokt.dev/blog/gpt-6-3-astra-vs-claude-fable-copy-a-page.md) (2026-12-12): Astra and Fable 5.2 each rebuilt the 15,800 px GPT-6.3 Astra launch page, with and without Mokt. Time, cost and what carried over, measured on 12 December 2026.
 - [How to copy a website with AI: a local copy with real CSS in about a minute](https://mokt.dev/blog/copy-a-website-with-ai.md) (2026-12-11): How to have an AI coding agent copy a web page into a local HTML file with its real styles, fonts and images, and why a screenshot is not enough.
