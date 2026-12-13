@@ -15,7 +15,7 @@ How it works:
 ## What your agent can do
 
 - **See the page as code, not screenshots.** Headings, buttons, fields and links, each with a number the agent can click, and the real CSS behind them. Example ask: "How is the checkout page on our site built?"
-- **Use the browser.** The agent clicks, types and presses keys like a person, and after every step it sees what changed and what appeared. Example ask: "Search our help center for refunds and list every article that mentions them."
+- **Use the browser without misclicks.** From a screenshot an agent guesses where to click; with Mokt it sees the buttons and fields themselves and what is covered or off-screen, clicks the element, types like a person and checks what changed after every step. Example ask: "Search our help center for refunds and list every article that mentions them."
 - **Copy an element into your code.** A button, a card or a menu: the agent reads it, clicks through it, gathers its styles, fonts and images and brings them into your project. Example ask: "Copy the pricing card from our old site into the new landing page."
 - **Go beyond the screenshot.** Buttons, menus, pop-ups, hovers and tooltips: the agent works through each one, so the copy behaves like the original. Example ask: "Copy the signup form with all its states."
 - **Check the build against your design.** The agent measures both and lists what differs: sizes, spacing, colours and fonts, in pixels. Example ask: "Compare the new header on staging with my design."
@@ -55,7 +55,7 @@ Any MCP client: `npx -y mokt-mcp` (stdio).
 
 Then start a new session and say "Set up Mokt": the skill checks Node and Chrome and shows a first result. Step-by-step guide: https://github.com/disabro/mokt#readme
 
-Coming soon: a Chrome extension (save any block as PNG or HTML, or let the agent work in your own signed-in Chrome) and a Figma plugin (frames to text an agent can build from, and back).
+Coming soon: a Chrome extension (save any block as PNG or HTML, or let the agent work in your own signed-in Chrome) and a Figma plugin (frames to text and assets an agent can build from, without Dev Mode or Figma MCP).
 
 ## Licence
 
