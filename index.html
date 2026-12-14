@@ -225,6 +225,7 @@ code{overflow-wrap:anywhere}
 .end-b{color:var(--bg);text-decoration:none;font-size:14px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:999px;padding:7px 14px}
 .end-b:hover{background:color-mix(in srgb,var(--bg) 10%,transparent)}
 .end-soon{font-size:13px;color:color-mix(in srgb,var(--bg) 50%,transparent)}
+.end-go{display:block;flex:none;line-height:0;margin:-8px 0}.end-go img{display:block;height:40px;width:auto}
 footer{margin-top:clamp(64px,7vw,112px)}
 @media(max-width:900px){.rg-r{grid-template-columns:1fr}.rg-t{justify-self:start}.end{grid-template-columns:1fr}}
 footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
@@ -325,7 +326,7 @@ html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate 
 
 <section class="band sec" id="parts2"><div class="wrap">
   <h2>One toolkit. Three ways in.</h2>
-  <p class="lede">The MCP server is available now. The Chrome extension and the Figma plugin are coming soon</p>
+  <p class="lede">The MCP server and the Chrome extension are available now. The Figma plugin is coming soon</p>
   <div class="reg"><div class="rg-r"><div class="rg-n"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11 17l4.5 3.5L11 24M19 25h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>MCP server</h3><span class="rg-l">Available now</span></div></div><p>For Claude Code, Codex, Cursor and other agents, with a skill. It opens sites in its own Chrome with a separate profile: your logins, cookies and tabs stay out of reach. Sign in there once if a site needs it. Want the agent in your own signed-in Chrome? That comes with the bridge in the Chrome extension, soon</p></div><div class="rg-r"><div class="rg-n"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 11.5h7a3.5 3.5 0 1 1 7 0h7v7a3.5 3.5 0 1 1 0 7v7H8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><div><h3>Chrome extension</h3><span class="rg-l">Coming soon</span></div></div><p>Pick any block on a page and save it as PNG or HTML. Or let the agent work in your own signed-in Chrome, with a key only you can paste</p></div><div class="rg-r"><div class="rg-n"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="12.5" cy="12.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="21.5" y="6.5" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="6.5" y="21.5" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M27.5 22v11M22 27.5h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><div><h3>Figma plugin</h3><span class="rg-l">Coming soon</span></div></div><p>Turns a Figma frame into text and assets an agent can build from. Works in the free Design mode, without Dev Mode or Figma MCP</p></div></div>
 </div></section>
 
@@ -381,7 +382,7 @@ html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate 
       <p class="end-lic">Free for you and your team. Building Mokt into a product or service? <a href="https://mokt.dev/terms/">Commercial licence</a></p>
     </div>
     <div class="end-list">
-      <div class="end-row"><span>Chrome extension</span><span class="end-soon">Coming soon</span></div>
+      <div class="end-row"><span>Chrome extension</span><a class="end-go" href="https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh" target="_blank" rel="noopener"><img src="/chrome-web-store.png" width="142" height="40" alt="Available in the Chrome Web Store"></a></div>
       <div class="end-row"><span>Figma plugin</span><span class="end-soon">Coming soon</span></div>
     </div>
   </div>
