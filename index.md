@@ -2,7 +2,7 @@
 
 > Give your AI agent the real design of a live page: styles, fonts, menus and hover states. It rebuilds the page in your project, reuses the components you already have and checks the result against the original.
 
-Mokt is for designers and front-end developers who work with AI agents. It is a local plugin for Claude Code, Codex, Gemini CLI and Antigravity: an MCP server and a skill. It runs on your computer in its own Chrome window. No server, no account, no telemetry. Free for you and your team. Needs Node.js 22 or newer and Google Chrome (macOS, Windows, Linux).
+Mokt is for designers and front-end developers who work with AI agents. It is a local plugin for Claude Code, Codex, Gemini CLI and Antigravity: an MCP server and a skill. It runs on your computer in its own Chrome window with a separate profile, away from your logins, cookies and tabs (sign in there once if a site needs it; the agent in your own signed-in Chrome comes with the Chrome extension, soon). No server, no account, no telemetry. Free for you and your team. Needs Node.js 22 or newer and Google Chrome (macOS, Windows, Linux).
 
 With Mokt, an agent copies a page 3.6× faster with 57% fewer tokens than without it (median of 11 sites, see the [benchmark](https://mokt.dev/benchmark/)).
 
