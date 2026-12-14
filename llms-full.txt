@@ -166,6 +166,7 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 - [Source, install guide, license](https://github.com/disabro/mokt)
 - [npm package mokt-mcp](https://www.npmjs.com/package/mokt-mcp)
 - [Context7 docs](https://context7.com/disabro/mokt)
+- [Mokt for Chrome: the browser extension (copy code, PNG of any element, agent bridge)](https://mokt.dev/extension/)
 - [Privacy](https://mokt.dev/privacy/)
 - [Terms and licence](https://mokt.dev/terms/)
 - [Support](https://mokt.dev/support/)

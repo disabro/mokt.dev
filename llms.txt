@@ -97,6 +97,7 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 - [Benchmark: the same agent with and without Mokt](https://mokt.dev/benchmark/)
 - [Home page in Markdown](https://mokt.dev/index.md)
 - [Docs in Markdown](https://mokt.dev/docs.md)
+- [Mokt for Chrome: the browser extension (copy code, PNG of any element, agent bridge)](https://mokt.dev/extension/)
 - [Privacy](https://mokt.dev/privacy/)
 - [Terms and licence](https://mokt.dev/terms/)
 - [Support](https://mokt.dev/support/)

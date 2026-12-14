@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mokt for Chrome — copy a site's code, PNG of any element, your AI agent in your Chrome</title>
+<meta name="description" content="Free Chrome extension for designers and front-end developers. Copy any block of a site as code for an AI agent, save any element as a sharp PNG, freeze hover menus, and let your AI agent work in your own Chrome.">
+<meta property="og:title" content="Mokt for Chrome">
+<meta property="og:description" content="Copy a site's code in one click, save any element as a sharp PNG, and let your AI agent work in your Chrome.">
+<meta property="og:image" content="https://mokt.dev/og/extension.jpg">
+<meta property="og:url" content="https://mokt.dev/extension/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mokt.dev/extension/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mokt for Chrome","applicationCategory":"DeveloperApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://mokt.dev/extension/","downloadUrl":"https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh","publisher":{"@type":"Person","name":"Denis Zhelonkin"}}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:48px 0 16px}
+h2{font:400 clamp(28px,3.4vw,36px)/1.15 Newsreader,Georgia,serif;letter-spacing:-.01em;margin:0 0 8px}
+p{margin:0 0 12px}.lede{font-size:20px;color:var(--soft);max-width:640px;margin-bottom:24px}
+a{color:var(--clay)}
+.cws{display:inline-block;line-height:0}.cws img{height:48px;width:auto;display:block}
+.hero-meta{margin:12px 0 0;color:var(--soft);font-size:15px}
+.shot{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#f0ede8}
+.hero .shot{margin-top:40px}
+.f{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:center;padding:64px 0;border-top:1px solid var(--line)}
+.hero{padding-bottom:64px}
+.f p{color:var(--soft)}
+kbd{font:500 13px/1 ui-monospace,Menlo,monospace;padding:3px 6px;border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+.more{padding:64px 0 0;border-top:1px solid var(--line)}
+.more ul{padding-left:22px;color:var(--soft)}.more li{margin:6px 0}
+.end{margin-top:64px;padding:40px;border-radius:16px;background:light-dark(#f0ede8,#2a2927);text-align:center}
+.end h2{margin-bottom:16px}.end .cws{margin-top:8px}
+footer{max-width:960px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+@media (max-width:760px){.f{grid-template-columns:1fr;gap:20px;padding:48px 0}.end{padding:28px 20px}}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<section class="hero">
+<h1>Mokt for Chrome</h1>
+<p class="lede">A small menu for any web page: copy a block as code your AI agent can rebuild, save any element as a sharp PNG, freeze hover menus. And with Mokt MCP, your AI agent works right in your Chrome.</p>
+<a class="cws" href="https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh" target="_blank" rel="noopener"><img src="/chrome-web-store.png" width="170" height="48" alt="Available in the Chrome Web Store"></a>
+<p class="hero-meta">Free. No account. Nothing leaves your computer.</p>
+</section>
+
+<section class="f">
+<div><h2>Copy a site's code</h2>
+<p>Click any block on a page. Mokt copies it as text an AI agent can rebuild: sizes, spacing, colors, fonts, text and images.</p>
+<p>Paste it into Claude, ChatGPT or Codex, or download a zip with the images.</p></div>
+<img class="shot" src="/extension/2-copy-code.webp" width="1280" height="800" alt="Copy code: a card turned into text with sizes, colors and fonts" loading="lazy">
+</section>
+
+<section class="f">
+<div><h2>PNG of any element</h2>
+<p>Point at a button, a card or a whole section and get it exactly as on the page: rounded corners and shadows kept, with or without the background.</p>
+<p>Or drag a frame around any area. 1x to 4x, 1080 or 1920 px wide. Download or copy.</p></div>
+<img class="shot" src="/extension/3-png.webp" width="1280" height="800" alt="Screenshot: a card saved as a PNG with its shadow" loading="lazy">
+</section>
+
+<section class="f">
+<div><h2>Pause the page</h2>
+<p>Freeze stops animations and timers. Menus and tooltips that open on hover stay open, so you can look at them and capture them.</p>
+<p><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Z</kbd></p></div>
+<img class="shot" src="/extension/4-pause.webp" width="1280" height="800" alt="Freeze: a hover menu stays open" loading="lazy">
+</section>
+
+<section class="f">
+<div><h2>Remove what gets in the way</h2>
+<p>Hide cookie banners, chat buttons and pop-ups before you take a screenshot. <kbd>⌘Z</kbd> or <kbd>Ctrl+Z</kbd> brings them back.</p></div>
+<img class="shot" src="/extension/5-erase.webp" width="1280" height="800" alt="Erase: a cookie banner removed from the page" loading="lazy">
+</section>
+
+<section class="f">
+<div><h2>Your AI agent in your Chrome</h2>
+<p>With <a href="/">Mokt MCP</a>, agents such as Claude Code and Codex open pages, see how they are built and save them as HTML. The extension lets them do it right here, with your sign-ins: no second browser, no logging in again.</p>
+<p>Setup is in the extension options: copy a prompt to your agent, then paste the key it puts on your clipboard. The connection goes only to Mokt on your own computer, and only with that key.</p></div>
+<img class="shot" src="/extension/1-agent.webp" width="1280" height="800" alt="The agent bridge: an AI agent working in the person's own Chrome" loading="lazy">
+</section>
+
+<section class="more">
+<h2>Good to know</h2>
+<ul>
+<li>Shortcuts: <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>F</kbd> opens the menu, <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd> takes a screenshot, <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> freezes the page. Change them at <code>chrome://extensions/shortcuts</code>.</li>
+<li>No server, no accounts, no analytics. Screenshots and copied code go to your clipboard or your Downloads folder. <a href="/privacy/">Privacy</a></li>
+<li>The menu works without Mokt MCP. The agent bridge needs Mokt MCP: <a href="/#start">install it with one prompt</a>.</li>
+</ul>
+</section>
+
+<section class="end">
+<h2>Add Mokt to Chrome</h2>
+<a class="cws" href="https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh" target="_blank" rel="noopener"><img src="/chrome-web-store.png" width="170" height="48" alt="Available in the Chrome Web Store"></a>
+</section>
+</main>
+<footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/extension/">Chrome extension</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>
