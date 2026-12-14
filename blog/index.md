@@ -2,6 +2,7 @@
 
 > Measurements and guides: which model and which setup an AI coding agent should use to copy, rebuild and check web pages.
 
+- [Mokt for Chrome is in the Chrome Web Store](https://mokt.dev/blog/mokt-for-chrome.md) (2026-12-14): The Mokt extension is out in the Chrome Web Store. Copy any block of a site as code for your AI agent, save any element as a sharp PNG, and let your agent work in your own signed-in Chrome.
 - ["Mokt 1.1: find the same component in your code"](https://mokt.dev/blog/mokt-1-1.md) (2026-12-14): Mokt 1.1 lets your agent find the component you already have in your project and reuse it instead of writing a near-copy. How well it works, and how to update.
 - [How to make an AI agent reuse your existing component instead of rebuilding it from a screenshot](https://mokt.dev/blog/find-the-same-component-in-your-code.md) (2026-12-14): Point your agent at an element on a page and Mokt finds the closest component you already have in your project, with what matches and what differs. In our test the right file was in the top three for 26 of 26 elements.
 - [Mokt 1.0.3: faster page copies, and getting ready for what's next](https://mokt.dev/blog/mokt-1-0-3.md) (2026-12-13): Mokt 1.0.3 makes page copies faster and helps your agent see what's in the way, find more menus and check its own copy. How to update, and what's coming next.
