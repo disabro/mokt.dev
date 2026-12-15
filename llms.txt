@@ -105,6 +105,7 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 <!-- blog -->
 ## Blog
 
+- [Does OpenAI Skydive read the DOM? What a live video of your screen can and can't tell an agent](https://mokt.dev/blog/does-skydive-read-the-dom.md): Skydive watches a live video of your screen; OpenAI documents no access to the DOM or CSS. A test where two different CSS rules give the same pixels shows what that means for design work.
 - [Mokt for Chrome is in the Chrome Web Store](https://mokt.dev/blog/mokt-for-chrome.md): The Mokt extension is out in the Chrome Web Store. Copy any block of a site as code for your AI agent, save any element as a sharp PNG, and let your agent work in your own signed-in Chrome.
 - ["Mokt 1.1: find the same component in your code"](https://mokt.dev/blog/mokt-1-1.md): Mokt 1.1 lets your agent find the component you already have in your project and reuse it instead of writing a near-copy. How well it works, and how to update.
 - [How to make an AI agent reuse your existing component instead of rebuilding it from a screenshot](https://mokt.dev/blog/find-the-same-component-in-your-code.md): Point your agent at an element on a page and Mokt finds the closest component you already have in your project, with what matches and what differs. In our test the right file was in the top three for 26 of 26 elements.

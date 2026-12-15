@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does OpenAI Skydive read the DOM?</title>
+<meta name="description" content="Skydive watches a live video of your screen; OpenAI documents no access to the DOM or CSS. A test where two different CSS rules give the same pixels shows what that means for design work.">
+<link rel="canonical" href="https://mokt.dev/blog/does-skydive-read-the-dom/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="Does OpenAI Skydive read the DOM?">
+<meta property="og:description" content="Skydive watches a live video of your screen; OpenAI documents no access to the DOM or CSS. A test where two different CSS rules give the same pixels shows what that means for design work.">
+<meta property="og:url" content="https://mokt.dev/blog/does-skydive-read-the-dom/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+<meta property="article:tag" content="Skydive">
+<meta property="article:tag" content="OpenAI">
+<meta property="article:tag" content="Computer use">
+<meta property="article:tag" content="CSS">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/blog/does-skydive-read-the-dom.md">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Does OpenAI Skydive read the DOM? What a live video of your screen can and can't tell an agent",
+ "description": "Skydive watches a live video of your screen; OpenAI documents no access to the DOM or CSS. A test where two different CSS rules give the same pixels shows what that means for design work.",
+ "url": "https://mokt.dev/blog/does-skydive-read-the-dom/",
+ "mainEntityOfPage": "https://mokt.dev/blog/does-skydive-read-the-dom/",
+ "datePublished": "2026-12-15",
+ "dateModified": "2026-12-15",
+ "keywords": [
+  "Skydive",
+  "OpenAI",
+  "Computer use",
+  "CSS"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "en",
+ "articleSection": "Guides"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Does OpenAI Skydive read the DOM? What a live video of your screen can and can't tell an agent",
+   "item": "https://mokt.dev/blog/does-skydive-read-the-dom/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does OpenAI Skydive read the DOM or HTML of a web page?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "OpenAI's Skydive announcement, help page and system card do not mention reading the DOM, HTML, CSS or the accessibility tree. Skydive gets a live video feed of the screen and sees what you can see on it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does Skydive see the screen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It receives a continuous live video feed of the whole desktop, including while its own actions run, instead of one screenshot per step. Voice is streamed into the model as audio tokens."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much faster is Skydive than ChatGPT's earlier computer use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "OpenAI reports 17× faster reaction to new information on screen on the Default tier and 26× on Fastest, and OSWorld 2.1 tasks taking about 2 minutes instead of 11 with similar accuracy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can an AI agent copy exact CSS from a screenshot or a video?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not reliably. Different CSS rules can render to identical pixels: in our test, gap: 16px and margin-left: 1rem gave byte-identical screenshots. Exact values come from the browser, for example through getComputedStyle."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Skydive available on Windows?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not yet. At launch on 14 December 2026 it runs in the ChatGPT desktop app for macOS 26 or later, for Pro users outside the EEA, the UK and Switzerland and for Business Premium users; OpenAI says Windows is coming."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<h1>Does OpenAI Skydive read the DOM? What a live video of your screen can and can't tell an agent</h1>
+<p class="post-meta">Guides · 15 December 2026 · <a href="/blog/does-skydive-read-the-dom.md">Markdown for agents</a></p>
+<p class="lead">No, as far as OpenAI documents it. Skydive, launched on 14 December 2026, gets a live video feed of your desktop and acts with the mouse and keyboard; its help page says it sees what is on your screen, and none of OpenAI's Skydive pages mention reading the DOM, HTML, CSS or the accessibility tree. For clicking through apps that is enough, and much faster than before. For design work it leaves one gap: two different CSS rules can produce exactly the same pixels, and no amount of watching tells them apart.</p>
+<p>This post is based on OpenAI's Skydive announcement, its help article and the GPT-6.1 Terra system card (all read on 15 December 2026), and on a small test we ran in Chromium the same day. We did not run Skydive itself in the test.</p>
+<h2>How does Skydive see the screen?</h2>
+<p>Earlier computer use worked in turns: take a screenshot, send it, pick an action, take a new screenshot to see what happened. Skydive instead sends a live video feed of the entire desktop, so the model sees the screen continuously, including while its own actions are running. Your voice goes into the model as a stream of audio tokens. OpenAI's system card names GPT-6.1 Terra as the model.</p>
+<p>The help page puts the limit plainly: Skydive can only see what you can see on your screen at any given moment. On macOS it asks for two permissions: Screen Recording to see, and a separate one (listed as Accessibility) to click and type.</p>
+<p>OpenAI does not publish the frame rate, the resolution or how the video is compressed.</p>
+<h2>How much faster is it?</h2>
+<p>OpenAI measured two things against the same model in ChatGPT's earlier computer use (GPT-6.1 Terra on the Fast tier):</p>
+<div class="scroll"><table><thead><tr><th>What was measured</th><th>Result</th></tr></thead><tbody><tr><td>Time to see new information on screen and click</td><td>17× faster on Default, 26× faster on Fastest</td></tr><tr><td>A task in OSWorld 2.1, start to finish</td><td>About 2 minutes instead of 11, with similar accuracy</td></tr></tbody></table></div>
+<p>So most of the gain is in how the model sees and reacts, not in a different model. These are OpenAI's numbers; we have not measured them.</p>
+<h2>What can an agent learn from pixels alone?</h2>
+<p>A lot. From video, a model can read text, find a button, tell which of three gear icons belongs to the second project, and check that a dialog really opened after a click. A stream also catches things screenshots miss: a menu that flashes open and closes while the cursor moves, a spinner that never stops.</p>
+<p>What pixels can't carry is how the page was built. The CSS behind a layout is not in the picture, only its result.</p>
+<h2>Two CSS rules, one identical screenshot</h2>
+<p>We made one page with two buttons in a flex row and two ways to space them:</p>
+<pre><code>.pair { display: flex }
+
+/* A: the row sets the gap */
+.a { gap: 16px }
+
+/* B: the second button pushes itself away */
+.b button + button { margin-left: 1rem }</code></pre>
+<p>At the default root font size of 16 px, both variants put the buttons 16 px apart. We took a 600 × 210 screenshot of each in Chromium 156 at device pixel ratio 1 and compared them.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Variant A</th><th>Variant B</th></tr></thead><tbody><tr><td>Screenshot, root font 16 px</td><td>identical</td><td>identical</td></tr><tr><td>SHA-256 of the PNG</td><td><code>7d12007a…3e5097</code></td><td><code>7d12007a…3e5097</code></td></tr><tr><td>Gap after root font → 20 px</td><td>still 16 px</td><td>20 px (1 191 pixels differ)</td></tr><tr><td><code>getComputedStyle</code>: row <code>column-gap</code></td><td>16px</td><td>normal</td></tr><tr><td><code>getComputedStyle</code>: second button <code>margin-left</code></td><td>0px</td><td>16px</td></tr></tbody></table></div>
+<p>The two screenshots are the same file, byte for byte. An agent that only sees them has a coin flip, however good its vision is and however many frames it watches. The difference shows only when something changes the conditions, here a bigger root font, or when you read the styles from the browser, where it is visible at once.</p>
+<p>For a designer this is the difference between a copy that looks right today and one that still behaves right when the text size, the content or the screen width changes.</p>
+<h2>When is watching enough, and when do you need the page itself?</h2>
+<p>Watching is enough when the job is to use an interface: open a menu, fill a form, check that a dialog appeared, find where a hover menu closes too early.</p>
+<p>You need the page itself when the job is to rebuild an interface: exact spacing and sizes, the fonts that are actually loaded, CSS variables, how a block reflows at other widths, hover and open states that are in the CSS but not on screen yet.</p>
+<p>That second job is what we build Mokt for. It is a plugin for Claude Code, Codex, Gemini CLI and Antigravity, with a <a href="https://mokt.dev/extension/">Chrome extension</a>. It hands the agent the page instead of a picture of it: a numbered map of headings, buttons and fields, the computed CSS of a block, every state that opens on hover, and a saved copy of the page with its fonts and images. Seeing and reading are different jobs; a design workflow needs both.</p>
+<h2>FAQ</h2>
+<h3>Does OpenAI Skydive read the DOM or HTML of a web page?</h3>
+<p>OpenAI's Skydive announcement, help page and system card do not mention reading the DOM, HTML, CSS or the accessibility tree. Skydive gets a live video feed of the screen and sees what you can see on it.</p>
+<h3>How does Skydive see the screen?</h3>
+<p>It receives a continuous live video feed of the whole desktop, including while its own actions run, instead of one screenshot per step. Voice is streamed into the model as audio tokens.</p>
+<h3>How much faster is Skydive than ChatGPT's earlier computer use?</h3>
+<p>OpenAI reports 17× faster reaction to new information on screen on the Default tier and 26× on Fastest, and OSWorld 2.1 tasks taking about 2 minutes instead of 11 with similar accuracy.</p>
+<h3>Can an AI agent copy exact CSS from a screenshot or a video?</h3>
+<p>Not reliably. Different CSS rules can render to identical pixels: in our test, <code>gap: 16px</code> and <code>margin-left: 1rem</code> gave byte-identical screenshots. Exact values come from the browser, for example through <code>getComputedStyle</code>.</p>
+<h3>Is Skydive available on Windows?</h3>
+<p>Not yet. At launch on 14 December 2026 it runs in the ChatGPT desktop app for macOS 26 or later, for Pro users outside the EEA, the UK and Switzerland and for Business Premium users; OpenAI says Windows is coming.</p>
+<h2>Source</h2>
+<ul><li>OpenAI, <a href="https://openai.com/index/meet-skydive/">Meet Skydive</a>, 14 December 2026: the live video feed, audio tokens, the 17× / 26× and 2 vs 11 minute figures, availability.</li><li>OpenAI Help Center, <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac">Using Skydive on your Mac</a>: what Skydive can see, macOS permissions, requirements.</li><li>OpenAI, <a href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive">GPT-6.1 Terra system card, Skydive appendix</a>, added 14 December 2026: the model.</li><li>Our test, 15 December 2026: one HTML page with two variants, screenshots at 600 × 210, device pixel ratio 1, Chromium 156.0.8078.100; computed styles read with <code>getComputedStyle</code>. One run per variant: the screenshots are deterministic, so repeating it gives the same hashes. Skydive itself was not part of the test.</li></ul>
+</main>
+<footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>
