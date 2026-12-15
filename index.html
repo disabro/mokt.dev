@@ -530,5 +530,14 @@ document.addEventListener('click', (e) => { if (!e.target.closest('a[href^="#"]'
 </script>
 <script>/* телефон: правая колонка всегда «с Mokt» — подпись над списком, в пунктах только модель */
 (function(){var mq=matchMedia('(max-width:760px)');var o=[].slice.call(document.querySelectorAll('.pk select[data-side="m"] option'));o.forEach(function(x){x.dataset.full=x.textContent});function f(){o.forEach(function(x){x.textContent=mq.matches?x.dataset.full.replace(' + Mokt',''):x.dataset.full})}f();mq.addEventListener('change',f)})();</script>
+<script>
+// Пасхалка: клик по голове Mokt в заголовке — звук «Mokt it»
+(function(){var a;document.querySelectorAll('.h1-face').forEach(function(f){
+f.setAttribute('role','button');f.setAttribute('tabindex','0');f.setAttribute('aria-label','Mokt it!');f.style.cursor='pointer';
+function play(e){if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();
+a=a||new Audio('/mokt-it.mp3');a.currentTime=0;a.play().catch(function(){});
+f.animate&&f.animate([{transform:'rotate(0)'},{transform:'rotate(-12deg) scale(1.08)'},{transform:'rotate(8deg)'},{transform:'rotate(0)'}],{duration:420,easing:'ease-out'});}
+f.addEventListener('click',play);f.addEventListener('keydown',play);});})();
+</script>
 </body>
 </html>
