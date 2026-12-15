@@ -535,8 +535,7 @@ document.addEventListener('click', (e) => { if (!e.target.closest('a[href^="#"]'
 (function(){var a;document.querySelectorAll('.h1-face').forEach(function(f){
 f.setAttribute('role','button');f.setAttribute('tabindex','0');f.setAttribute('aria-label','Mokt it!');f.style.cursor='pointer';
 function play(e){if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();
-a=a||new Audio('/mokt-it.mp3');a.currentTime=0;a.play().catch(function(){});
-f.animate&&f.animate([{transform:'rotate(0)'},{transform:'rotate(-12deg) scale(1.08)'},{transform:'rotate(8deg)'},{transform:'rotate(0)'}],{duration:420,easing:'ease-out'});}
+a=a||new Audio('/mokt-it.mp3');a.currentTime=0;a.play().catch(function(){});}
 f.addEventListener('click',play);f.addEventListener('keydown',play);});})();
 </script>
 </body>
