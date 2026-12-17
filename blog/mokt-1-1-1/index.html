@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&quot;Mokt 1.1.1: what still differs from your design, worst first&quot;</title>
+<meta name="description" content="Your AI agent says the page is done. Mokt 1.1.1 shows what is still wrong, worst first and numbered on a screenshot, and remembers the differences you meant.">
+<link rel="canonical" href="https://mokt.dev/blog/mokt-1-1-1/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="&quot;Mokt 1.1.1: what still differs from your design, worst first&quot;">
+<meta property="og:description" content="Your AI agent says the page is done. Mokt 1.1.1 shows what is still wrong, worst first and numbered on a screenshot, and remembers the differences you meant.">
+<meta property="og:url" content="https://mokt.dev/blog/mokt-1-1-1/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:tag" content="Releases">
+<meta property="article:tag" content="Design review">
+<meta property="article:tag" content="Claude Code">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/blog/mokt-1-1-1.md">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "\"Mokt 1.1.1: see what's still wrong\"",
+ "description": "Your AI agent says the page is done. Mokt 1.1.1 shows what is still wrong, worst first and numbered on a screenshot, and remembers the differences you meant.",
+ "url": "https://mokt.dev/blog/mokt-1-1-1/",
+ "mainEntityOfPage": "https://mokt.dev/blog/mokt-1-1-1/",
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "keywords": [
+  "Releases",
+  "Design review",
+  "Claude Code"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "en",
+ "articleSection": "Guides"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "\"Mokt 1.1.1: see what's still wrong\"",
+   "item": "https://mokt.dev/blog/mokt-1-1-1/"
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<h1>"Mokt 1.1.1: see what's still wrong"</h1>
+<p class="post-meta">Guides · 17 December 2026 · <a href="/blog/mokt-1-1-1.md">Markdown for agents</a></p>
+<p class="lead">Mokt 1.1.1 is out. Your agent says the page is done; Mokt now shows what is still wrong. It's a free update for everyone on 1.1.</p>
+<h2>What's new</h2>
+<ul><li><b>See what is still wrong.</b> Ask "compare my build with the design and show me what is still wrong". Mokt names the worst places first, up to five, in plain words: the Buy button is missing, the title font is 22 px and should be 28 px, two cards are swapped. They are numbered on a screenshot of your build, so you and the agent talk about "#2", not about selectors. You don't have to list elements: Mokt works out which one is which, and tells you what it could not compare instead of calling the page done.</li><li><b>Check a move from stand to code.</b> You built a block on a stand and moved it into your project, and something shifted. Ask "check the move": Mokt lists the places to look, each with a measurement — the block is 90 px past the screen edge, the text wraps into five lines instead of four, the prize picture is a different one, the side ornament is gone — and, where both sides are on screen, saves the stand and your component side by side. It points; your agent decides what to fix.</li><li><b>Keep what you meant.</b> Say "#3 is on purpose" and the agent leaves it alone for that page and screen width, in this session and the next ones, until the value itself changes. Fixed places disappear from the list; new ones get the next number.</li><li><b>Your own components, in more detail.</b> When Mokt finds the component you already have, it now also names the colour tokens and the variants it supports, so the agent writes <code>--brand-blue</code> and <code>variant="ghost"</code>, not a hex code and a new variant.</li><li><b>Polish without rebuilds, when it matters.</b> When small design edits keep needing a rebuild, Mokt suggests taking the block out as one HTML file, polishing it, and bringing every change back in one go.</li><li><b>Lighter blocks for your agent.</b> Ask for a lighter view of a block on a heavy marketing page and your agent reads far fewer tokens, up to two-thirds fewer on the heaviest pages we tried: icons, embedded images and long links come as short references, while the saved files stay complete.</li><li><b>Smaller improvements</b> to reliability and setup, and the Chrome extension speaks 15 languages.</li></ul>
+<h2>How to update</h2>
+<p><b>Claude Code</b> — two commands, then restart Claude Code:</p>
+<pre><code>claude plugin marketplace update mokt
+claude plugin update mokt@mokt</code></pre>
+<p><b>Any other MCP client with <code>npx -y mokt-mcp</code></b> — restart the client. npx can keep an older copy around; to always get the newest version, use <code>mokt-mcp@latest</code> in the config.</p>
+<p><b>Codex, Gemini CLI, Antigravity and setups from the repository</b> — update the plugin from <a href="https://github.com/disabro/mokt">github.com/disabro/mokt</a> or download the 1.1.1 archive from <a href="https://github.com/disabro/mokt/releases/latest">Releases</a>, then restart.</p>
+<p><b>Chrome extension</b> — updates on its own from the <a href="https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh">Chrome Web Store</a>.</p>
+</main>
+<footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>

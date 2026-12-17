@@ -1,32 +1,35 @@
 # Mokt for AI Agents
 
-> A local MCP server that lets a coding agent capture a web page with its real CSS, fonts, images and interactive states, and rebuild it in the user's project. Runs on the user's computer in its own Chrome window. No server, no account, no telemetry.
+> A design tool for people who build interfaces with AI agents. A local MCP server that gives a coding agent a designer's eye: what still differs from the design, the components the project already has, blocks polished without rebuilds, and the real design of live pages. Runs on the user's computer in its own Chrome window. No server, no account, no telemetry.
 
-19 MCP tools | runs locally next to Chrome | 7 recommended agent workflows below.
+20 MCP tools | runs locally next to Chrome | 7 recommended agent workflows below.
 
-Use Mokt when a task involves an existing web page: copying a section into a project, rebuilding a page, finding out how a menu or modal works, catching hover and click states, screenshots at several widths, or checking a local rebuild against the original. Do not use it for logging into accounts on someone's behalf, buying, posting, filling forms, or getting past sign-ins and paywalls: Mokt opens only what the user could open in Chrome.
+Use Mokt when a task involves how an interface looks: checking whether a build is done, reusing the project's own components, polishing a block without rebuilds, copying a section into a project, finding out how a menu or modal works, catching hover and click states, or screenshots at several widths.
 
 ## When the user asks
 
 | User asks | MCP tools |
 | --- | --- |
-| "Copy this section into my project" | open → outline → extract → spec |
+| "Is it done? What is still wrong?" | compare (map: true) |
+| "Check the move from my stand into the code" | compare (transfer: true) |
+| "Find this component in my project and reuse it" | similar |
+| "Let me tweak this block without rebuilding" | extract (snippet: true) → compare (snippet) |
+| "Copy this section into my project" | open → outline → extract → similar → compare |
 | "Rebuild this landing page locally" | open → outline → page (or extract per block) → compare |
 | "How does this menu / modal work?" | open → outline → act → shot |
 | "What changes on hover here?", "Show all states of this player" | open → probe (or act with hover / click steps) → shot |
 | "Screenshots of my site at 375, 768 and 1440 px" | shot |
-| "Does my local build match the live page?" | compare (or spec on both tabs) |
 | "Do the same for all product pages" | run |
 
 ## 7 common agent workflows
 
-1. Map first: `open` the URL, then `outline` — nesting, repeats (×N), what opens what, states and @N handles in 1–3k tokens. Read it instead of the HTML.
-2. One block into the project: `extract` returns the block's HTML with only the CSS it uses — hover rules, media queries, @font-face, keyframes. Then `spec` for exact sizes, fonts and colours.
-3. Whole page as a stand: `page` saves one self-contained HTML file (CSS, images, fonts inlined, scripts removed). Do not read it in full; use `outline`.
-4. States: `act` runs click / hover / type steps and returns only what changed; `probe` hovers every hover-only element and reports what appeared; `shot` captures the state.
-5. Widths: `shot` with a viewport width — full page, a block (`select`) or a box between two elements.
-6. Check the rebuild: `compare` runs the same measurements on the live page and on localhost and returns only the differences.
-7. Many pages of one kind: work out the first page step by step, then `run` a script over the rest — only the result comes back to the context.
+1. Check before calling it done: `compare` with `map: true` names the worst differences between the build and the original first, numbered on a screenshot. No selectors needed; unchecked places are listed. Intended differences — `accept`, and leave them alone.
+2. Reuse the project's own component: `similar` finds the closest one in the user's code, with what matches, what differs, its colour tokens and variants.
+3. Polish without rebuilds: `extract` with `snippet: true` gives the block as one HTML file; when it is done, `compare` with `snippet` shows what changed, and the agent applies the edits in the project and checks the result.
+4. Map first: `open` the URL, then `outline` — a short map of the page with numbered buttons and fields. Read it instead of the HTML.
+5. One block into the project: `extract` brings the block with its real styles, fonts and images; `page` saves the whole page as one HTML file.
+6. States and widths: `act` for clicks and hovers, `probe` for everything that appears on hover, `shot` at any width.
+7. Many pages of one kind: work out the first page step by step, then `run` the same steps over the rest.
 
 Results are saved to `~/Downloads/mokt`. Close your tab with `close` when done.
 

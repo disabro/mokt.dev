@@ -2,6 +2,7 @@
 
 > Measurements and guides: which model and which setup an AI coding agent should use to copy, rebuild and check web pages.
 
+- ["Mokt 1.1.1: see what's still wrong"](https://mokt.dev/blog/mokt-1-1-1.md) (2026-12-17): Your AI agent says the page is done. Mokt 1.1.1 shows what is still wrong, worst first and numbered on a screenshot, and remembers the differences you meant.
 - [Does OpenAI Skydive read the DOM? What a live video of your screen can and can't tell an agent](https://mokt.dev/blog/does-skydive-read-the-dom.md) (2026-12-15): Skydive watches a live video of your screen; OpenAI documents no access to the DOM or CSS. A test where two different CSS rules give the same pixels shows what that means for design work.
 - [Mokt for Chrome is in the Chrome Web Store](https://mokt.dev/blog/mokt-for-chrome.md) (2026-12-14): The Mokt extension is out in the Chrome Web Store. Copy any block of a site as code for your AI agent, save any element as a sharp PNG, and let your agent work in your own signed-in Chrome.
 - ["Mokt 1.1: find the same component in your code"](https://mokt.dev/blog/mokt-1-1.md) (2026-12-14): Mokt 1.1 lets your agent find the component you already have in your project and reuse it instead of writing a near-copy. How well it works, and how to update.

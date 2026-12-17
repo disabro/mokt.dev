@@ -22,7 +22,7 @@ Prompt: copy the page into a local HTML file at 1440 px, so it looks like the or
 | Cost with Sonnet 5.5, median of 33 runs | $0.29 | $0.13 | 60% cheaper (median across sites) |
 | Complete copy | 16 of 33 | 30 of 33 | |
 
-A copy counts as complete when the file opens, its height is within 15% of the original, no more than 10% of images are broken and no text the site shows stays hidden. Without Mokt the agent most often lost lazy-loaded images and text that fades in on scroll.
+A copy counts as complete when the file opens, its height is within 15% of the original, no more than 10% of images are broken (3 on pages with few images) and at most 5 texts the site shows stay hidden. Without Mokt the agent most often lost lazy-loaded images and text that fades in on scroll.
 
 ### By kind of page
 
