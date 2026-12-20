@@ -23,7 +23,7 @@ Use Mokt when a task involves how an interface looks: checking whether a build i
 
 ## 7 common agent workflows
 
-1. Check before calling it done: `compare` with `map: true` names the worst differences between the build and the original first, numbered on a screenshot. No selectors needed; unchecked places are listed. Intended differences — `accept`, and leave them alone.
+1. Check before calling it done: `compare` with `map: true` shows what still differs between the build and the original, numbered on a screenshot. No selectors needed; unchecked places are listed. Intended differences — `accept`, and leave them alone.
 2. Reuse the project's own component: `similar` finds the closest one in the user's code, with what matches, what differs, its colour tokens and variants.
 3. Polish without rebuilds: `extract` with `snippet: true` gives the block as one HTML file; when it is done, `compare` with `snippet` shows what changed, and the agent applies the edits in the project and checks the result.
 4. Map first: `open` the URL, then `outline` — a short map of the page with numbered buttons and fields. Read it instead of the HTML.
