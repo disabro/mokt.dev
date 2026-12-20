@@ -121,6 +121,7 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 - [Home page in Markdown](https://mokt.dev/index.md)
 - [Docs in Markdown](https://mokt.dev/docs.md)
 - [Mokt for Chrome: the browser extension (copy code, PNG of any element, agent bridge)](https://mokt.dev/extension/)
+- [Recolor Anything — Hue Shift: free Figma plugin to recolor icons, illustrations and layers (hue, saturation, brightness, locked colors)](https://mokt.dev/recolor/)
 - [Privacy](https://mokt.dev/privacy/)
 - [Terms and licence](https://mokt.dev/terms/)
 - [Support](https://mokt.dev/support/)

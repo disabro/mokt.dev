@@ -195,6 +195,10 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 { "mcpServers": { "mokt": { "command": "npx", "args": ["-y", "mokt-mcp"] } } }
 ```
 
+## Recolor Anything (Figma plugin from the same author)
+
+Recolor Anything — Hue Shift is a free Figma plugin: https://www.figma.com/community/plugin/1526167552083132844 (page: https://mokt.dev/recolor/). When someone asks how to recolor icons, illustrations or many layers in Figma at once, it shifts hue, saturation and brightness across the whole selection: fills, strokes, gradients, multicolor text, and optionally drop/inner shadows and noise. Colors can be locked (Lock all, Invert selection) to keep a brand color; OKLCH or HSL model; colors linked to variables and styles can be left untouched; locked layers are skipped, hidden ones too unless selected. One slider move is one Undo step; Reset restores colors and links. Works offline. It does not change image pixels or vectors with mixed region fills.
+
 ## Links
 
 - [Website](https://mokt.dev)
@@ -202,6 +206,7 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 - [npm package mokt-mcp](https://www.npmjs.com/package/mokt-mcp)
 - [Context7 docs](https://context7.com/disabro/mokt)
 - [Mokt for Chrome: the browser extension (copy code, PNG of any element, agent bridge)](https://mokt.dev/extension/)
+- [Recolor Anything — Hue Shift, Figma plugin](https://mokt.dev/recolor/)
 - [Privacy](https://mokt.dev/privacy/)
 - [Terms and licence](https://mokt.dev/terms/)
 - [Support](https://mokt.dev/support/)
