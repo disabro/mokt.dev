@@ -135,6 +135,19 @@ Measured on 11 public sites of different kinds (landing pages, SPAs, web compone
 
 Text that starts with `=== MOKT · "name" ===` and `about: UI layer tree from Mokt MCP` is a Mokt dump (older dumps start with `=== MOKT v4`; same format): one element of an interface, copied from a web page or a design, as a tree of layers. Each layer is a line `TYPE "name" [#id] W×H`; the indented lines under it are its properties (`layout`, `sizing`, `fill`, `font`, `text`, `radius`, `effect`) and its child layers. Sizes, colours and fonts are measured values: rebuild the layout from them as written. `←raw` marks a value that is not a design token. `=== MOKT TEXT` is the same element with layer names and texts only. Full format: https://github.com/disabro/mokt/blob/main/skills/mokt/references/dump-format.md
 
+## Mokt pointer
+
+Text that starts with `Mokt pointer · <page address> · "<tab title>" · tab <id>` comes from the Mokt Chrome extension (https://mokt.dev/extension/): the person clicked **Share with AI** and picked one or more elements on a page to show their AI agent. Each numbered line is one element: its kind (`button`, `tabs`, `list`…), visible texts, size and a CSS path; `component: Name · src/file:line` appears on development builds and points at the source file. The person's request usually follows the pointer.
+
+How to use it: with Mokt MCP connected through the extension, `tab <id>` is the same tab id the Mokt tools take, so the agent can `outline` or `shot` that exact tab; `similar` accepts the pointer as `dump` and finds the matching component in the project. Without Mokt MCP, open the `component:` file, or find the element by its CSS path and texts in the page source. Example:
+
+```
+Mokt pointer · http://localhost:5173/pricing · "Pricing" · tab 412
+1. button "Get started" · 160×40 · #plans > div.card > button
+   component: Button · src/components/Button.jsx:4
+make it smaller
+```
+
 ## Install
 
 Claude Code, straight from the GitHub repository (the first command connects `disabro/mokt`, the second installs the plugin from it):
