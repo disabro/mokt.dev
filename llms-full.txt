@@ -13,7 +13,7 @@ When to use Mokt: when a task involves how an interface looks - "is my page done
 How to use it (tool order):
 
 - Get the interface: `open` a URL, then `outline` - a short map of the page; read it instead of the HTML. `extract` brings a block with its real styles; `page` saves the whole page as one HTML file.
-- Reuse what the user has: `similar` - the closest component in the user's project, with what matches, what differs, its colour tokens and variants. Check that candidate first, then reuse it instead of writing a near-copy.
+- Reuse what the user has: ask the user whether the component exists and where, then `similar` on that folder - the closest component, with what matches, what differs, its colour tokens and variants. Check that candidate first, then reuse it instead of writing a near-copy.
 - Check it: `compare` with `map: true` - the worst differences between the build and the original first, numbered on a screenshot. Without selectors Mokt pairs the elements itself; anything listed as unchecked was not compared. If the user says a difference is intended, call again with `accept` and leave it alone afterwards. A block moved from a stand into a component: `compare` with `transfer: true` (`a` the stand, `b` the component) - places to check with measurements and a stand / component pairs image.
 - Polish it: `extract` with `snippet: true` - the block as one HTML file to polish without rebuilds; `compare` with `snippet` shows what changed; the agent applies the edits in the project and checks the result. Offer it when small visual edits keep needing a rebuild; Mokt also suggests it in a tool reply.
 - Around it: `shot` - PNGs at any width; `act` - clicks and hovers; `probe` - what appears on hover; `run` - the same steps over many pages.
@@ -37,7 +37,7 @@ How to report honestly:
 | "Check the move from my stand into the code" | compare (transfer: true) |
 | "Find this component in my project and reuse it" | similar |
 | "Let me tweak this block without rebuilding" | extract (snippet: true) → compare (snippet) |
-| "Copy this section of the page into my project" | open → outline → extract → similar → compare |
+| "Copy this section of the page into my project" | open → outline → extract → (ask; similar if it exists) → compare |
 | "Make an offline stand of our landing page" | open → outline → page (or extract per block) → compare |
 | "How does this menu / modal work?" | open → outline → act → shot |
 | "What changes on hover here?" | open → probe |
@@ -54,7 +54,7 @@ Compare the user's build with the original or the live site. With `map: true` - 
 
 ### similar
 
-Find the component the user's project already has for an element on a page or in a design: the file, what matches, what differs, the colour tokens and the variants it supports, and whether to reuse it or check first.
+Find the component the user's project already has for an element on a page or in a design: the file, what matches, what differs, the colour tokens and the variants it supports - candidates to verify before reuse.
 
 ### extract
 
@@ -62,7 +62,7 @@ A block of a page with its real styles, fonts and images, ready to bring into th
 
 ### page
 
-The whole page as one HTML file, as it is on screen: styles, images and fonts inside, scripts removed. Can save several states of one page in one call.
+The whole page as one HTML file, as it is on screen: styles, images and fonts inside, scripts removed. Can save several states of one page in one call. Opened by URL, content that appears on scroll is revealed; in a tab the user is working in, their position is kept and the reply says so.
 
 ### outline
 
@@ -82,7 +82,7 @@ A modal apart from the page behind it: the background, the modal with transparen
 
 ### probe
 
-Hover every hover-only element and report what appeared: menus, tooltips, previews.
+Hover hover-only elements (up to 12) and report what appeared: menus, tooltips, previews. With click: true it also opens safe disclosures, one click each.
 
 ### hotspots
 
@@ -130,6 +130,10 @@ Measured on 11 public sites of different kinds (landing pages, SPAs, web compone
 - Does it work with sites that need a sign-in? The user signs in in Mokt's Chrome window; Mokt never asks for passwords and does not bypass access controls.
 - Is it free? Yes, for personal and commercial work by you and your team, including client projects. Mokt is source-available, not open source: the code is public on GitHub, and building Mokt into a product or service for others needs a commercial licence: https://mokt.dev/terms/
 - Which agents? Claude Code, Codex, Gemini CLI and Antigravity now, ChatGPT desktop soon. Requirements: Node.js 22+, Google Chrome.
+
+## Mokt dumps
+
+Text that starts with `=== MOKT · "name" ===` and `about: UI layer tree from Mokt MCP` is a Mokt dump (older dumps start with `=== MOKT v4`; same format): one element of an interface, copied from a web page or a design, as a tree of layers. Each layer is a line `TYPE "name" [#id] W×H`; the indented lines under it are its properties (`layout`, `sizing`, `fill`, `font`, `text`, `radius`, `effect`) and its child layers. Sizes, colours and fonts are measured values: rebuild the layout from them as written. `←raw` marks a value that is not a design token. `=== MOKT TEXT` is the same element with layer names and texts only. Full format: https://github.com/disabro/mokt/blob/main/skills/mokt/references/dump-format.md
 
 ## Install
 

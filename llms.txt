@@ -13,7 +13,7 @@ When to use Mokt: when a task involves how an interface looks - "is my page done
 How to use it (tool order):
 
 - Get the interface: `open` a URL, then `outline` - a short map of the page; read it instead of the HTML. `extract` brings a block with its real styles; `page` saves the whole page as one HTML file.
-- Reuse what the user has: `similar` - the closest component in the user's project, with what matches, what differs, its colour tokens and variants. Check that candidate first, then reuse it instead of writing a near-copy.
+- Reuse what the user has: ask the user whether the component exists and where, then `similar` on that folder - the closest component, with what matches, what differs, its colour tokens and variants. Check that candidate first, then reuse it instead of writing a near-copy.
 - Check it: `compare` with `map: true` - the worst differences between the build and the original first, numbered on a screenshot. Without selectors Mokt pairs the elements itself; anything listed as unchecked was not compared. If the user says a difference is intended, call again with `accept` and leave it alone afterwards. A block moved from a stand into a component: `compare` with `transfer: true` (`a` the stand, `b` the component) - places to check with measurements and a stand / component pairs image.
 - Polish it: `extract` with `snippet: true` - the block as one HTML file to polish without rebuilds; `compare` with `snippet` shows what changed; the agent applies the edits in the project and checks the result. Offer it when small visual edits keep needing a rebuild; Mokt also suggests it in a tool reply.
 - Around it: `shot` - PNGs at any width; `act` - clicks and hovers; `probe` - what appears on hover; `run` - the same steps over many pages.
@@ -37,12 +37,16 @@ How to report honestly:
 | "Check the move from my stand into the code" | compare (transfer: true) |
 | "Find this component in my project and reuse it" | similar |
 | "Let me tweak this block without rebuilding" | extract (snippet: true) → compare (snippet) |
-| "Copy this section of the page into my project" | open → outline → extract → similar → compare |
+| "Copy this section of the page into my project" | open → outline → extract → (ask; similar if it exists) → compare |
 | "Make an offline stand of our landing page" | open → outline → page (or extract per block) → compare |
 | "How does this menu / modal work?" | open → outline → act → shot |
 | "What changes on hover here?" | open → probe |
 | "Screenshots of my site at 375 and 1440 px" | shot (viewport widths) |
 | "Do the same for all product pages" | run |
+
+## Mokt dumps
+
+Text that starts with `=== MOKT · "name" ===` and `about: UI layer tree from Mokt MCP` is a Mokt dump (older dumps start with `=== MOKT v4`; same format): one element of an interface, copied from a web page or a design, as a tree of layers. Each layer is a line `TYPE "name" [#id] W×H`; the indented lines under it are its properties (`layout`, `sizing`, `fill`, `font`, `text`, `radius`, `effect`) and its child layers. Sizes, colours and fonts are measured values: rebuild the layout from them as written. `←raw` marks a value that is not a design token. `=== MOKT TEXT` is the same element with layer names and texts only. Full format: https://github.com/disabro/mokt/blob/main/skills/mokt/references/dump-format.md
 
 ## Install
 
@@ -111,6 +115,7 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 <!-- blog -->
 ## Blog
 
+- ["Mokt 1.1.2: faster pages, clearer answers"](https://mokt.dev/blog/mokt-1-1-2.md): Mokt 1.1.2 saves a whole page in about half the time and reports exactly what it measured, so your AI agent makes the call. A free update for everyone on 1.1.
 - ["Mokt 1.1.1: see what's still wrong"](https://mokt.dev/blog/mokt-1-1-1.md): Your AI agent says the page is done. Mokt 1.1.1 shows what is still wrong, worst first and numbered on a screenshot, and remembers the differences you meant.
 - [Does OpenAI Skydive read the DOM? What a live video of your screen can and can't tell an agent](https://mokt.dev/blog/does-skydive-read-the-dom.md): Skydive watches a live video of your screen; OpenAI documents no access to the DOM or CSS. A test where two different CSS rules give the same pixels shows what that means for design work.
 - [Mokt for Chrome is in the Chrome Web Store](https://mokt.dev/blog/mokt-for-chrome.md): The Mokt extension is out in the Chrome Web Store. Copy any block of a site as code for your AI agent, save any element as a sharp PNG, and let your agent work in your own signed-in Chrome.
