@@ -33,15 +33,18 @@ You don't have to name the folder: by default Mokt searches the project your age
 A short list instead of a rebuilt guess, for example:
 
 ```
-element: tabs · 4 items · active #1 · Inter Medium 14/24 · #3b6cff / #9aa3b5 · gap 16 · item 72×28
+element: tabs · 4 items · active #1 · Inter Medium 14/24 · #3b6cff / #9aa3b5 · gap 16 · item 38×28
 texts: "Day", "Week", "Month", "Year"
-1. src/components/Tabs/Tabs.tsx:12 · score 0.86 strong · matches: tabs markup, text "Day", accent-blue (#3b6cff), 14px · used in: src/pages/Stats.tsx · differs: height 48 vs 28
-2. src/components/SegmentedControl/SegmentedControl.tsx:8 · score 0.52 likely · matches: 4 options, one active · differs: has a border
-3. src/components/SideNav/SideNav.tsx:5 · score 0.25 weak · matches: label style · differs: vertical
+1. src/components/Tabs/Tabs.tsx:4 · matches: tabs pattern, tabs markup, repeated items, accent-blue (#3b6cff), #9aa3b5, gap 16 · used in: src/pages/Stats.tsx · + tabs.css
+2. src/components/SegmentedControl/SegmentedControl.tsx:2 · matches: tabs pattern, repeated items
+3. src/components/SideNav/SideNav.tsx:2 · matches: #9aa3b5, repeated items
+tokens: #3b6cff = --accent-blue
+candidates, ordered by matches — not checked: render #1–3, compare with the original, reuse the one that matches.
 ```
 
-- **Matches and differs** tell the agent why a file is on the list and what to adjust.
-- **strong, likely, weak** say how much evidence there is, not just which file scored best. When nothing in your project is close, Mokt says so: `no confident match — likely not in this project`. Then writing a new component is the right call.
+- **Matches** tell the agent why a file is on the list. The more matches, the higher the file.
+- **Not checked** means what it says: these are candidates. The agent opens them, compares them with the original and reuses the one that fits. If none does, a new component is the right call.
+- **Tokens** name the colors you already have, so the agent writes `--accent-blue`, not a hex code.
 - **Used in** shows where the component already lives, so the agent can copy how it is used.
 
 ## How well it works
@@ -53,7 +56,9 @@ We took 26 components from the documentation sites of three open-source design s
 | Element picked on the page | 18 of 26 (69%) | 26 of 26 |
 | From a saved Mokt dump | 13 of 26 (50%) | 20 of 26 (77%) |
 
-Median time was about half a second per search, and an answer costs the agent around 450 tokens. We also ran five traps: an element from one design system searched in another. All five came back as `weak` with the "no confident match" line, so the agent is not nudged into reusing the wrong thing. The flip side: when a component has few distinctive features, the right file can also come back as `weak`, so treat `weak` as "check it", not as "wrong".
+Median time was about half a second per search, and an answer costs the agent around 450 tokens. We also searched for an element from one design system in the code of another, five times. A search like that still returns the closest files it can find, which is why the list is there to be checked, not trusted.
+
+*Updated on 21 December 2026: since Mokt 1.1.2 the list no longer carries a score or a strong / likely / weak label. The first file is often an example or a wrapper around the real component, so a confident label misled more than it helped.*
 
 ## FAQ
 
@@ -69,4 +74,4 @@ No. `similar` only reads your folder and answers with file paths. Your agent dec
 
 ## Source
 
-26 components and 5 traps from Mantine, Radix Themes and shadcn/ui at fixed commits, picked on their live documentation pages. Mokt 1.1, December 2026.
+26 components and 5 cross-system searches from Mantine, Radix Themes and shadcn/ui at fixed commits, picked on their live documentation pages. Search results measured on Mokt 1.1; the sample answer is from a small demo project on Mokt 1.1.2, December 2026.

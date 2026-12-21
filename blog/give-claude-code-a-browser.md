@@ -2,9 +2,19 @@
 
 2026-12-11 · https://mokt.dev/blog/give-claude-code-a-browser/
 
-Install a browser MCP server as a plugin. With Mokt, one prompt installs it, and Claude Code can then open any page in its own Chrome window, take screenshots at any width, click and hover, and save a page with its real CSS, fonts and images. It runs on your computer: no account, no cloud service.
+There are two ways, and they do different jobs. Claude Code can connect to your Chrome through Anthropic's own Claude in Chrome extension: good for testing a web app, filling in forms and reading the console. For design work, such as copying a page with its real CSS, taking a block out as a file or checking a build against the original, add Mokt. Mokt also works in Codex, Gemini CLI and Antigravity, and runs on your computer: no account, no cloud service.
 
-Out of the box Claude Code reads the web only as text: it can fetch a URL, but it does not see the layout, the styles, what happens on hover or what a menu looks like when it opens. For anything visual, it needs a real browser it can drive.
+## Which one do you need
+
+| You want to | Use |
+|---|---|
+| Click through your app, fill in forms, read console errors | Claude in Chrome: start with `claude --chrome` ([docs](https://code.claude.com/docs/en/chrome)) |
+| Save a page or one block with its real CSS, fonts and images | Mokt |
+| See what still differs between your build and the design | Mokt |
+| Find the component you already have in your code | Mokt |
+| Use the same browser tool in Codex, Gemini CLI or Antigravity | Mokt |
+
+You can have both. The rest of this page is about Mokt.
 
 ## Install it in one prompt
 
@@ -16,7 +26,7 @@ Install the Mokt plugin from its GitHub repository disabro/mokt: run `claude plu
 
 Restart Claude Code and say "Set up Mokt". It checks that Node.js 22+ and Google Chrome are installed and takes a first screenshot. The same plugin works in Codex, Gemini CLI and Antigravity: the install prompts for each are on [mokt.dev](https://mokt.dev/#install).
 
-## What Claude Code can do with a browser
+## What Claude Code can do with Mokt
 
 - **See a page.** `shot` takes a PNG of the whole page, one block or the window, at any width: 375 px for mobile, 1440 px for desktop.
 - **Understand a page cheaply.** `outline` returns a map of the page in 1–3k tokens: structure, repeated items, what opens what. The agent reads that instead of megabytes of HTML.
@@ -35,21 +45,25 @@ Restart Claude Code and say "Set up Mokt". It checks that Node.js 22+ and Google
 
 ## Is it safe
 
-The browser runs on your computer, in a separate Chrome window with its own profile, so your own tabs and sign-ins are not touched. Mokt has no server and sends nothing anywhere; results are saved to `~/Downloads/mokt`. If a page needs a sign-in, you sign in yourself in that window. Mokt does not ask for passwords and does not get past paywalls or bot protection.
+By default Mokt works in a separate Chrome window with its own profile, so your own tabs and sign-ins are not touched. If you want the agent to work where you are already signed in, add the [Mokt extension](https://mokt.dev/extension/) and connect it with a key; until you do, your own Chrome stays out of reach. Mokt has no server and sends nothing anywhere; results are saved to `~/Downloads/mokt`. It does not ask for passwords and does not get past paywalls or bot protection.
 
 ## FAQ
 
 ### Can Claude Code browse the web?
 
-On its own Claude Code can fetch a page as text. To see the layout, take screenshots, click and hover, it needs a browser tool such as the Mokt plugin, which drives a real Chrome on your computer.
+Yes. It can fetch a page as text, and with the Claude in Chrome extension it can click and type in your Chrome. Mokt adds the design side: page copies with real CSS, blocks as files and a comparison with the original.
+
+### Can Claude Code work on a site where I am signed in?
+
+Yes, two ways: Claude in Chrome shares your browser's sign-ins, and so does Mokt once you connect the Mokt extension. Without the extension Mokt uses its own signed-out Chrome.
 
 ### How do I let Claude Code take a screenshot of a website?
 
 Install the Mokt plugin and ask "take a screenshot of <URL> at 1440 px". Mokt opens the page in its own Chrome window and returns a PNG of the page, a block or the window.
 
-### Does Claude Code need Chrome?
+### Does Mokt need Chrome?
 
-For visual work, yes. Mokt uses Google Chrome on your computer and needs Node.js 22 or newer. It works on macOS, Windows and Linux.
+Yes. Mokt uses Google Chrome on your computer and needs Node.js 22 or newer. It works on macOS, Windows and Linux.
 
 ### Does it work in Codex and Gemini CLI too?
 
@@ -57,4 +71,4 @@ Yes. The same plugin installs in Claude Code, Codex, Gemini CLI and Antigravity;
 
 ## Source
 
-Tool names and behaviour are from the Mokt documentation ([mokt.dev/docs](https://mokt.dev/docs/)), Mokt 1.0.0, December 2026.
+Tool names and behaviour are from the Mokt documentation ([mokt.dev/docs](https://mokt.dev/docs/)), Mokt 1.1.2. Claude in Chrome is described from the [Claude Code documentation](https://code.claude.com/docs/en/chrome), read on 21 December 2026.

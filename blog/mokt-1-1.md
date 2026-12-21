@@ -1,4 +1,4 @@
-# "Mokt 1.1: find the same component in your code"
+# Mokt 1.1: find the same component in your code
 
 2026-12-14 · https://mokt.dev/blog/mokt-1-1/
 

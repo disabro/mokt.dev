@@ -1,4 +1,4 @@
-# "Mokt 1.1.1: see what's still wrong"
+# Mokt 1.1.1: see what's still wrong
 
 2026-12-17 · https://mokt.dev/blog/mokt-1-1-1/
 

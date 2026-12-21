@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agent says it&#x27;s done? Ask what it checked</title>
+<meta name="description" content="A comparison with a typo in it came back identical, 100 out of 100. How a perfect score hid an empty check, why we removed the score, and what to ask an AI agent when it says the page is done.">
+<link rel="canonical" href="https://mokt.dev/blog/score-100-for-nothing/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="AI agent says it&#x27;s done? Ask what it checked">
+<meta property="og:description" content="A comparison with a typo in it came back identical, 100 out of 100. How a perfect score hid an empty check, why we removed the score, and what to ask an AI agent when it says the page is done.">
+<meta property="og:url" content="https://mokt.dev/blog/score-100-for-nothing/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:tag" content="AI agents">
+<meta property="article:tag" content="Design QA">
+<meta property="article:tag" content="Testing">
+<meta property="article:tag" content="Mokt">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/blog/score-100-for-nothing.md">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Our tool gave 100/100 to an element that didn't exist",
+ "description": "A comparison with a typo in it came back identical, 100 out of 100. How a perfect score hid an empty check, why we removed the score, and what to ask an AI agent when it says the page is done.",
+ "url": "https://mokt.dev/blog/score-100-for-nothing/",
+ "mainEntityOfPage": "https://mokt.dev/blog/score-100-for-nothing/",
+ "datePublished": "2026-12-21",
+ "dateModified": "2026-12-21",
+ "keywords": [
+  "AI agents",
+  "Design QA",
+  "Testing",
+  "Mokt"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "en",
+ "articleSection": "Guides"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Our tool gave 100/100 to an element that didn't exist",
+   "item": "https://mokt.dev/blog/score-100-for-nothing/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why does my AI agent say the page is done when it isn't?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Often because its check came back empty or covered only part of the page, and \"no problems found\" looks the same as \"everything is fine\". Ask for the number of things checked and the list of things that weren't."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a similarity score useful for comparing a page with a design?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It's fine for spotting that something changed. It's a poor way to decide that a page is finished: a high score can hide one wrong color or a missing button. A list of differences is easier to act on."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I check an AI-built page against the original?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Compare the two in a real browser at the same width and look at the list of differences, not at a percentage. With Mokt, ask your agent: \"compare my build with the design, show me what differs and what you could not check\"."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<h1>Our tool gave 100/100 to an element that didn't exist</h1>
+<p class="post-meta">Guides · 21 December 2026 · <a href="/blog/score-100-for-nothing.md">Markdown for agents</a></p>
+<p class="lead">When an AI agent says "done, everything matches", ask one thing first: how much did it check? Our own comparison tool once answered "identical, 100/100" about an element that was on neither page. It had compared nothing and found no differences. We fixed that, then took the score out altogether.</p>
+<h2>What happened</h2>
+<p>Mokt compares a build with the original page, element by element. One day the name of the element had a typo in it, so it matched nothing on the original and nothing on the build. The answer:</p>
+<pre><code>identical · score 100/100</code></pre>
+<p>Nothing on the left, nothing on the right, no differences. Technically correct, and useless. Worse than useless, in fact, because an agent reads "100/100", tells you the page is done and moves on.</p>
+<h2>It wasn't only the typo</h2>
+<p>The comparison had other ways to look better than it was:</p>
+<ul><li><b>A big page.</b> Mokt compared up to 120 elements at a time. On a page with 130 it reported 100/100, and the last ten were never measured. One of them was different.</li><li><b>A page that didn't load.</b> If one side answered "404 not found", the error page was compared as if it were the design.</li><li><b>A red headline.</b> A title had turned from blue to red. The score was 98 out of 100, and the verdict was "match". Two points is what the formula thought a headline color was worth.</li></ul>
+<p>The last one is a different problem. The typo, the big page and the 404 all hid what wasn't checked. This one checked everything and still gave the wrong idea, because a number can't know whether the color of your headline matters.</p>
+<h2>What we changed</h2>
+<p>First, the answer now starts with how much was checked, and zero is no longer a pass. The same typo today:</p>
+<pre><code>nothing measured: no property found on either page · 1 unchecked
+unchecked: .hero-titel — on neither page; not checked</code></pre>
+<p>Then, in Mokt 1.1.2, we removed the score and the verdict. The red headline now looks like this:</p>
+<pre><code>1 difference in 2 checked — 1 style
+h1.color: #0000ff → #ff0000</code></pre>
+<p>No grade. Your agent knows what you asked for, so it can decide whether a red headline is a mistake or the whole point.</p>
+<h2>What to ask your agent</h2>
+<p>This isn't only about Mokt. Tests, linters and an agent's own summary can all say "no problems" after looking at nothing. Before you believe "done":</p>
+<ol><li><b>How many things did you check?</b> "No differences in 40 elements" is an answer. "No differences" isn't.</li><li><b>What didn't you check?</b> Closed menus, hover states, mobile width, everything below the first screen. There is always something.</li><li><b>Would you notice if it were broken?</b> Break one thing on purpose, change a color or remove a button, and run the check again. If it still passes, it isn't checking.</li></ol>
+<p>You can paste this into your next task:</p>
+<pre><code>Before you say it&#x27;s done, tell me what you checked
+and how many elements, and list what you did not check.</code></pre>
+<h2>FAQ</h2>
+<h3>Why does my AI agent say the page is done when it isn't?</h3>
+<p>Often because its check came back empty or covered only part of the page, and "no problems found" looks the same as "everything is fine". Ask for the number of things checked and the list of things that weren't.</p>
+<h3>Is a similarity score useful for comparing a page with a design?</h3>
+<p>It's fine for spotting that something changed. It's a poor way to decide that a page is finished: a high score can hide one wrong color or a missing button. A list of differences is easier to act on.</p>
+<h3>How do I check an AI-built page against the original?</h3>
+<p>Compare the two in a real browser at the same width and look at the list of differences, not at a percentage. With Mokt, ask your agent: "compare my build with the design, show me what differs and what you could not check".</p>
+<h2>Source</h2>
+<p>The old answers are from Mokt's development log, December 2026. The new ones are from Mokt 1.1.2, run on two small test pages on 21 December 2026. How <code>compare</code> works: <a href="https://mokt.dev/docs/">mokt.dev/docs</a>.</p>
+</main>
+<footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>

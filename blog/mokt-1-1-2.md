@@ -1,4 +1,4 @@
-# "Mokt 1.1.2: faster pages, clearer answers"
+# Mokt 1.1.2: faster pages, clearer answers
 
 2026-12-20 · https://mokt.dev/blog/mokt-1-1-2/
 
