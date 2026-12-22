@@ -79,7 +79,7 @@ Most of the difference in the last row comes from pointing: the agent didn't hav
 
 Opus 5.5 is quick here on its own: 1 min 43 s and $0.33. With Mokt it took 1 min 12 s, but cost more, $0.46.
 
-And if you do need the whole page, Mokt can now save it with working menus and tabs without a model. It took 70 seconds, and 20 of the same 21 worked.
+And if you do need the whole page, Mokt can now save it with working menus and tabs. It doesn't rebuild the page: it saves the site's own code and records what each click opens. That took 70 seconds, and 20 of the same 21 worked.
 
 ## Two things to know before you compare them
 
