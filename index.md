@@ -29,7 +29,7 @@ Claude Code copied 11 different sites with and without Mokt, three runs each (So
 | --- | --- | --- |
 | Time to copy the whole page | 183 s | 63 s (3.6× faster) |
 | Tokens used | 641k | 275k (57% fewer) |
-| Cost in Claude Code | $0.29 | $0.13 (60% cheaper) |
+| Model cost at API prices | $0.29 | $0.13 (60% cheaper) |
 | Complete copies | 16 / 33 | 30 / 33 |
 
 Biggest gains on landing pages and shops, none on simple documentation pages. Full results, including where Mokt does not help: https://mokt.dev/benchmark.md

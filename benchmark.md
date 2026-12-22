@@ -19,7 +19,7 @@ Prompt: copy the page into a local HTML file at 1440 px, so it looks like the or
 |---|---|---|---|
 | Time, median of 33 runs | 183 s | 63 s | 3.6× faster (median across sites) |
 | Tokens, median of 33 runs | 641k | 275k | 57% fewer |
-| Cost with Sonnet 5.5, median of 33 runs | $0.29 | $0.13 | 60% cheaper (median across sites) |
+| Model cost at API prices, Sonnet 5.5, median of 33 runs | $0.29 | $0.13 | 60% cheaper (median across sites) |
 | Complete copy | 16 of 33 | 30 of 33 | |
 
 A copy counts as complete when the file opens, its height is within 15% of the original, no more than 10% of images are broken (3 on pages with few images) and at most 5 texts the site shows stay hidden. Without Mokt the agent most often lost lazy-loaded images and text that fades in on scroll.
@@ -46,7 +46,7 @@ Prompt: open the main menu and save a screenshot with it open. 10 sites, 30 runs
 |---|---|---|
 | Time, median across sites | baseline | the same (1.0×) |
 | Tokens | baseline | 63% more |
-| Cost | baseline | 40% more |
+| Model cost at API prices | baseline | 40% more |
 | Menu visible in the screenshot | 30 of 30 | 28 of 30 |
 
 No gain here. For one known state the agent writes a short headless Chrome script and is done in about 30 seconds. With Mokt it looks at screenshots, and images stay in the context for the rest of the session. In 2 runs on one site Mokt took the screenshot while the menu was still fading in. Use Mokt when you need many states or a copy, not one picture.
@@ -59,7 +59,7 @@ The same page copy task, run again with Haiku.
 |---|---|---|---|
 | Time, median of runs | 356 s | 149 s | 2.2× faster (median across sites) |
 | Tokens, median of runs | 2.0M | 830k | 64% fewer |
-| Cost, median of runs | $0.048 | $0.018 | 63% cheaper (median across sites) |
+| Model cost at API prices, median of runs | $0.048 | $0.018 | 63% cheaper (median across sites) |
 | Complete copy | 13 of 30 | 16 of 30 | |
 
 **Haiku with Mokt made a complete copy as often as Sonnet without Mokt** (16 of 30 against 16 of 33), at about 1/16 of the cost ($0.018 against $0.29) and a little faster (149 s against 183 s).
