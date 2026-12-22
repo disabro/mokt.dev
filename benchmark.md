@@ -4,7 +4,7 @@
 
 ## One card from GitHub Pricing
 
-One card, one prompt, one file. Ten models with and without Mokt, two or three runs each so far (the last round is still running, and we will update this table). The page is public, so you can run the same prompt yourself.
+One card, one prompt, one file. Ten models with and without Mokt, two or three runs each so far (the last round is not finished yet, and we will update this table). The page is public, so you can run the same prompt yourself.
 
 Prompt: From https://github.com/pricing, save the 'Team' plan card as a standalone HTML file with its CSS to ./out/card.html, so that opening the file shows the card looking like on the site.
 
@@ -12,8 +12,8 @@ Prompt: From https://github.com/pricing, save the 'Team' plan card as a standalo
 |---|---|---|---|---|---|
 | Haiku 5.5 | 6 min 02 s (3 min 03 s to 7 min 43 s) | 38 s (35 s to 47 s) | $0.10 → $0.011 | 3.5M → 423k | 0/3 → 3/3 |
 | Sonnet 5.5 | 1 min 14 s (59 s to 2 min 22 s) | 2 min 19 s (45 s to 2 min 28 s) | $0.14 → $0.21 | 264k → 562k | 0/3 → 1/3 |
-| Sonnet 5.6 | 4 min 45 s (3 min 06 s to 6 min 23 s) | 54 s (29 s to 1 min 02 s) | $0.43 → $0.20 | 617k → 394k | 2/2 → 3/3 |
-| Opus 5.5 | 3 min 02 s (2 min 42 s to 5 min 56 s) | 36 s (31 s to 37 s) | $0.55 → $0.22 | 522k → 262k | 0/2 → 3/3 |
+| Sonnet 5.6 | 3 min 44 s (3 min 06 s to 6 min 23 s) | 54 s (29 s to 1 min 02 s) | $0.46 → $0.20 | 619k → 394k | 2/3 → 3/3 |
+| Opus 5.5 | 3 min 02 s (2 min 42 s to 5 min 56 s) | 36 s (31 s to 37 s) | $0.55 → $0.22 | 522k → 262k | 0/3 → 3/3 |
 | Opus 5.6 | 3 min 40 s (3 min 34 s to 4 min 03 s) | 1 min 01 s (52 s to 1 min 03 s) | $0.89 → $0.52 | 674k → 500k | 3/3 → 3/3 |
 | Fable 5.2 | 6 min 38 s (5 min 25 s to 7 min 50 s) | 34 s (30 s to 37 s) | $2.36 → $0.42 | 1.4M → 232k | 2/2 → 2/2 |
 | GPT-6 Luna | 29 s (29 s to 29 s) | 32 s (28 s to 35 s) | $0.002 → $0.004 | 55k → 196k | 0/2 → 0/2 |
