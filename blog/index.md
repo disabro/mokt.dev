@@ -2,6 +2,8 @@
 
 > Measurements and guides: which model and which setup an AI coding agent should use to copy, rebuild and check web pages.
 
+- [Sonnet 5.6 finally looks at what it built](https://mokt.dev/blog/sonnet-5-6-better-at-web-design.md) (2026-12-22): We gave old and new Claude models the same long page to rebuild and read every step they took. Sonnet 5.6 looks at its own page, finds mistakes and fixes them. Here is what it checks.
+- [Mokt 1.1.3: ready for Opus 5.6 and Sonnet 5.6](https://mokt.dev/blog/mokt-1-1-3.md) (2026-12-22): What changed in Mokt 1.1.3 for Claude Opus 5.6 and Sonnet 5.6. Saved pages with working menus and tabs, comparing a page with a design picture, and fixes.
 - [Our tool gave 100/100 to an element that didn't exist](https://mokt.dev/blog/score-100-for-nothing.md) (2026-12-21): A comparison with a typo in it came back identical, 100 out of 100. How a perfect score hid an empty check, why we removed the score, and what to ask an AI agent when it says the page is done.
 - [Mokt 1.1.2: faster pages, clearer answers](https://mokt.dev/blog/mokt-1-1-2.md) (2026-12-20): Mokt 1.1.2 saves a whole page in about half the time and reports exactly what it measured, so your AI agent makes the call. A free update for everyone on 1.1.
 - [Mokt 1.1.1: see what's still wrong](https://mokt.dev/blog/mokt-1-1-1.md) (2026-12-17): Your AI agent says the page is done. Mokt 1.1.1 shows what is still wrong, worst first and numbered on a screenshot, and remembers the differences you meant.

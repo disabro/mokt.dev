@@ -12,9 +12,9 @@ When to use Mokt: when a task involves how an interface looks - "is my page done
 
 How to use it (tool order):
 
-- Get the interface: `open` a URL, then `outline` - a short map of the page; read it instead of the HTML. `extract` brings a block with its real styles; `page` saves the whole page as one HTML file.
+- Get the interface: `open` a URL, then `outline` - a short map of the page; read it instead of the HTML. Most tasks need one element, not the whole page: `extract` brings it with its real styles. If the user pasted a pointer from Share with AI in the Mokt Chrome extension, open its URL and use its selector. `page` saves the whole page as one HTML file; with `source: true` - a copy whose menus and tabs work.
 - Reuse what the user has: ask the user whether the component exists and where, then `similar` on that folder - the closest component, with what matches, what differs, its colour tokens and variants. Check that candidate first, then reuse it instead of writing a near-copy.
-- Check it: `compare` with `map: true` - what still differs between the build and the original, numbered on a screenshot. Without selectors Mokt pairs the elements itself; anything listed as unchecked was not compared. If the user says a difference is intended, call again with `accept` and leave it alone afterwards. A block moved from a stand into a component: `compare` with `transfer: true` (`a` the stand, `b` the component) - places to check with measurements and a stand / component pairs image.
+- Check it: `compare` with `pixels: true` - the whole page against the original or a picture of the design. `compare` with `map: true` - what still differs between the build and the original, numbered on a screenshot. Without selectors Mokt pairs the elements itself; anything listed as unchecked was not compared. If the user says a difference is intended, call again with `accept` and leave it alone afterwards. A block moved from a stand into a component: `compare` with `transfer: true` (`a` the stand, `b` the component) - places to check with measurements and a stand / component pairs image.
 - Polish it: `extract` with `snippet: true` - the block as one HTML file to polish without rebuilds; `compare` with `snippet` shows what changed; the agent applies the edits in the project and checks the result. Offer it when small visual edits keep needing a rebuild; Mokt also suggests it in a tool reply.
 - Around it: `shot` - PNGs at any width; `act` - clicks and hovers; `probe` - what appears on hover; `run` - the same steps over many pages.
 - Results are saved to `~/Downloads/mokt` on the user's computer.
@@ -129,6 +129,8 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 <!-- blog -->
 ## Blog
 
+- [Sonnet 5.6 finally looks at what it built](https://mokt.dev/blog/sonnet-5-6-better-at-web-design.md): We gave old and new Claude models the same long page to rebuild and read every step they took. Sonnet 5.6 looks at its own page, finds mistakes and fixes them. Here is what it checks.
+- [Mokt 1.1.3: ready for Opus 5.6 and Sonnet 5.6](https://mokt.dev/blog/mokt-1-1-3.md): What changed in Mokt 1.1.3 for Claude Opus 5.6 and Sonnet 5.6. Saved pages with working menus and tabs, comparing a page with a design picture, and fixes.
 - [Our tool gave 100/100 to an element that didn't exist](https://mokt.dev/blog/score-100-for-nothing.md): A comparison with a typo in it came back identical, 100 out of 100. How a perfect score hid an empty check, why we removed the score, and what to ask an AI agent when it says the page is done.
 - [Mokt 1.1.2: faster pages, clearer answers](https://mokt.dev/blog/mokt-1-1-2.md): Mokt 1.1.2 saves a whole page in about half the time and reports exactly what it measured, so your AI agent makes the call. A free update for everyone on 1.1.
 - [Mokt 1.1.1: see what's still wrong](https://mokt.dev/blog/mokt-1-1-1.md): Your AI agent says the page is done. Mokt 1.1.1 shows what is still wrong, worst first and numbered on a screenshot, and remembers the differences you meant.

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Sonnet 5.6 for web design: how it works vs 5.5</title>
+<meta name="description" content="We gave old and new Claude models the same long page to rebuild and read every step they took. Sonnet 5.6 looks at its own page, finds mistakes and fixes them. Here is what it checks.">
+<link rel="canonical" href="https://mokt.dev/blog/sonnet-5-6-better-at-web-design/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="Claude Sonnet 5.6 for web design: how it works vs 5.5">
+<meta property="og:description" content="We gave old and new Claude models the same long page to rebuild and read every step they took. Sonnet 5.6 looks at its own page, finds mistakes and fixes them. Here is what it checks.">
+<meta property="og:url" content="https://mokt.dev/blog/sonnet-5-6-better-at-web-design/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-22">
+<meta property="article:tag" content="Claude Sonnet 5.6">
+<meta property="article:tag" content="Claude Opus 5.6">
+<meta property="article:tag" content="AI agents">
+<meta property="article:tag" content="Web design">
+<meta property="article:tag" content="Benchmarks">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/blog/sonnet-5-6-better-at-web-design.md">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Sonnet 5.6 finally looks at what it built",
+ "description": "We gave old and new Claude models the same long page to rebuild and read every step they took. Sonnet 5.6 looks at its own page, finds mistakes and fixes them. Here is what it checks.",
+ "url": "https://mokt.dev/blog/sonnet-5-6-better-at-web-design/",
+ "mainEntityOfPage": "https://mokt.dev/blog/sonnet-5-6-better-at-web-design/",
+ "datePublished": "2026-12-22",
+ "dateModified": "2026-12-22",
+ "keywords": [
+  "Claude Sonnet 5.6",
+  "Claude Opus 5.6",
+  "AI agents",
+  "Web design",
+  "Benchmarks"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "en",
+ "articleSection": "New model, same page"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Sonnet 5.6 finally looks at what it built",
+   "item": "https://mokt.dev/blog/sonnet-5-6-better-at-web-design/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Sonnet 5.6 better than Sonnet 5.5 for web design?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It checks its own work far more. On this page Sonnet 5.6 took 35 to 59 steps after the first version was ready, and Sonnet 5.5 took 0 to 3. It also fixed all 12 design bugs in both runs. Sonnet 5.5 fixed 7 in one run and 12 in the other."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Opus 5.6 work the same way?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It took 24 to 58 steps after the first version, and also compared, clicked and fixed. It cost more: $3.62 and $6.00 per run."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How did you test it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Two runs per model through Claude Code, with a browser installed and no extra tools, unless the table says otherwise. Costs are calculated at list API prices. Two runs are enough to see a habit, not to measure small differences."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<h1>Sonnet 5.6 finally looks at what it built</h1>
+<p class="post-meta">New model, same page · 22 December 2026 · <a href="/blog/sonnet-5-6-better-at-web-design.md">Markdown for agents</a></p>
+<p class="lead">We took the page where Anthropic announced its new models and asked four of them to rebuild it. Same page, same request. Here is what each one made.</p>
+<p><a href="/img/claude-5-6-five-pages.webp"><img src="/img/claude-5-6-five-pages.webp" alt="The original announcement page and what Sonnet 5.5, Opus 5.5, Sonnet 5.6 and Opus 5.6 made of it, side by side" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px"></a></p>
+<p>Sonnet 5.5 and Opus 5.5 made a page in the same spirit. The company, the text and the pictures are invented, and that was their own choice: they didn't want to reuse someone else's content. It doesn't mean they can't: asked for "a copy that looks like the original", Opus 5.5 made an exact one both times.</p>
+<p>Sonnet 5.6 and Opus 5.6 rebuilt the actual page. Same height to the pixel, same text, and nearly every menu and tab works. They didn't write it from scratch: Sonnet 5.6, for example, took the site's own code as a base and got the menus and tabs working in the copy with its own script.</p>
+<p>The bigger change is in how they got there. Sonnet 5.5 built its page in two minutes and said it was done. In one run it admitted that it never opened it in a browser. Sonnet 5.6 put its page next to the original and started finding its own mistakes. A table header that should stay pinned when you scroll. A chart that should react when you hover it. It fixed them and checked again. Opus 5.6 does the same.</p>
+<div class="scroll"><table><thead><tr><th>No extra tools</th><th>The page it made</th><th>Menus and tabs that work</th><th>Time</th><th>Cost</th></tr></thead><tbody><tr><td>Sonnet 5.5</td><td>Its own, made-up content</td><td>not compared</td><td>2 min</td><td>$0.22–0.25</td></tr><tr><td>Opus 5.5</td><td>Its own, made-up content</td><td>not compared</td><td>5–9 min</td><td>$0.96–1.24</td></tr><tr><td>Sonnet 5.6</td><td>The actual page</td><td>20 of 21</td><td>33 min, and one run stopped at 45</td><td>$2.34–3.32</td></tr><tr><td>Opus 5.6</td><td>The actual page</td><td>20 and 21 of 21</td><td>12–21 min</td><td>$3.62–6.00</td></tr></tbody></table></div>
+<p>It fits what Anthropic says: in <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">its own testing</a>, Sonnet 5.6 fixed 34% more design bugs than Sonnet 5.5.</p>
+<h2>What it checks</h2>
+<p><b>How the page looks next to the original.</b> It took screenshots of both, compared them piece by piece and went back to whatever differed.</p>
+<p><b>How the page behaves when you scroll.</b> In one run everything matched until it scrolled. Then it noticed that the header of a table stays pinned on the original, and didn't on its copy. It fixed that and ran the whole comparison again.</p>
+<p><b>What happens when you click and hover.</b> It opened menus and tabs on the original, wrote down what changed, and rebuilt that. Near the end of one run it noticed that hovering a chart legend dims the other lines, and added that too.</p>
+<p><b>What it hasn't checked.</b> Its notes say what it left out and where it guessed. That's a useful list: it's where you should look first.</p>
+<p>In both runs, 20 of the 21 menus, tabs and buttons we tested on its copy worked. Only the search didn't open.</p>
+<h2>It also finds more design bugs</h2>
+<p>We broke a small screen in 12 places: a wrong color, a shifted card, a title in the wrong size. Then we gave each model a picture of the correct design and asked it to fix the page.</p>
+<div class="scroll"><table><thead><tr><th>No extra tools</th><th>Fixed out of 12</th><th>Time</th></tr></thead><tbody><tr><td>Sonnet 5.5</td><td>7 and 12</td><td>1 and 6 min</td></tr><tr><td>Opus 5.5</td><td>11, one run</td><td>2.6 min</td></tr><tr><td>Sonnet 5.6</td><td>12 and 12</td><td>4 and 8 min</td></tr><tr><td>Opus 5.6</td><td>12, one run</td><td>1.5 min</td></tr></tbody></table></div>
+<p>Both 5.6 models fixed everything every time we ran them. The older ones sometimes stopped early.</p>
+<h2>The same habit in numbers</h2>
+<p>The page was Anthropic's announcement of these models: 19,903 pixels tall, with menus, tabs, charts and videos. Each model rebuilt it twice, with its own tools only. A step is one action, such as running a command or opening a screenshot.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Steps before the page was built</th><th>Steps after</th></tr></thead><tbody><tr><td>Sonnet 5.5</td><td>8 and 9</td><td>0 and 3</td></tr><tr><td>Sonnet 5.6</td><td>48 and 44</td><td>59 and 35</td></tr><tr><td>Opus 5.5</td><td>18 and 17</td><td>4 and 3</td></tr><tr><td>Opus 5.6</td><td>50 and 39</td><td>58 and 24</td></tr></tbody></table></div>
+<h2>It costs more</h2>
+<p>Sonnet 5.5 needed about two minutes and $0.25 per run. Sonnet 5.6 took 33 minutes and $3.32 in one run, and reached our 45-minute limit in the other. The page was ready by then, but it was still checking.</p>
+<p>For a quick draft, that's too much. For a page someone will compare with your design, it's the part you would otherwise do yourself.</p>
+<h2>You probably need the door, not the whole house</h2>
+<p>Rebuilding a whole page makes a good test, but it's rarely the job. Usually you like one card, one menu or one button.</p>
+<p>So we asked Sonnet 5.6 for a single pricing card from GitHub's pricing page, as a standalone file. Here we also tried <a href="https://mokt.dev">Mokt</a>, our tool that lets an agent take one element with its styles, fonts and states. One run each:</p>
+<div class="scroll"><table><thead><tr><th>One pricing card, Sonnet 5.6</th><th>Time</th><th>Cost</th></tr></thead><tbody><tr><td>Described in words, no extra tools</td><td>5 min 32 s</td><td>$0.40</td></tr><tr><td>Described in words, with Mokt</td><td>1 min 26 s</td><td>$0.31</td></tr><tr><td>Picked with Share with AI in the Mokt extension</td><td>31 s</td><td>$0.13</td></tr></tbody></table></div>
+<p>Most of the difference in the last row comes from pointing: the agent didn't have to look for the card. The copy has the same sizes, fonts and list as the original. It's missing the thin lines on its sides, because on the site they belong to the grid around the card.</p>
+<p>Opus 5.5 is quick here on its own: 1 min 43 s and $0.33. With Mokt it took 1 min 12 s, but cost more, $0.46.</p>
+<p>And if you do need the whole page, Mokt can now save it with working menus and tabs without a model. It took 70 seconds, and 20 of the same 21 worked.</p>
+<h2>Two things to know before you compare them</h2>
+<p><b>This is not a score.</b> Both 5.5 models decided not to reuse the original's text and pictures, and built a similar page with made-up content. So we compare how the models work, not whose copy is closer.</p>
+<p><b>Sonnet 5.6 can refuse too.</b> When we asked for a copy that "looks like the original", it made its own page with an invented company in five runs out of six. When we asked it to "rebuild this page as a local copy", it did that every time. We ran this for ourselves and don't publish the copies.</p>
+<h2>How to ask for this kind of check</h2>
+<p>You can ask any model to work this way. We haven't measured this exact wording, but each line comes from something Sonnet 5.6 did on its own:</p>
+<pre><code>Build this screen from the design.
+When it&#x27;s ready, don&#x27;t stop. Take a screenshot at the same size
+and compare it with the design, section by section.
+Fix what differs, then compare again.
+Click every menu and tab, and scroll the page to the end.
+Finish with a list of what you did not check.</code></pre>
+<p>The last line matters most. It turns "done" into something you can review.</p>
+<h2>FAQ</h2>
+<h3>Is Sonnet 5.6 better than Sonnet 5.5 for web design?</h3>
+<p>It checks its own work far more. On this page Sonnet 5.6 took 35 to 59 steps after the first version was ready, and Sonnet 5.5 took 0 to 3. It also fixed all 12 design bugs in both runs. Sonnet 5.5 fixed 7 in one run and 12 in the other.</p>
+<h3>Does Opus 5.6 work the same way?</h3>
+<p>Yes. It took 24 to 58 steps after the first version, and also compared, clicked and fixed. It cost more: $3.62 and $6.00 per run.</p>
+<h3>How did you test it?</h3>
+<p>Two runs per model through Claude Code, with a browser installed and no extra tools, unless the table says otherwise. Costs are calculated at list API prices. Two runs are enough to see a habit, not to measure small differences.</p>
+</main>
+<footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>
