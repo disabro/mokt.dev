@@ -4,7 +4,7 @@
 
 Mokt is a design tool for people who build interfaces with AI agents. Agents can already click and take screenshots; Mokt adds what a designer checks. It is a local plugin for Claude Code, Codex, Gemini CLI and Antigravity: an MCP server and a skill. It runs on your computer in its own Chrome window with a separate profile, away from your logins, cookies and tabs (sign in there once if a site needs it; to let the agent work in your own signed-in Chrome, add the [Chrome extension](https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh)). No server, no account, no telemetry. Free for you and your team. Needs Node.js 22 or newer and Google Chrome (macOS, Windows, Linux).
 
-With Mokt, an agent copies a page 3.6× faster with 57% fewer tokens than without it (median of 11 sites, see the [benchmark](https://mokt.dev/benchmark/)).
+In our test five of six Claude models copied a pricing card 3 to 11 times faster with Mokt, and exactly every time (see the [benchmark](https://mokt.dev/benchmark/)).
 
 How it works:
 
@@ -23,16 +23,22 @@ How it works:
 
 ## Numbers
 
-Claude Code copied 11 different sites with and without Mokt, three runs each (Sonnet 5.5, December 2026):
+Ten models saved one pricing card from GitHub as an HTML file, with and without Mokt, two or three runs each so far (Mokt 1.1.3, December 2026). Exact means all 10 checks against the live page passed:
 
-| | Without Mokt | With Mokt |
-| --- | --- | --- |
-| Time to copy the whole page | 183 s | 63 s (3.6× faster) |
-| Tokens used | 641k | 275k (57% fewer) |
-| Model cost at API prices | $0.29 | $0.13 (60% cheaper) |
-| Complete copies | 16 / 33 | 30 / 33 |
+| Model | Time without Mokt | Time with Mokt | Exact copies without | Exact copies with |
+|---|---|---|---|---|
+| Haiku 5.5 | 6 min 02 s | 38 s | 0 of 3 | 3 of 3 |
+| Sonnet 5.5 | 1 min 14 s | 2 min 19 s | 0 of 3 | 1 of 3 |
+| Sonnet 5.6 | 4 min 45 s | 54 s | 2 of 2 | 3 of 3 |
+| Opus 5.5 | 3 min 02 s | 36 s | 0 of 2 | 3 of 3 |
+| Opus 5.6 | 3 min 40 s | 1 min 01 s | 3 of 3 | 3 of 3 |
+| Fable 5.2 | 6 min 38 s | 34 s | 2 of 2 | 2 of 2 |
+| GPT-6 Luna | 29 s | 32 s | 0 of 2 | 0 of 2 |
+| GPT-6.1 Terra | 42 s | 25 s | 0 of 2 | 2 of 2 |
+| GPT-6.2 Sol | 22 s | 1 min 33 s | 0 of 2 | 2 of 2 |
+| GPT-6.3 Astra | 1 min 46 s | 1 min 33 s | 0 of 2 | 1 of 2 |
 
-Biggest gains on landing pages and shops, none on simple documentation pages. Full results, including where Mokt does not help: https://mokt.dev/benchmark.md
+Mokt did not always help: Sonnet 5.5 was slower with it and exact in 1 of 3 runs, and GPT-6 Luna in 0 of 2. GPT-6.2 Sol once declined to copy the card without Mokt, and in two runs Sol and Astra had Mokt but did not use it. Those runs are counted too. Full results, including where Mokt does not help: https://mokt.dev/benchmark.md
 
 ## Install
 

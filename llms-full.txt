@@ -122,7 +122,7 @@ Restart Mokt's Chrome when a reply asks for it.
 
 ## Measured results
 
-Measured on 11 public sites of different kinds (landing pages, SPAs, web components, shops, documentation, a heavy page), Claude Sonnet, three runs each: copying a page took 3.6× less time and 57% fewer tokens than the same agent with only its built-in tools (median across sites; a complete copy in 30 of 33 runs vs 16 of 33). No gain on simple documentation pages or on taking a single menu screenshot. With Mokt, Claude Haiku made complete copies as often as Sonnet without it, at about 1/16 of the cost. Method and full results: https://mokt.dev/benchmark/
+Measured on one pricing card from GitHub, ten models, two or three runs each so far, December 2026: five of six Claude models copied a pricing card 3 to 11 times faster with Mokt, and exactly every time. Mokt did not always help: Sonnet 5.5 was slower with it and exact in 1 of 3 runs, and GPT-6 Luna in 0 of 2. An older test: measured on 11 public sites of different kinds (landing pages, SPAs, web components, shops, documentation, a heavy page), Claude Sonnet, three runs each: copying a page took 3.6× less time and 57% fewer tokens than the same agent with only its built-in tools (median across sites; a complete copy in 30 of 33 runs vs 16 of 33). No gain on simple documentation pages or on taking a single menu screenshot. With Mokt, Claude Haiku made complete copies as often as Sonnet without it, at about 1/16 of the cost. Method and full results: https://mokt.dev/benchmark/
 
 ## FAQ
 
