@@ -161,7 +161,7 @@ code{overflow-wrap:anywhere}
 .cmp-r:last-child>div{padding-bottom:28px}
 .cmp .note{margin-top:28px}
 .cmp-col{border-radius:24px}
-@media(max-width:760px){.cmp-r:not(.cmp-h)>div{border-top:0;padding-top:12px;padding-bottom:12px}.cmp-r:not(.cmp-h){border-top:1px solid var(--line);padding:8px 0}.cmp-r:not(.cmp-h)>.cmp-m{margin:0}.cmp-h>div{padding-left:4px;padding-right:4px}.cmp-h .pk select{font-size:15px;padding:11px 30px 11px 12px}.cmp-h .pk::after{right:14px;top:auto;bottom:20px;transform:rotate(45deg)}.cmp-m .cmp-d{margin-top:4px}.pk .vh{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block;margin:0 0 6px;font:600 13px/1.2 "Hanken Grotesk",sans-serif;color:var(--soft);text-align:left}}
+@media(max-width:760px){.cmp-r:not(.cmp-h)>div{border-top:0;padding-top:12px;padding-bottom:12px}.cmp-r:not(.cmp-h){border-top:1px solid var(--line);padding:8px 0}.cmp-r:not(.cmp-h)>.cmp-m{margin:0}.cmp-h>div{padding-left:4px;padding-right:4px}.cmp-h .pk select{font-size:15px;padding:11px 30px 11px 12px}.cmp-h .pk::after{right:14px;top:auto;bottom:20px;transform:rotate(45deg)}.cmp-m .cmp-d{margin-top:4px;font-size:14px;white-space:nowrap}.cmp-d>span{flex:none}.pk .vh{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block;margin:0 0 6px;font:600 13px/1.2 "Hanken Grotesk",sans-serif;color:var(--soft);text-align:left}}
 .draft-tag{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:light-dark(rgba(217,119,87,.13),rgba(217,119,87,.2));color:var(--clay-ink);font:500 10px/1.4 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;vertical-align:1px}
 .end-pc i{grid-area:1/1;font-style:normal;transition:opacity .15s}
 .end-pc i+i,.end-prompt.done .end-pc i:first-child{opacity:0}
@@ -500,10 +500,11 @@ document.addEventListener('click', (e) => { if (!e.target.closest('a[href^="#"]'
   sa.value = 'sonnet56-plain'; sm.value = 'sonnet56-mokt'
   const fmtT = v => v < 60 ? v + ' s' : Math.floor(v / 60) + ' min ' + String(v % 60).padStart(2, '0') + ' s'
   const fmtK = v => v >= 1000 ? (v / 1000).toFixed(1) + 'M' : v + 'k', fmtC = v => '$' + (v < 0.1 ? v.toFixed(3) : v.toFixed(2))
-  // медианы делим друг на друга: разница только у одной и той же модели слева и справа
+  // медианы делим друг на друга, для любой пары моделей; справа ни одной точной копии — подпись серая, хвалиться нечем
   const badge = (k, r) => {
     if (k === 'time') return r >= 1.05 ? [r.toFixed(1), '×', 'faster'] : r <= 0.95 ? [(1 / r).toFixed(1), '×', 'slower', 1] : ['', '', 'same time', 1]
     const w = k === 'tok' ? ['fewer', 'more'] : ['cheaper', 'more expensive'], p = Math.round((1 - 1 / r) * 100)
+    if (r >= 10) return [Math.round(r), '×', w[0]]
     return p >= 3 ? [p, '%', w[0]] : 1 / r >= 2 ? [(1 / r).toFixed(1), '×', w[1], 1] : p <= -3 ? [-p, '%', w[1], 1] : ['', '', 'about the same', 1]
   }
   const put = () => {
@@ -513,8 +514,13 @@ document.addEventListener('click', (e) => { if (!e.target.closest('a[href^="#"]'
       const r = t.querySelector('[data-k="' + k + '"]'); r.querySelector('.cmp-a b').textContent = cells[k][0]
       const m = r.querySelector('.cmp-m'); m.querySelector('b').textContent = cells[k][1]
       let d = m.querySelector('.cmp-d'); if (d) d.remove()
-      if (!same || k === 'full') continue
-      const [n, u, w, neg] = badge(k, A[k] / M[k]); d = document.createElement('span'); d.className = 'cmp-d' + (neg ? ' neg' : '')
+      if (k === 'full') continue
+      let [n, u, w, neg] = badge(k, A[k] / M[k])
+      // токенов больше, но модель другая и её токен дешевле — говорим об этом, само число токенов и так видно
+      const pt = (A.cost / A.tok) / (M.cost / M.tok)
+      if (k === 'tok' && !same && neg && pt >= 1.5) [n, u, w, neg] = [pt < 10 ? pt.toFixed(1) : Math.round(pt), '×', 'cheaper per token', 0]
+      if (!M.full[0]) neg = 1
+      d = document.createElement('span'); d.className = 'cmp-d' + (neg ? ' neg' : '')
       d.innerHTML = '<span class="cmp-n">' + n + '</span><span class="cmp-u">' + u + '</span><span class="cmp-w">' + w + '</span>'; m.append(d)
     }
   }
