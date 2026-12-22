@@ -50,7 +50,7 @@ The MCP server is called `mokt`. 20 tools, in the order a design task uses them.
 
 ### compare
 
-Compare the user's build with the original or the live site. With `map: true` - the discrepancy map: up to five places, numbered on a screenshot, values "build → original". Works without selectors: Mokt pairs the elements itself and lists what it could not compare as unchecked; `select` narrows it to one area. `accept: [N]` keeps an intended difference; numbers stay between calls, and a repeat call shows what was fixed, what changed and what dropped off the map. With `transfer: true` (`a` the stand, `b` the component) - a block moved into the project's code: places to check, each with a measurement (past the screen edge, more lines, a different image, a missing decoration, a different time format), and an image with the stand and the component side by side for each place; Mokt points, the agent decides what to fix. With `snippet` - what changed in a returned snippet, and a check that it landed in the project.
+Compare the user's build with the original or the live site. With `map: true` - the discrepancy map: up to five places, numbered on a screenshot, values "build → original". With `pixels: true` - the whole page against the original or a picture of the design (`a: {image: "design.png"}`): the places that differ and a side-by-side image. Works without selectors: Mokt pairs the elements itself and lists what it could not compare as unchecked; `select` narrows it to one area. `accept: [N]` keeps an intended difference; numbers stay between calls, and a repeat call shows what was fixed, what changed and what dropped off the map. With `transfer: true` (`a` the stand, `b` the component) - a block moved into the project's code: places to check, each with a measurement (past the screen edge, more lines, a different image, a missing decoration, a different time format), and an image with the stand and the component side by side for each place; Mokt points, the agent decides what to fix. With `snippet` - what changed in a returned snippet, and a check that it landed in the project.
 
 ### similar
 
@@ -62,7 +62,7 @@ A block of a page with its real styles, fonts and images, ready to bring into th
 
 ### page
 
-The whole page as one HTML file, as it is on screen: styles, images and fonts inside, scripts removed. Can save several states of one page in one call.
+The whole page as one HTML file, as it is on screen: styles, images and fonts inside, scripts removed. Can save several states of one page in one call. With `source: true` - a folder with `index.html`, a copy whose menus and tabs work (search, forms and chart tooltips don't), plus clean HTML and CSS to rebuild from.
 
 ### outline
 

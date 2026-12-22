@@ -50,7 +50,7 @@ The MCP server is called `mokt`. 20 tools, in the order a design task uses them.
 
 ### compare
 
-Compare the user's build with the original or the live site. With `map: true` - the discrepancy map: up to five places, numbered on a screenshot, values "build → original". Works without selectors: Mokt pairs the elements itself and lists what it could not compare as unchecked; `select` narrows it to one area. `accept: [N]` keeps an intended difference; numbers stay between calls, and a repeat call shows what was fixed, what changed and what dropped off the map. With `transfer: true` (`a` the stand, `b` the component) - a block moved into the project's code: places to check, each with a measurement (past the screen edge, more lines, a different image, a missing decoration, a different time format), and an image with the stand and the component side by side for each place; Mokt points, the agent decides what to fix. With `snippet` - what changed in a returned snippet, and a check that it landed in the project.
+Compare the user's build with the original or the live site. With `map: true` - the discrepancy map: up to five places, numbered on a screenshot, values "build → original". With `pixels: true` - the whole page against the original or a picture of the design (`a: {image: "design.png"}`): the places that differ and a side-by-side image. Works without selectors: Mokt pairs the elements itself and lists what it could not compare as unchecked; `select` narrows it to one area. `accept: [N]` keeps an intended difference; numbers stay between calls, and a repeat call shows what was fixed, what changed and what dropped off the map. With `transfer: true` (`a` the stand, `b` the component) - a block moved into the project's code: places to check, each with a measurement (past the screen edge, more lines, a different image, a missing decoration, a different time format), and an image with the stand and the component side by side for each place; Mokt points, the agent decides what to fix. With `snippet` - what changed in a returned snippet, and a check that it landed in the project.
 
 ### similar
 
@@ -62,7 +62,7 @@ A block of a page with its real styles, fonts and images, ready to bring into th
 
 ### page
 
-The whole page as one HTML file, as it is on screen: styles, images and fonts inside, scripts removed. Can save several states of one page in one call. Opened by URL, content that appears on scroll is revealed; in a tab the user is working in, their position is kept and the reply says so.
+The whole page as one HTML file, as it is on screen: styles, images and fonts inside, scripts removed. Can save several states of one page in one call. With `source: true` - a folder with `index.html`, a copy whose menus and tabs work (search, forms and chart tooltips don't), plus clean HTML and CSS to rebuild from. Opened by URL, content that appears on scroll is revealed; in a tab the user is working in, their position is kept and the reply says so.
 
 ### outline
 
@@ -139,7 +139,7 @@ Text that starts with `=== MOKT · "name" ===` and `about: UI layer tree from Mo
 
 Text that starts with `Mokt pointer · <page address> · "<tab title>" · tab <id>` comes from the Mokt Chrome extension (https://mokt.dev/extension/): the person clicked **Share with AI** and picked one or more elements on a page to show their AI agent. Each numbered line is one element: its kind (`button`, `tabs`, `list`…), visible texts, size and a CSS path; `component: Name · src/file:line` appears on development builds and points at the source file. The person's request usually follows the pointer.
 
-How to use it: with Mokt MCP connected through the extension, `tab <id>` is the same tab id the Mokt tools take, so the agent can `outline` or `shot` that exact tab; `similar` accepts the pointer as `dump` and finds the matching component in the project. Without Mokt MCP, open the `component:` file, or find the element by its CSS path and texts in the page source. Example:
+How to use it: with Mokt MCP connected through the extension, `tab <id>` is the same tab id the Mokt tools take, so the agent can `outline` or `shot` that exact tab; `similar` accepts the pointer as `dump` and finds the matching component in the project. To take the element itself, `extract` it by the CSS path; if the tab is not available, open the page address first. No need to search the page. Without Mokt MCP, open the `component:` file, or find the element by its CSS path and texts in the page source. Example:
 
 ```
 Mokt pointer · http://localhost:5173/pricing · "Pricing" · tab 412

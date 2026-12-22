@@ -63,7 +63,7 @@ Sonnet 5.5 needed about two minutes and $0.25 per run. Sonnet 5.6 took 33 minute
 
 For a quick draft, that's too much. For a page someone will compare with your design, it's the part you would otherwise do yourself.
 
-## You probably need the door, not the whole house
+## How you ask changes the speed
 
 Rebuilding a whole page makes a good test, but it's rarely the job. Usually you like one card, one menu or one button.
 
@@ -75,7 +75,7 @@ So we asked Sonnet 5.6 for a single pricing card from GitHub's pricing page, as 
 | Described in words, with Mokt | 1 min 26 s | $0.31 |
 | Picked with Share with AI in the Mokt extension | 31 s | $0.13 |
 
-Most of the difference in the last row comes from pointing: the agent didn't have to look for the card. The copy has the same sizes, fonts and list as the original. It's missing the thin lines on its sides, because on the site they belong to the grid around the card.
+Pointing meant the agent didn't have to look for the card. We didn't measure how much of the time that saved and how much came from Mokt. The copy has the same sizes, fonts and list as the original. It's missing the thin lines on its sides, because on the site they belong to the grid around the card.
 
 Opus 5.5 is quick here on its own: 1 min 43 s and $0.33. With Mokt it took 1 min 12 s, but cost more, $0.46.
 

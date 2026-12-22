@@ -155,11 +155,11 @@ code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;p
 <h2>It costs more</h2>
 <p>Sonnet 5.5 needed about two minutes and $0.25 per run. Sonnet 5.6 took 33 minutes and $3.32 in one run, and reached our 45-minute limit in the other. The page was ready by then, but it was still checking.</p>
 <p>For a quick draft, that's too much. For a page someone will compare with your design, it's the part you would otherwise do yourself.</p>
-<h2>You probably need the door, not the whole house</h2>
+<h2>How you ask changes the speed</h2>
 <p>Rebuilding a whole page makes a good test, but it's rarely the job. Usually you like one card, one menu or one button.</p>
 <p>So we asked Sonnet 5.6 for a single pricing card from GitHub's pricing page, as a standalone file. Here we also tried <a href="https://mokt.dev">Mokt</a>, our tool that lets an agent take one element with its styles, fonts and states. One run each:</p>
 <div class="scroll"><table><thead><tr><th>One pricing card, Sonnet 5.6</th><th>Time</th><th>Cost</th></tr></thead><tbody><tr><td>Described in words, no extra tools</td><td>5 min 32 s</td><td>$0.40</td></tr><tr><td>Described in words, with Mokt</td><td>1 min 26 s</td><td>$0.31</td></tr><tr><td>Picked with Share with AI in the Mokt extension</td><td>31 s</td><td>$0.13</td></tr></tbody></table></div>
-<p>Most of the difference in the last row comes from pointing: the agent didn't have to look for the card. The copy has the same sizes, fonts and list as the original. It's missing the thin lines on its sides, because on the site they belong to the grid around the card.</p>
+<p>Pointing meant the agent didn't have to look for the card. We didn't measure how much of the time that saved and how much came from Mokt. The copy has the same sizes, fonts and list as the original. It's missing the thin lines on its sides, because on the site they belong to the grid around the card.</p>
 <p>Opus 5.5 is quick here on its own: 1 min 43 s and $0.33. With Mokt it took 1 min 12 s, but cost more, $0.46.</p>
 <p>And if you do need the whole page, Mokt can now save it with working menus and tabs. It doesn't rebuild the page: it saves the site's own code and records what each click opens. That took 70 seconds, and 20 of the same 21 worked.</p>
 <h2>Two things to know before you compare them</h2>
