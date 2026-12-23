@@ -42,7 +42,7 @@ Astra without Mokt took 6:20 once and 10:07 the next time, with 54k and 98k toke
 
 **For Fable 5.2:** 10:37 with Mokt against 18:22 without, 278k tokens against 357k. But the Mokt run did less: placeholder text, and six charts left as empty frames. The Mokt tab was in the background, so the charts never rendered; Mokt warned that lazy content might not draw, and Fable noted it and moved on. So this pair is not a like-for-like speed comparison.
 
-**What Mokt gave both:** the real page in the user's own Chrome, past the bot check. Astra's own headless Chrome got a "Just a moment…" check page from openai.com in its second run and in the Mokt run; in the second run it got around that by loading the downloaded HTML into the browser. Fable's headless Chrome got the page without a check.
+**What Mokt gave both:** the real page, opened in the user's own Chrome. Astra's own headless Chrome got a "Just a moment…" check page from openai.com in its second run and in the Mokt run; in the second run it got around that by loading the downloaded HTML into the browser. Fable's headless Chrome got the page without a check.
 
 ## What went wrong with Mokt, and what we fixed
 
