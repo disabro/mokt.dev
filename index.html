@@ -198,6 +198,9 @@ code{overflow-wrap:anywhere}
 #start,#uses{scroll-margin-top:24px}
 /* v2: parts registry + closing block */
 .sec{text-align:center;padding-top:clamp(88px,9vw,144px);padding-bottom:0}
+#parts2{padding-top:clamp(48px,5vw,80px)}#parts2 .reg{margin-top:0}.sec.why .lede{max-width:none}
+.why p:not(.lede){margin:24px auto 0;max-width:820px;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:var(--soft);text-wrap:pretty}
+.why .lede+p{margin-top:32px}.why p:not(.lede)+p{margin-top:16px}
 .sec h2{font-size:clamp(44px,6vw,96px);letter-spacing:-.03em;line-height:1}
 .sec .lede{margin:20px auto 0;font-size:clamp(19px,1.8vw,26px);max-width:30em;text-wrap:balance}
 .reg{max-width:1080px;margin:clamp(40px,4.5vw,64px) auto 0;text-align:left;border-top:1px solid var(--line)}
@@ -327,9 +330,14 @@ html.rv-on .rv.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate 
 
 
 
-<section class="band sec" id="parts2"><div class="wrap">
-  <h2>One toolkit. Three ways in.</h2>
-  <p class="lede">The MCP server and the Chrome extension are available now. The Figma plugin is coming soon</p>
+<section class="band sec why" id="why"><div class="wrap">
+  <h2>Why I made Mokt</h2>
+  <p class="lede">If you're designing for a website, why go through another app first?</p>
+  <p>The website is already there, in the browser, with real fonts, real states and real content. So&nbsp;I work on it right there. I take the component I want to change, improve it with my agent, compare it with the original, and put it back on the same site.</p>
+  <p>No separate editor, no redrawing what already exists. That's what Mokt is for.</p>
+</div></section>
+
+<section class="band sec" id="parts2" aria-label="Where to get Mokt"><div class="wrap">
   <div class="reg"><div class="rg-r"><div class="rg-n"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11 17l4.5 3.5L11 24M19 25h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>MCP server</h3><span class="rg-l rg-on">Available now</span></div></div><p>For Claude Code, Codex, Cursor and other agents, with a skill. It opens sites in its own Chrome with a separate profile: your logins, cookies and tabs stay out of reach. Sign in there once if a site needs it. Want the agent in your own signed-in Chrome? Add the <a href="https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh" target="_blank" rel="noopener">Chrome extension</a></p></div><div class="rg-r"><div class="rg-n"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 11.5h7a3.5 3.5 0 1 1 7 0h7v7a3.5 3.5 0 1 1 0 7v7H8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><div><h3>Chrome extension</h3><a class="rg-l rg-on" href="https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh" target="_blank" rel="noopener">Available now</a></div></div><p>Pick any block on a page and save it as PNG or HTML. Or let the agent work in your own signed-in Chrome, with a key only you can paste</p></div><div class="rg-r"><div class="rg-n"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="12.5" cy="12.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="21.5" y="6.5" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="6.5" y="21.5" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M27.5 22v11M22 27.5h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><div><h3>Figma plugin</h3><span class="rg-l">Coming soon</span></div></div><p>Turns a Figma frame into text and assets an agent can build from. Works in the free Design mode, without Dev Mode or Figma MCP</p></div></div>
 </div></section>
 

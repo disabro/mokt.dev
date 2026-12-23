@@ -40,6 +40,14 @@ Ten models saved one pricing card from GitHub as an HTML file, with and without 
 
 Mokt did not always help: Sonnet 5.5 was slower with it and exact in 1 of 3 runs, and GPT-6 Luna in 0 of 3. GPT-6.2 Sol declined to make an exact copy in two runs without Mokt. With Mokt connected, Sol and Astra did not call it in two of their three runs each. Those runs are counted too. Full results, including where Mokt does not help: https://mokt.dev/benchmark.md
 
+## Why I made Mokt
+
+If you're designing for a website, why go through another app first?
+
+The website is already there, in the browser, with real fonts, real states and real content. So I work on it right there. I take the component I want to change, improve it with my agent, compare it with the original, and put it back on the same site.
+
+No separate editor, no redrawing what already exists. That's what Mokt is for.
+
 ## Install
 
 Claude Code:
