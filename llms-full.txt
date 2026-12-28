@@ -133,7 +133,7 @@ Measured on one pricing card from GitHub, ten models, three runs each, December 
 
 ## Mokt dumps
 
-Text that starts with `=== MOKT · "name" ===` and `about: UI layer tree from Mokt MCP` is a Mokt dump (older dumps start with `=== MOKT v4`; same format): one element of an interface, copied from a web page or a design, as a tree of layers. Each layer is a line `TYPE "name" [#id] W×H`; the indented lines under it are its properties (`layout`, `sizing`, `fill`, `font`, `text`, `radius`, `effect`) and its child layers. Sizes, colours and fonts are measured values: rebuild the layout from them as written. `←raw` marks a value that is not a design token. `=== MOKT TEXT` is the same element with layer names and texts only. Full format: https://github.com/disabro/mokt/blob/main/skills/mokt/references/dump-format.md
+Text that starts with `=== MOKT · "name" ===` and `about: UI layer tree from Mokt MCP` is a Mokt dump (older dumps start with `=== MOKT v4`; same format): one element of an interface, copied from a web page or a design, as a tree of layers. Each layer is a line `TYPE "name" [#id] W×H`; the indented lines under it are its properties (`layout`, `sizing`, `fill`, `font`, `text`, `radius`, `effect`) and its child layers. Sizes, colours and fonts are measured values: rebuild the layout from them as written. `←raw` marks a value that is not a design token. `=== MOKT TEXT` is the same element with layer names and texts only. What it is, for people: https://mokt.dev/dump/. Full format: https://github.com/disabro/mokt/blob/main/skills/mokt/references/dump-format.md
 
 ## Mokt pointer
 
