@@ -70,7 +70,7 @@ Any MCP client: `npx -y mokt-mcp` (stdio).
 
 Then start a new session and say "Set up Mokt": the skill checks Node and Chrome and shows a first result. Step-by-step guide: https://github.com/disabro/mokt#readme
 
-Available now: the [Chrome extension](https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh) (save any block as PNG or HTML, or let the agent work in your own signed-in Chrome). Coming soon: a Figma plugin (frames to text and assets an agent can build from, without Dev Mode or Figma MCP).
+Available now: the [Chrome extension](https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh) (save any block as PNG or HTML, or let the agent work in your own signed-in Chrome). [Figma to HTML](https://mokt.dev/figma-to-html/) (frames to text and assets an agent can build from, without Dev Mode or Figma MCP), inside the free Figma plugin Recolor Anything.
 
 ## Licence
 

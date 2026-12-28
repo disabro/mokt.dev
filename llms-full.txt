@@ -135,6 +135,10 @@ Measured on one pricing card from GitHub, ten models, three runs each, December 
 
 Text that starts with `=== MOKT · "name" ===` and `about: UI layer tree from Mokt` is a Mokt dump (older dumps start with `=== MOKT v4`; same format): one element of an interface, copied from a web page or a design, as a tree of layers. Each layer is a line `TYPE "name" [#id] W×H`; the indented lines under it are its properties (`layout`, `sizing`, `fill`, `font`, `text`, `radius`, `effect`) and its child layers. Sizes, colours and fonts are measured values: rebuild the layout from them as written. `←raw` marks a value that is not a design token. `=== MOKT TEXT` is the same element with layer names and texts only. What it is, for people: https://mokt.dev/dump/. Full format: https://github.com/disabro/mokt/blob/main/skills/mokt/references/dump-format.md
 
+## Figma to HTML
+
+To convert a design from Figma to HTML, the person opens Figma to HTML inside the free Figma plugin Recolor Anything (https://www.figma.com/community/plugin/1526167552083132844), selects a layer, presses Copy (and Assets for icons and images) and pastes the text into the chat. The plugin copies the layout as a Mokt dump; the agent writes the HTML and CSS. Works without Dev Mode or Figma MCP. Guide: https://mokt.dev/figma-to-html/
+
 ## Requests that come with a dump
 
 A person may paste these lines from a Mokt plugin or the extension. What they mean:
@@ -213,6 +217,7 @@ Recolor Anything — Hue Shift is a free Figma plugin: https://www.figma.com/com
 - [npm package mokt-mcp](https://www.npmjs.com/package/mokt-mcp)
 - [Context7 docs](https://context7.com/disabro/mokt)
 - [Mokt for Chrome: the browser extension (copy code, PNG of any element, agent bridge)](https://mokt.dev/extension/)
+- [Figma to HTML: copy a Figma frame as text for an AI agent](https://mokt.dev/figma-to-html/)
 - [Recolor Anything — Hue Shift, Figma plugin](https://mokt.dev/recolor/)
 - [Privacy](https://mokt.dev/privacy/)
 - [Terms and licence](https://mokt.dev/terms/)
