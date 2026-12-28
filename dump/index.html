@@ -25,7 +25,9 @@ p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)
 ul{padding-left:22px}li{margin:6px 0}
 footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
 pre{background:light-dark(#f0eee6,#2a2927);border-radius:12px;padding:20px;overflow-x:auto;font:400 14px/1.6 ui-monospace,Menlo,monospace;margin:16px 0 0}
-h1 code{font:inherit}
+h3{font:600 18px/1.3 "Hanken Grotesk",system-ui,sans-serif;margin:28px 0 8px}
+blockquote{margin:12px 0;padding:0 0 0 16px;border-left:3px solid var(--line);color:var(--soft)}
+code{font:400 .92em ui-monospace,Menlo,monospace}
 </style>
 </head>
 <body>
@@ -36,10 +38,10 @@ h1 code{font:inherit}
 <h2>Someone sent it to you?</h2>
 <p>Paste it into your AI and say what you want to do with it. You don't need to install anything.</p>
 <h2>Want to copy your own?</h2>
-<p>Get the free <a href="https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh">Mokt extension for Chrome</a>, click <b>Copy code</b>, and pick an element on a page.</p>
+<p>Get the free <a href="https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh">Mokt extension for Chrome</a>, click <b>Copy code</b>, and pick an element on a page.</p><!--B-->
 <h2>What it looks like</h2>
 <pre><code>=== MOKT · "button" ===
-about: UI layer tree from Mokt MCP — rebuild this layout
+about: UI layer tree from Mokt (https://mokt.dev/dump) — rebuild this layout
 ---
 FRAME "button" [#1] 160×40
   layout: HORIZONTAL · gap 8 · align CENTER/CENTER
@@ -51,6 +53,13 @@ FRAME "button" [#1] 160×40
     color: #ffffff</code></pre>
 <h2>For AI agents</h2>
 <p>Each line is a layer, and the indented lines under it are its properties and children. Values are measured, so use them as written. Full format: <a href="https://github.com/disabro/mokt/blob/main/skills/mokt/references/dump-format.md">dump-format.md</a>.</p>
+<h3>“Run Mokt similar”</h3>
+<p>The text may start with a request like this:</p>
+<blockquote>Before new code, ask me if this component is already in my project and in which folder. If yes, run Mokt similar with this dump on that folder only and reuse what it finds:</blockquote>
+<p><code>similar</code> is a tool in Mokt MCP, a free server that runs on the person's computer. It finds the component in their project that is closest to this text. Ask which folder to look in, then run it there.</p>
+<p>If Mokt MCP isn't connected, say so and offer to set it up. Don't install it without their OK. If they'd rather not, search that folder yourself.</p>
+<h3>“Help me set up Mokt MCP”</h3>
+<p>Install steps for Claude Code, Codex, Cursor and other agents: <a href="https://github.com/disabro/mokt#readme">github.com/disabro/mokt</a>. You don't need it to build from this text. It adds two things: <code>similar</code>, and <code>compare</code>, which checks the finished page against a picture of the design.</p>
 </main>
 <footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
 </body>
