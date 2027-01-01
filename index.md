@@ -4,7 +4,7 @@
 
 Mokt is a design tool for people who build interfaces with AI agents. Agents can already click and take screenshots; Mokt adds what a designer checks. It is a local plugin for Claude Code, Codex, Gemini CLI and Antigravity: an MCP server and a skill. It runs on your computer in its own Chrome window with a separate profile, away from your logins, cookies and tabs (sign in there once if a site needs it; to let the agent work in your own signed-in Chrome, add the [Chrome extension](https://chromewebstore.google.com/detail/gdhdbaakknflhmckgbmiibojmapndmgh)). No server, no account, no telemetry. Free for you and your team. Needs Node.js 22 or newer and Google Chrome (macOS, Windows, Linux).
 
-In our test five of six Claude models copied a pricing card 3 to 9 times faster with Mokt, and exactly every time (see the [benchmark](https://mokt.dev/benchmark/)).
+In our test all ten models copied a pricing card 2 to 13 times faster with Mokt, and exactly every time (see the [benchmark](https://mokt.dev/benchmark/)).
 
 How it works:
 
@@ -23,22 +23,22 @@ How it works:
 
 ## Numbers
 
-Ten models saved one pricing card from GitHub as an HTML file, with and without Mokt, three runs each (Mokt 1.1.3, December 2026). Exact means all 10 checks against the live page passed:
+Ten models saved one pricing card from GitHub as an HTML file, with and without Mokt, three runs each (Mokt 1.1.5, January 2027). Exact means all 10 checks against the live page passed:
 
 | Model | Time without Mokt | Time with Mokt | Exact copies without | Exact copies with |
 |---|---|---|---|---|
-| Haiku 5.5 | 6 min 02 s | 38 s | 0 of 3 | 3 of 3 |
-| Sonnet 5.5 | 1 min 14 s | 2 min 19 s | 0 of 3 | 1 of 3 |
-| Sonnet 5.6 | 3 min 44 s | 54 s | 2 of 3 | 3 of 3 |
-| Opus 5.5 | 3 min 02 s | 36 s | 0 of 3 | 3 of 3 |
-| Opus 5.6 | 3 min 40 s | 1 min 01 s | 3 of 3 | 3 of 3 |
-| Fable 5.2 | 5 min 25 s | 33 s | 3 of 3 | 3 of 3 |
-| GPT-6 Luna | 29 s | 28 s | 0 of 3 | 0 of 3 |
-| GPT-6.1 Terra | 43 s | 28 s | 0 of 3 | 3 of 3 |
-| GPT-6.2 Sol | 37 s | 2 min 02 s | 0 of 3 | 3 of 3 |
-| GPT-6.3 Astra | 1 min 54 s | 1 min 26 s | 0 of 3 | 1 of 3 |
+| Haiku 5.5 | 4 min 38 s | 21 s | 0 of 3 | 3 of 3 |
+| Sonnet 5.5 | 59 s | 32 s | 0 of 3 | 3 of 3 |
+| Sonnet 5.6 | 3 min 44 s | 31 s | 2 of 3 | 3 of 3 |
+| Opus 5.5 | 3 min 48 s | 28 s | 0 of 3 | 3 of 3 |
+| Opus 5.6 | 4 min 38 s | 46 s | 3 of 3 | 3 of 3 |
+| Fable 5.2 | 6 min 06 s | 37 s | 2 of 3 | 3 of 3 |
+| GPT-6 Luna | 2 min 18 s | 30 s | 0 of 3 | 3 of 3 |
+| GPT-6.1 Terra | 1 min 17 s | 29 s | 0 of 3 | 3 of 3 |
+| GPT-6.2 Sol | 2 min 22 s | 38 s | 3 of 3 | 3 of 3 |
+| GPT-6.3 Astra | 1 min 29 s | 36 s | 0 of 3 | 3 of 3 |
 
-Mokt did not always help: Sonnet 5.5 was slower with it and exact in 1 of 3 runs, and GPT-6 Luna in 0 of 3. GPT-6.2 Sol declined to make an exact copy in two runs without Mokt. With Mokt connected, Sol and Astra did not call it in two of their three runs each. Those runs are counted too. Full results, including where Mokt does not help: https://mokt.dev/benchmark.md
+With Mokt all 30 copies were exact, without it 10 of 30. Opus 5.6 and GPT-6.2 Sol made every copy exactly without Mokt too: there it saved time and tokens, not accuracy. Full results, including where Mokt does not help: https://mokt.dev/benchmark.md
 
 ## Why I made Mokt
 

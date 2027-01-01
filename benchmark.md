@@ -1,6 +1,6 @@
 # Mokt benchmark
 
-> Same model, same prompt, with and without Mokt. In the newest test five of six Claude models copied a pricing card 3 to 9 times faster with Mokt, and exactly every time. Mokt did not always help: Sonnet 5.5 was slower with it and exact in 1 of 3 runs, and GPT-6 Luna in 0 of 3. An older test on 11 whole pages is below.
+> Same model, same prompt, with and without Mokt. In the newest test all ten models copied a pricing card 2 to 13 times faster with Mokt, and exactly every time: 30 of 30 copies, against 10 of 30 without it. An older test on 11 whole pages is below.
 
 ## One card from GitHub Pricing
 
@@ -10,8 +10,16 @@ Prompt: From https://github.com/pricing, save the 'Team' plan card as a standalo
 
 | Model | Time without Mokt | Time with Mokt | Cost without → with | Tokens without → with | Exact copies without → with |
 |---|---|---|---|---|---|
-| Haiku 5.5 | 6 min 02 s (3 min 03 s to 7 min 43 s) | 38 s (35 s to 47 s) | $0.10 → $0.011 | 3.5M → 423k | 0/3 → 3/3 |
-| Sonnet 5.5 | 1 min 14 s (59 s to 2 min 22 s) | 2 min 19 s (45 s to 2 min 28 s) | $0.14 → $0.21 | 264k → 562k | 0/3 → 1/3 |
+| Haiku 5.5 | 4 min 38 s (2 min 45 s to 8 min 14 s) | 21 s (20 s to 26 s) | $0.041 → $0.006 | 1.5M → 217k | 0/3 → 3/3 |
+| Sonnet 5.5 | 59 s (46 s to 1 min 11 s) | 32 s (23 s to 35 s) | $0.15 → $0.086 | 257k → 218k | 0/3 → 3/3 |
+| Sonnet 5.6 | 3 min 44 s (2 min 07 s to 5 min 20 s) | 31 s (28 s to 33 s) | $0.46 → $0.12 | 627k → 255k | 2/3 → 3/3 |
+| Opus 5.5 | 3 min 48 s (2 min 18 s to 8 min 01 s) | 28 s (24 s to 30 s) | $0.71 → $0.19 | 770k → 262k | 0/3 → 3/3 |
+| Opus 5.6 | 4 min 38 s (3 min 23 s to 5 min 22 s) | 46 s (46 s to 46 s) | $0.95 → $0.31 | 629k → 246k | 3/3 → 3/3 |
+| Fable 5.2 | 6 min 06 s (4 min 27 s to 7 min 15 s) | 37 s (26 s to 46 s) | $1.60 → $0.45 | 450k → 285k | 2/3 → 3/3 |
+| GPT-6 Luna | 2 min 18 s (1 min 56 s to 2 min 32 s) | 30 s (24 s to 30 s) | $0.010 → $0.005 | 492k → 183k | 0/3 → 3/3 |
+| GPT-6.1 Terra | 1 min 17 s (1 min 10 s to 1 min 25 s) | 29 s (29 s to 31 s) | $0.036 → $0.028 | 248k → 172k | 0/3 → 3/3 |
+| GPT-6.2 Sol | 2 min 22 s (2 min 09 s to 2 min 27 s) | 38 s (34 s to 39 s) | $0.15 → $0.061 | 544k → 198k | 3/3 → 3/3 |
+| GPT-6.3 Astra | 1 min 29 s (1 min 20 s to 1 min 52 s) | 36 s (33 s to 38 s) | $0.24 → $0.12 | 203k → 116k | 0/3 → 3/3 |
 | Sonnet 5.6 | 3 min 44 s (3 min 06 s to 6 min 23 s) | 54 s (29 s to 1 min 02 s) | $0.46 → $0.20 | 619k → 394k | 2/3 → 3/3 |
 | Opus 5.5 | 3 min 02 s (2 min 42 s to 5 min 56 s) | 36 s (31 s to 37 s) | $0.55 → $0.22 | 522k → 262k | 0/3 → 3/3 |
 | Opus 5.6 | 3 min 40 s (3 min 34 s to 4 min 03 s) | 1 min 01 s (52 s to 1 min 03 s) | $0.89 → $0.52 | 674k → 500k | 3/3 → 3/3 |
@@ -36,9 +44,13 @@ Time and cost are medians, the range is in brackets. Cost is the model's tokens 
 
 Not checked: the thin side lines. On the site they belong to the grid around the card.
 
-**Where Mokt did not help.** Mokt did not always help: Sonnet 5.5 was slower with it and exact in 1 of 3 runs, and GPT-6 Luna in 0 of 3. In both inexact Sonnet 5.5 runs the agent lost the tab it had opened because of a bug in Mokt 1.1.3 and built the card by hand. Luna lost the tab the same way in two runs, and in two runs it looked for the card by its text, which Mokt could not do yet. Both are next to fix, and then we will run the test again. GPT-6.2 Sol declined to make an exact copy in two runs without Mokt. With Mokt connected, Sol and Astra did not call it in two of their three runs each. Those runs are counted too.
+**Check it yourself.** The check is a script too: it opens the live page and your copy in Chrome and compares them. It needs Node.js 22+ and Google Chrome. Download [check.mjs](https://mokt.dev/benchmark/check.mjs) and run `node check.mjs out/card.html`.
 
-Claude Code and Codex, Mokt 1.1.3 from npm, December 22, 2026. Without Mokt the agent had its usual tools and could write its own browser scripts, and often did.
+**What to keep in mind.** Opus 5.6 and GPT-6.2 Sol made every copy exactly without Mokt too: there it saved time and tokens, not accuracy. 11 of the 20 inexact copies without Mokt missed only one check, most often the button's hover color. This is one small card: on simple documentation pages and for a single menu screenshot the older test below found no gain.
+
+**What changed since December.** On December 22 the same test with Mokt 1.1.3 went worse: with Mokt, Sonnet 5.5 was exact in 1 of 3 runs, GPT-6 Luna in 0 of 3 and GPT-6.3 Astra in 1 of 3. Mokt no longer loses the tab it opened. Claude Code and Codex were updated in between too, so not all of the change comes from Mokt.
+
+Claude Code and Codex, Mokt 1.1.5 from npm, January 1, 2027. 60 runs, one at a time. One pair of GPT-6.1 Terra runs was repeated because the computer was overloaded; all other runs count as they came. Without Mokt the agent had its usual tools and could write its own browser scripts, and often did.
 
 # Older test: 11 whole pages
 
