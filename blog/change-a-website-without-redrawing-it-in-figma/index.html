@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change a website&#x27;s design without redrawing it in Figma</title>
+<meta name="description" content="The page already exists in the browser. Point your AI agent at the element, try the change right there, look at it, then put it into the code. A real example, step by step.">
+<link rel="canonical" href="https://mokt.dev/blog/change-a-website-without-redrawing-it-in-figma/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="Change a website&#x27;s design without redrawing it in Figma">
+<meta property="og:description" content="The page already exists in the browser. Point your AI agent at the element, try the change right there, look at it, then put it into the code. A real example, step by step.">
+<meta property="og:url" content="https://mokt.dev/blog/change-a-website-without-redrawing-it-in-figma/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<meta property="article:tag" content="Guides">
+<meta property="article:tag" content="Design">
+<meta property="article:tag" content="Claude Code">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/blog/change-a-website-without-redrawing-it-in-figma.md">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "How to change the design of a live website without redrawing it in Figma",
+ "description": "The page already exists in the browser. Point your AI agent at the element, try the change right there, look at it, then put it into the code. A real example, step by step.",
+ "url": "https://mokt.dev/blog/change-a-website-without-redrawing-it-in-figma/",
+ "mainEntityOfPage": "https://mokt.dev/blog/change-a-website-without-redrawing-it-in-figma/",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "keywords": [
+  "Guides",
+  "Design",
+  "Claude Code"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "en",
+ "articleSection": "Guides"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "How to change the design of a live website without redrawing it in Figma",
+   "item": "https://mokt.dev/blog/change-a-website-without-redrawing-it-in-figma/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I change a website's design without Figma?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, if the page already exists. An AI agent with a browser tool such as Mokt can try the change on the live page and show you before and after. To keep the change, the agent needs access to the site's code."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can a product designer skip Figma and design in code with AI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For changes to pages that already exist, yes. The designer tries the change on the live page with an AI agent and hands the developers a pull request or before and after with exact styles. For new screens and for comparing many directions, a design tool is still handy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need to know CSS?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. You say what bothers you and look at the result. The agent writes the styles."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will my visitors see the changes while I try them?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The try happens only in the browser on your computer. Visitors see a change after it goes into the code and the site is published."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I try a change on a site that isn't mine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You can try it in your own browser, for example to study how a page is built. It changes nothing on that site. Don't publish someone else's design as your own."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<h1>How to change the design of a live website without redrawing it in Figma</h1>
+<p class="post-meta">Guides · 2 January 2027 · <a href="/blog/change-a-website-without-redrawing-it-in-figma.md">Markdown for agents</a></p>
+<p class="lead">If the page already exists, you don't have to redraw it to change it. Open it in the browser, point your AI agent at the element, and ask for the change. The agent tries it on the live page and shows you a picture. When you like it, the same agent puts the change into your code.</p>
+<h2>Why redraw a page that already exists</h2>
+<p>The usual way to change one card on a working site has a lot of steps. You rebuild the card in a design tool, or look for an old file that no longer matches the site. You change it there. Then someone carries the change back into the code by hand, and checks that nothing got lost.</p>
+<p>The browser already has everything that card is made of: the real font, the real text, the real width on a phone. For a small change to an existing page, that is a better starting point than a copy of it.</p>
+<h2>A real example from this site</h2>
+<p>Our <a href="https://mokt.dev/benchmark/">benchmark page</a> has a table with times. On a phone it was hard to read. "4 min 38 s (2 min 45 s to 8 min 14 s)" broke into up to six lines, row after row.</p>
+<p>In a drawing this is easy to miss, because you draw one tidy row. On the real page, with real numbers and a real phone width, you see it at once.</p>
+<p>The request to the agent can be this short:</p>
+<p class="lead">Open mokt.dev/benchmark at phone width. The times in the table break into many lines. Put the range on its own line under the time, smaller and lighter. Show me before and after.</p>
+<p>The agent opened the page in Mokt, tried the change there and took both pictures:</p>
+<p><img src="/img/table-before-after.webp" alt="The same table on a phone before and after the change" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px"></p>
+<p>The table became 2.5 times shorter: 683 px instead of 1675 px. Up to this point nothing on the site had changed: it was a try in the agent's own browser. Then the same change went into the page's code, and the table on the site looks like the right picture now.</p>
+<h2>How to do it on your site</h2>
+<ol><li><b>Connect Mokt to your agent.</b> Claude Code, Codex, Cursor and others work. Setup is on the <a href="https://mokt.dev/">main page</a>.</li><li><b>Show the element.</b> With the <a href="https://mokt.dev/extension/">Chrome extension</a>, click <b>Share with AI</b>, pick the element and paste the result into your agent. Or just name the page and the element in words.</li><li><b>Ask for the change.</b> Say what bothers you, as you would to a colleague: "this is hard to read on a phone", "make a dark version", "the button gets lost".</li><li><b>Look and correct.</b> Ask for before and after, and for the phone width too. Changing your mind here costs nothing.</li><li><b>Put it into the code.</b> Ask the agent to make the same change in your project, and to compare the result with the version you liked.</li></ol>
+<h2>What you need for the last step</h2>
+<p>A change in the browser lives until the page reloads. To keep it, the agent needs the source code of the site. If you have the project on your computer, the agent can do it right away. If you don't, give the before and after pictures and the changed styles to the person who does.</p>
+<h2>How a product designer can go straight to code in a team</h2>
+<p>Product designers ask how to set this up in a team: design with AI right in the code, around Figma or together with it. Writing the code is often the easier part. The harder one is not to surprise the developers. An order that keeps everyone in the loop:</p>
+<ol><li><b>Start with changes to existing pages.</b> Spacing, states, a card that breaks on a phone. They are small and easy to check.</li><li><b>Agree on the look on the live page.</b> The designer tries the change there and shows before and after, not a drawing of it.</li><li><b>Hand over something a developer can review.</b> That is before, after and exact styles, or a pull request like any other.</li><li><b>Use the components the team already has.</b> Ask the agent to <a href="https://mokt.dev/blog/find-the-same-component-in-your-code/">find the same component in your code</a> before it writes a new one.</li><li><b>Leave the decision with the developers.</b> What goes into the product is still their call.</li></ol>
+<p>Figma stays for the work it is good at, and the two don't exclude each other.</p>
+<h2>When a design tool is still the better place</h2>
+<ul><li>You are starting something new and there is no page yet.</li><li>You want to put ten different directions side by side.</li><li>Your team discusses and approves designs there.</li></ul>
+<p>For a change to a page that already works, start from the page.</p>
+<h2>FAQ</h2>
+<h3>Can I change a website's design without Figma?</h3>
+<p>Yes, if the page already exists. An AI agent with a browser tool such as Mokt can try the change on the live page and show you before and after. To keep the change, the agent needs access to the site's code.</p>
+<h3>Can a product designer skip Figma and design in code with AI?</h3>
+<p>For changes to pages that already exist, yes. The designer tries the change on the live page with an AI agent and hands the developers a pull request or before and after with exact styles. For new screens and for comparing many directions, a design tool is still handy.</p>
+<h3>Do I need to know CSS?</h3>
+<p>No. You say what bothers you and look at the result. The agent writes the styles.</p>
+<h3>Will my visitors see the changes while I try them?</h3>
+<p>No. The try happens only in the browser on your computer. Visitors see a change after it goes into the code and the site is published.</p>
+<h3>Can I try a change on a site that isn't mine?</h3>
+<p>You can try it in your own browser, for example to study how a page is built. It changes nothing on that site. Don't publish someone else's design as your own.</p>
+<h2>Source</h2>
+<p>The example was made on mokt.dev/benchmark on January 2, 2027, with Mokt MCP 1.1.5, at 390 px width.</p>
+</main>
+<footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>
