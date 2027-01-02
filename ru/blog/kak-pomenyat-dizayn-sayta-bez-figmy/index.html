@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как поменять дизайн сайта без Figma</title>
+<meta name="description" content="Страница уже есть в браузере. Покажите ИИ-агенту элемент, попробуйте правку прямо на сайте, посмотрите «было» и «стало» и перенесите её в код. Пример по шагам.">
+<link rel="canonical" href="https://mokt.dev/ru/blog/kak-pomenyat-dizayn-sayta-bez-figmy/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="Как поменять дизайн сайта без Figma">
+<meta property="og:description" content="Страница уже есть в браузере. Покажите ИИ-агенту элемент, попробуйте правку прямо на сайте, посмотрите «было» и «стало» и перенесите её в код. Пример по шагам.">
+<meta property="og:url" content="https://mokt.dev/ru/blog/kak-pomenyat-dizayn-sayta-bez-figmy/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<meta property="article:tag" content="Гайды">
+<meta property="article:tag" content="Дизайн">
+<meta property="article:tag" content="Claude Code">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/ru/blog/kak-pomenyat-dizayn-sayta-bez-figmy.md">
+<link rel="alternate" hreflang="en" href="https://mokt.dev/blog/change-a-website-without-redrawing-it-in-figma/">
+<link rel="alternate" hreflang="ru" href="https://mokt.dev/ru/blog/kak-pomenyat-dizayn-sayta-bez-figmy/">
+<link rel="alternate" hreflang="pt-BR" href="https://mokt.dev/pt/blog/mudar-o-design-de-um-site-sem-figma/">
+<link rel="alternate" hreflang="x-default" href="https://mokt.dev/blog/change-a-website-without-redrawing-it-in-figma/">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Как поменять дизайн готового сайта и не перерисовывать его в Figma",
+ "description": "Страница уже есть в браузере. Покажите ИИ-агенту элемент, попробуйте правку прямо на сайте, посмотрите «было» и «стало» и перенесите её в код. Пример по шагам.",
+ "url": "https://mokt.dev/ru/blog/kak-pomenyat-dizayn-sayta-bez-figmy/",
+ "mainEntityOfPage": "https://mokt.dev/ru/blog/kak-pomenyat-dizayn-sayta-bez-figmy/",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "keywords": [
+  "Гайды",
+  "Дизайн",
+  "Claude Code"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "ru",
+ "articleSection": "Гайды",
+ "translationOfWork": {
+  "@type": "BlogPosting",
+  "url": "https://mokt.dev/blog/change-a-website-without-redrawing-it-in-figma/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Блог",
+   "item": "https://mokt.dev/ru/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Как поменять дизайн готового сайта и не перерисовывать его в Figma",
+   "item": "https://mokt.dev/ru/blog/kak-pomenyat-dizayn-sayta-bez-figmy/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Можно ли поменять дизайн сайта без Figma?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да, если страница уже есть. ИИ-агент с инструментом для браузера, например Mokt, пробует правку на живой странице и показывает, как было и как стало. Чтобы правка осталась, агенту нужен доступ к коду сайта."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Может ли дизайнер обойтись без Figma и делать дизайн сразу в коде с ИИ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Для правок на готовых страницах — да. Дизайнер пробует изменение на живой странице вместе с агентом и отдаёт разработчикам pull request или картинки с точными стилями. Для новых экранов и сравнения многих вариантов графический редактор по-прежнему удобен."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Нужно ли знать CSS?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Нет. Вы говорите, что мешает, и смотрите на результат. Стили пишет агент."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Увидят ли посетители правки, пока я пробую?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Нет. Проба идёт только в браузере на вашем компьютере. Посетители увидят изменение, когда оно попадёт в код и сайт опубликуют."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Можно ли пробовать правки на чужом сайте?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "В своём браузере можно, например чтобы разобраться, как сделана страница. На самом сайте ничего не меняется. Чужой дизайн не выдавайте за свой."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}.langs{color:var(--soft);font-size:15px;margin:-12px 0 24px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}h1,h2{font-family:Georgia,"Times New Roman",serif}h1{font-size:clamp(34px,5vw,54px);line-height:1.12}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/ru/blog/">Блог</a></p>
+<h1>Как поменять дизайн готового сайта и не перерисовывать его в Figma</h1>
+<p class="post-meta">Гайды · 2 января 2027 · <a href="/ru/blog/kak-pomenyat-dizayn-sayta-bez-figmy.md">Markdown для агентов</a></p>
+<p class="langs"><a href="/blog/change-a-website-without-redrawing-it-in-figma/" hreflang="en" lang="en">English</a> · <span aria-current="true">Русский</span> · <a href="/pt/blog/mudar-o-design-de-um-site-sem-figma/" hreflang="pt-BR" lang="pt-BR">Português</a></p>
+<p class="lead">Если страница уже есть, перерисовывать её ради правки не нужно. Откройте её в браузере, покажите ИИ-агенту элемент и скажите, что поменять. Агент попробует правку прямо на живой странице и покажет картинку. Когда понравится, он же перенесёт её в код.</p>
+<h2>Зачем перерисовывать то, что уже есть</h2>
+<p>Обычно путь к правке одной карточки длинный. Нужно собрать её заново в графическом редакторе или найти старый макет, который давно разошёлся с сайтом. Поправить там. Потом кто-то переносит изменение обратно в код руками и проверяет, что ничего не потерялось.</p>
+<p>А в браузере уже есть всё, из чего сделана карточка: настоящий шрифт, настоящий текст, настоящая ширина на телефоне. Для небольшой правки начинать с самой страницы удобнее, чем с её копии.</p>
+<h2>Настоящий пример с нашего сайта</h2>
+<p>На нашей <a href="https://mokt.dev/benchmark/">странице с замерами</a> есть таблица со временем. С телефона её было тяжело читать: «4 min 38 s (2 min 45 s to 8 min 14 s)» ломалось на несколько строк, до шести, и так ряд за рядом.</p>
+<p>В макете такое легко пропустить, потому что рисуют один аккуратный ряд. На живой странице, с настоящими числами и шириной телефона, это видно сразу.</p>
+<p>Просьба к агенту может быть такой короткой:</p>
+<p class="lead">Открой mokt.dev/benchmark в ширину телефона. Время в таблице ломается на много строк. Поставь разброс отдельной строкой под временем, мельче и светлее. Покажи, как было и как стало.</p>
+<p>Агент открыл страницу через Mokt, попробовал правку и снял обе картинки:</p>
+<p><a href="/img/table-before-after.webp"><img src="/img/table-before-after.webp" alt="Таблица на телефоне до и после правки" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px"></a></p>
+<p>Таблица стала в 2,5 раза короче: 683 px вместо 1675 px. До этого момента на сайте ничего не менялось, это была проба в браузере агента. Потом та же правка ушла в код, и теперь таблица на сайте выглядит как на правой картинке.</p>
+<h2>Как сделать так же у себя</h2>
+<ol><li><b>Подключите Mokt к своему агенту.</b> Подойдут Claude Code, Codex, Cursor и другие. Как поставить, написано на <a href="https://mokt.dev/">главной странице</a>.</li><li><b>Покажите элемент.</b> В <a href="https://mokt.dev/extension/">расширении для Chrome</a> нажмите <b>Отправить ИИ</b> (Share with AI), выберите элемент и вставьте результат в чат агента. Или просто назовите страницу и элемент словами.</li><li><b>Попросите правку.</b> Говорите, что мешает, как сказали бы коллеге: «с телефона тяжело читать», «сделай тёмный вариант», «кнопка теряется».</li><li><b>Посмотрите и поправьте.</b> Просите «было» и «стало», и отдельно в ширину телефона. Передумать здесь ничего не стоит.</li><li><b>Перенесите в код.</b> Попросите агента сделать ту же правку в проекте и сравнить результат с вариантом, который понравился.</li></ol>
+<h2>Что нужно для последнего шага</h2>
+<p>Правка в браузере живёт до перезагрузки страницы. Чтобы она осталась, агенту нужен исходный код сайта. Если проект лежит у вас на компьютере, агент перенесёт её сразу. Если нет, отдайте картинки «было» и «стало» и новые стили тому, у кого он есть.</p>
+<h2>Как продуктовому дизайнеру в команде идти сразу в код</h2>
+<p>Дизайнеры спрашивают, как выстроить это в команде: делать дизайн с ИИ сразу в коде, в обход Figma или вместе с ней. Сам код часто оказывается простой частью. Сложнее договориться с разработкой. Порядок, при котором никто не удивляется:</p>
+<ol><li><b>Начните с правок на готовых страницах.</b> Отступы, состояния, карточка, которая ломается на телефоне. Они небольшие, их легко проверить.</li><li><b>Договоритесь о виде на живой странице.</b> Дизайнер пробует правку там и показывает «было» и «стало».</li><li><b>Отдайте то, что разработчик может проверить.</b> Это картинки с точными стилями или обычный pull request.</li><li><b>Берите компоненты, которые уже есть.</b> Попросите агента <a href="https://mokt.dev/blog/find-the-same-component-in-your-code/">найти такой же компонент в вашем коде</a> (статья на английском), прежде чем он напишет новый.</li><li><b>Оставьте решение за разработчиками.</b> Что попадёт в продукт, решают они.</li></ol>
+<p>Figma остаётся для того, что у неё хорошо получается. Одно другому не мешает.</p>
+<h2>Когда графический редактор удобнее</h2>
+<ul><li>Вы начинаете новое, и страницы ещё нет.</li><li>Нужно положить рядом десять разных направлений.</li><li>Команда обсуждает и утверждает дизайн именно там.</li></ul>
+<p>Если страница уже работает, начинайте с неё.</p>
+<h2>FAQ</h2>
+<h3>Можно ли поменять дизайн сайта без Figma?</h3>
+<p>Да, если страница уже есть. ИИ-агент с инструментом для браузера, например Mokt, пробует правку на живой странице и показывает, как было и как стало. Чтобы правка осталась, агенту нужен доступ к коду сайта.</p>
+<h3>Может ли дизайнер обойтись без Figma и делать дизайн сразу в коде с ИИ?</h3>
+<p>Для правок на готовых страницах — да. Дизайнер пробует изменение на живой странице вместе с агентом и отдаёт разработчикам pull request или картинки с точными стилями. Для новых экранов и сравнения многих вариантов графический редактор по-прежнему удобен.</p>
+<h3>Нужно ли знать CSS?</h3>
+<p>Нет. Вы говорите, что мешает, и смотрите на результат. Стили пишет агент.</p>
+<h3>Увидят ли посетители правки, пока я пробую?</h3>
+<p>Нет. Проба идёт только в браузере на вашем компьютере. Посетители увидят изменение, когда оно попадёт в код и сайт опубликуют.</p>
+<h3>Можно ли пробовать правки на чужом сайте?</h3>
+<p>В своём браузере можно, например чтобы разобраться, как сделана страница. На самом сайте ничего не меняется. Чужой дизайн не выдавайте за свой.</p>
+<h2>Источник</h2>
+<p>Пример сделан на mokt.dev/benchmark 2 января 2027 года, Mokt MCP 1.1.5, ширина 390 px. Mokt — наш собственный инструмент.</p>
+</main>
+<footer lang="en"><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>

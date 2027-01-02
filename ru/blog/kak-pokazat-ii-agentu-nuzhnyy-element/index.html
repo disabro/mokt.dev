@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как показать ИИ-агенту нужный элемент на странице</title>
+<meta name="description" content="«Вот та кнопка, нет, другая» отнимает время. Кликните по элементу в браузере, вставьте две строки в чат и скажите, что поменять. Как это работает.">
+<link rel="canonical" href="https://mokt.dev/ru/blog/kak-pokazat-ii-agentu-nuzhnyy-element/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="Как показать ИИ-агенту нужный элемент на странице">
+<meta property="og:description" content="«Вот та кнопка, нет, другая» отнимает время. Кликните по элементу в браузере, вставьте две строки в чат и скажите, что поменять. Как это работает.">
+<meta property="og:url" content="https://mokt.dev/ru/blog/kak-pokazat-ii-agentu-nuzhnyy-element/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<meta property="article:tag" content="Гайды">
+<meta property="article:tag" content="Расширение Chrome">
+<meta property="article:tag" content="Claude Code">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/ru/blog/kak-pokazat-ii-agentu-nuzhnyy-element.md">
+<link rel="alternate" hreflang="en" href="https://mokt.dev/blog/show-an-ai-agent-the-exact-element/">
+<link rel="alternate" hreflang="ru" href="https://mokt.dev/ru/blog/kak-pokazat-ii-agentu-nuzhnyy-element/">
+<link rel="alternate" hreflang="pt-BR" href="https://mokt.dev/pt/blog/mostrar-o-elemento-certo-ao-agente-de-ia/">
+<link rel="alternate" hreflang="x-default" href="https://mokt.dev/blog/show-an-ai-agent-the-exact-element/">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Как показать ИИ-агенту нужный элемент на странице, а не описывать его словами",
+ "description": "«Вот та кнопка, нет, другая» отнимает время. Кликните по элементу в браузере, вставьте две строки в чат и скажите, что поменять. Как это работает.",
+ "url": "https://mokt.dev/ru/blog/kak-pokazat-ii-agentu-nuzhnyy-element/",
+ "mainEntityOfPage": "https://mokt.dev/ru/blog/kak-pokazat-ii-agentu-nuzhnyy-element/",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "keywords": [
+  "Гайды",
+  "Расширение Chrome",
+  "Claude Code"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "ru",
+ "articleSection": "Гайды",
+ "translationOfWork": {
+  "@type": "BlogPosting",
+  "url": "https://mokt.dev/blog/show-an-ai-agent-the-exact-element/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Блог",
+   "item": "https://mokt.dev/ru/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Как показать ИИ-агенту нужный элемент на странице, а не описывать его словами",
+   "item": "https://mokt.dev/ru/blog/kak-pokazat-ii-agentu-nuzhnyy-element/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Как показать Claude Code, какой элемент я имею в виду?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Выберите его в браузере инструментом, который копирует указатель, например кнопкой «Отправить ИИ» в расширении Mokt, и вставьте в чат. В указателе есть адрес страницы и точное место элемента."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Разве скриншота мало?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "По скриншоту видно, как элемент выглядит. Где он в странице и в коде, скриншот не говорит. Указатель говорит, и это всего несколько строк текста."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Отправляет ли расширение мою страницу куда-то?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Нет. Указатель попадает в буфер обмена, а куда его вставить, решаете вы."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Работает ли это с Codex и другими агентами?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да. Указатель — обычный текст, его можно вставить в любой чат. Чтобы открыть страницу и посмотреть на элемент, агенту нужен подключённый Mokt."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}.langs{color:var(--soft);font-size:15px;margin:-12px 0 24px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}h1,h2{font-family:Georgia,"Times New Roman",serif}h1{font-size:clamp(34px,5vw,54px);line-height:1.12}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/ru/blog/">Блог</a></p>
+<h1>Как показать ИИ-агенту нужный элемент на странице, а не описывать его словами</h1>
+<p class="post-meta">Гайды · 2 января 2027 · <a href="/ru/blog/kak-pokazat-ii-agentu-nuzhnyy-element.md">Markdown для агентов</a></p>
+<p class="langs"><a href="/blog/show-an-ai-agent-the-exact-element/" hreflang="en" lang="en">English</a> · <span aria-current="true">Русский</span> · <a href="/pt/blog/mostrar-o-elemento-certo-ao-agente-de-ia/" hreflang="pt-BR" lang="pt-BR">Português</a></p>
+<p class="lead">Кликните по элементу в браузере и вставьте указатель на него в чат. Агент получит адрес страницы и точное место элемента, а вам останется написать, что поменять. В расширении Mokt для Chrome за это отвечает кнопка <b>Отправить ИИ</b> (Share with AI).</p>
+<h2>Почему элемент трудно описать</h2>
+<p>Посмотрите на раздел установки <a href="https://mokt.dev/#start">на нашем сайте</a>. В нём две команды, и у каждой кнопка «Copy». А в коде страницы таких кнопок шесть, потому что у каждого агента своя вкладка с командами.</p>
+<p>Теперь попробуйте попросить правку для одной из них: «кнопка Copy, вторая, нет, на вкладке Claude, под текстом». Вы точно знаете, о какой речь. Агенту приходится угадывать.</p>
+<p>Скриншот помогает только отчасти. По нему видно, как кнопка выглядит, но не видно, где она в странице.</p>
+<h2>Как выглядит указатель</h2>
+<p>Здесь в браузере выбрана вторая кнопка:</p>
+<p><a href="/img/share-with-ai-pick.webp"><img src="/img/share-with-ai-pick.webp" alt="На странице выбрана вторая кнопка Copy" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px"></a></p>
+<p>А вот что попадает в буфер обмена:</p>
+<pre><code>Mokt pointer · https://mokt.dev/ · &quot;Mokt — See it. Mokt it.&quot; · tab 1161392449
+1. button &quot;Copy&quot; · 67×36 · div.end-pane:nth-of-type(2) &gt; details.end-more &gt; div.cmd:nth-of-type(2) &gt; button.btn.cp</code></pre>
+<p>Первая строка — страница. Вторая — элемент: что это, что на нём написано, какого он размера и где находится. Больше ничего не копируется, ни кода страницы, ни скриншота.</p>
+<p>Дальше пишете просьбу своими словами:</p>
+<p class="lead">Пусть после нажатия на этой кнопке две секунды видна галочка.</p>
+<h2>Как это сделать</h2>
+<ol><li><b>Поставьте <a href="https://mokt.dev/extension/">расширение Mokt для Chrome</a></b> и подключите его к агенту. Шаги покажет само расширение.</li><li><b>Откройте страницу</b>, свой сайт или локальный адрес.</li><li><b>Нажмите «Отправить ИИ», потом кликните по элементу.</b> Если рамка встала не на тот слой, стрелками можно подняться или опуститься на уровень.</li><li><b>Нужно несколько элементов?</b> Держите Shift и кликайте по каждому. Они получат номера, и можно написать «сделай первый как второй».</li><li><b>Вставьте в чат и допишите, что хотите.</b></li></ol>
+<p>Если проект запущен в режиме разработки, в указателе может быть ещё имя компонента и его файл. Тогда агент сразу идёт в нужное место кода.</p>
+<h2>Когда хватает слов</h2>
+<p>Если на странице один большой заголовок и его нужно сократить, просто так и скажите. Указатель помогает, когда похожих элементов несколько, когда у вещи нет названия или когда место пришлось бы объяснять целым предложением.</p>
+<p>На страницах с длинными рядами одинаковых карточек, например в сетке видео, указатель может подойти сразу к нескольким. Там допишите название карточки словами.</p>
+<h2>FAQ</h2>
+<h3>Как показать Claude Code, какой элемент я имею в виду?</h3>
+<p>Выберите его в браузере инструментом, который копирует указатель, например кнопкой «Отправить ИИ» в расширении Mokt, и вставьте в чат. В указателе есть адрес страницы и точное место элемента.</p>
+<h3>Разве скриншота мало?</h3>
+<p>По скриншоту видно, как элемент выглядит. Где он в странице и в коде, скриншот не говорит. Указатель говорит, и это всего несколько строк текста.</p>
+<h3>Отправляет ли расширение мою страницу куда-то?</h3>
+<p>Нет. Указатель попадает в буфер обмена, а куда его вставить, решаете вы.</p>
+<h3>Работает ли это с Codex и другими агентами?</h3>
+<p>Да. Указатель — обычный текст, его можно вставить в любой чат. Чтобы открыть страницу и посмотреть на элемент, агенту нужен подключённый Mokt.</p>
+<h2>Источник</h2>
+<p>Пример сделан на mokt.dev 2 января 2027 года с расширением Mokt для Chrome. Mokt — наш собственный инструмент.</p>
+</main>
+<footer lang="en"><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>
