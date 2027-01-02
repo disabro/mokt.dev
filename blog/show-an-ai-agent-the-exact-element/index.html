@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to show an AI agent the exact element on a page</title>
+<meta name="description" content="&quot;That button, no, the other one&quot; wastes time. Click the element in your browser, paste two lines into the chat and say what to change. Here is how it works.">
+<link rel="canonical" href="https://mokt.dev/blog/show-an-ai-agent-the-exact-element/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="How to show an AI agent the exact element on a page">
+<meta property="og:description" content="&quot;That button, no, the other one&quot; wastes time. Click the element in your browser, paste two lines into the chat and say what to change. Here is how it works.">
+<meta property="og:url" content="https://mokt.dev/blog/show-an-ai-agent-the-exact-element/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<meta property="article:tag" content="Guides">
+<meta property="article:tag" content="Chrome extension">
+<meta property="article:tag" content="Claude Code">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/blog/show-an-ai-agent-the-exact-element.md">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "How to show your AI agent the exact element on a page instead of describing it",
+ "description": "\"That button, no, the other one\" wastes time. Click the element in your browser, paste two lines into the chat and say what to change. Here is how it works.",
+ "url": "https://mokt.dev/blog/show-an-ai-agent-the-exact-element/",
+ "mainEntityOfPage": "https://mokt.dev/blog/show-an-ai-agent-the-exact-element/",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "keywords": [
+  "Guides",
+  "Chrome extension",
+  "Claude Code"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "en",
+ "articleSection": "Guides"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "How to show your AI agent the exact element on a page instead of describing it",
+   "item": "https://mokt.dev/blog/show-an-ai-agent-the-exact-element/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I tell Claude Code which element I mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pick it in the browser with a tool that copies a pointer, such as Share with AI in the Mokt extension, and paste it into the chat. It contains the page address and the exact place of the element."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a screenshot not enough?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A screenshot shows how the element looks. It doesn't say where it is in the page or in the code. A pointer does, and it is only a few lines of text."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the extension send my page somewhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The pointer goes to your clipboard, and you decide where to paste it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work with Codex and other agents?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The pointer is plain text, so you can paste it into any chat. To open the page and look at the element, the agent needs Mokt connected."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<h1>How to show your AI agent the exact element on a page instead of describing it</h1>
+<p class="post-meta">Guides · 2 January 2027 · <a href="/blog/show-an-ai-agent-the-exact-element.md">Markdown for agents</a></p>
+<p class="lead">Click the element in your browser and paste a pointer to it into the chat. The agent gets the page address and the exact place of the element, so you only have to write what to change. In the Mokt Chrome extension this is the <b>Share with AI</b> button.</p>
+<h2>Why describing an element is hard</h2>
+<p>Look at the install section on <a href="https://mokt.dev/#start">our own site</a>. It has two commands, and each one has a button called "Copy". The page's code has six buttons like that, because every agent has its own tab with commands.</p>
+<p>Now try to ask for a change to one of them: "the Copy button, the second one, no, in the Claude tab, under the text". You know exactly which one you mean. The agent has to guess.</p>
+<p>A screenshot helps only partly. It shows how the button looks, but not where it is in the page.</p>
+<h2>What pointing looks like</h2>
+<p>Here the second button is picked in the browser:</p>
+<p><a href="/img/share-with-ai-pick.webp"><img src="/img/share-with-ai-pick.webp" alt="The second Copy button is picked on the page" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px"></a></p>
+<p>And this is what goes to the clipboard:</p>
+<pre><code>Mokt pointer · https://mokt.dev/ · &quot;Mokt — See it. Mokt it.&quot; · tab 1161392449
+1. button &quot;Copy&quot; · 67×36 · div.end-pane:nth-of-type(2) &gt; details.end-more &gt; div.cmd:nth-of-type(2) &gt; button.btn.cp</code></pre>
+<p>The first line is the page. The second line is the element: what it is, what it says, its size and its exact place. Nothing else is copied, no page code and no screenshot.</p>
+<p>After it you write the request in your own words:</p>
+<p class="lead">Make this button show a check mark for two seconds after a click.</p>
+<h2>How to do it</h2>
+<ol><li><b>Install the <a href="https://mokt.dev/extension/">Mokt extension for Chrome</a></b> and connect it to your agent. The extension shows the steps.</li><li><b>Open the page</b>, your own site or a local address.</li><li><b>Click Share with AI, then click the element.</b> If the frame is on the wrong layer, use the arrow keys to go up or down a level.</li><li><b>Need several elements?</b> Hold Shift and click each one. They get numbers, so you can write "make 1 look like 2".</li><li><b>Paste into the chat and add what you want.</b></li></ol>
+<p>If your project runs in development mode, the pointer can also include the name of the component and its file. Then the agent goes straight to the right place in the code.</p>
+<h2>When words are enough</h2>
+<p>If the page has one big heading and you want it shorter, just say so. Pointing helps when there are several similar elements, when the thing has no name, or when you would need a whole sentence to explain where it is.</p>
+<p>On pages with long rows of identical cards, such as a video grid, the pointer can fit several cards at once. Add the card's title in words there.</p>
+<h2>FAQ</h2>
+<h3>How do I tell Claude Code which element I mean?</h3>
+<p>Pick it in the browser with a tool that copies a pointer, such as Share with AI in the Mokt extension, and paste it into the chat. It contains the page address and the exact place of the element.</p>
+<h3>Is a screenshot not enough?</h3>
+<p>A screenshot shows how the element looks. It doesn't say where it is in the page or in the code. A pointer does, and it is only a few lines of text.</p>
+<h3>Does the extension send my page somewhere?</h3>
+<p>No. The pointer goes to your clipboard, and you decide where to paste it.</p>
+<h3>Does it work with Codex and other agents?</h3>
+<p>Yes. The pointer is plain text, so you can paste it into any chat. To open the page and look at the element, the agent needs Mokt connected.</p>
+<h2>Source</h2>
+<p>The example was made on mokt.dev on January 2, 2027, with the Mokt extension for Chrome. Mokt is our own tool.</p>
+</main>
+<footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>

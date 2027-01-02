@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to check that a website matches the design</title>
+<meta name="description" content="Give your AI agent the design picture and the page, and ask for a list of differences instead of &quot;looks good&quot;. A real check of our own page and what it found.">
+<link rel="canonical" href="https://mokt.dev/blog/check-a-website-against-the-design/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="How to check that a website matches the design">
+<meta property="og:description" content="Give your AI agent the design picture and the page, and ask for a list of differences instead of &quot;looks good&quot;. A real check of our own page and what it found.">
+<meta property="og:url" content="https://mokt.dev/blog/check-a-website-against-the-design/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<meta property="article:tag" content="Guides">
+<meta property="article:tag" content="Design check">
+<meta property="article:tag" content="Claude Code">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/blog/check-a-website-against-the-design.md">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "How to check that a website matches the design when your AI agent says it's done",
+ "description": "Give your AI agent the design picture and the page, and ask for a list of differences instead of \"looks good\". A real check of our own page and what it found.",
+ "url": "https://mokt.dev/blog/check-a-website-against-the-design/",
+ "mainEntityOfPage": "https://mokt.dev/blog/check-a-website-against-the-design/",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "keywords": [
+  "Guides",
+  "Design check",
+  "Claude Code"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "en",
+ "articleSection": "Guides"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "How to check that a website matches the design when your AI agent says it's done",
+   "item": "https://mokt.dev/blog/check-a-website-against-the-design/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can an AI agent compare a website with a Figma design?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Export the design from Figma as a PNG and give it to an agent with a tool that compares pictures with pages, such as Mokt. The agent returns a list of places that differ, with sizes, positions and colors."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the page have to match the design exactly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A list of differences is for making decisions. Real text is longer than in the design, and some changes are made on purpose. What matters is that you know about them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I check a page that isn't published yet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Mokt runs on your computer, so it opens local addresses such as localhost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why not just look at two screenshots?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For one small block that is often enough. On a long page, small shifts and close colors are easy to miss, for people and for AI models."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<h1>How to check that a website matches the design when your AI agent says it's done</h1>
+<p class="post-meta">Guides · 2 January 2027 · <a href="/blog/check-a-website-against-the-design.md">Markdown for agents</a></p>
+<p class="lead">Don't ask the agent whether the page matches the design. Give it the design as a picture, give it the page, and ask for a list of differences with numbers. Then you decide which ones to fix and which ones to keep.</p>
+<h2>Why "it's done" is not enough</h2>
+<p>An agent that wrote the page is easy to convince that the page is fine. It looks at a screenshot, sees the same blocks in the same order, and says it's done. A font size that is 2 px off, a slightly different grey or a header that moved down are hard to see that way. You find them later, by eye, one by one.</p>
+<p>A comparison works differently. It puts the two pictures side by side, goes over the whole page and names every place that differs.</p>
+<h2>A real check of our own page</h2>
+<p>We <a href="https://mokt.dev/blog/change-a-website-without-redrawing-it-in-figma/">changed a table on our benchmark page</a> after trying the change in the browser first. So we had a picture of the page with the change we liked, and the page that went live. We asked the agent to compare them:</p>
+<p class="lead">Compare this picture with mokt.dev/benchmark at 390 px width. List what differs, biggest first.</p>
+<p>The page is 8,586 px tall on a phone. Mokt went over all of it and found three real differences:</p>
+<ul><li><b>The table header moved down by 24 px.</b> In the code we aligned it to the bottom, and in the picture it was at the top.</li><li><b>The small grey text got darker:</b> <code>#646462</code> became <code>#5e5d59</code>. We had used the site's own grey instead of a see-through black.</li><li><b>The note under the table had different words.</b> It used to say the range is in brackets, and there are no brackets any more.</li></ul>
+<p>It also marked a few list bullets, where the edge was drawn slightly differently. That is not a design difference.</p>
+<p><a href="/img/design-check-header.webp"><img src="/img/design-check-header.webp" alt="The table header in the picture we liked, left, and on the live page, right" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px"></a></p>
+<p>None of the three was a mistake this time, so we kept them. But nobody had mentioned the first two. We learned about them from the list, not from a visitor.</p>
+<h2>How to do it with your page</h2>
+<ol><li><b>Export the design as a PNG.</b> From Figma or any other tool, the whole page, at the width you want to check, for example 390 or 1440.</li><li><b>Give the agent the picture and the page address.</b> A local address such as <code>http://localhost:3000</code> works too.</li><li><b>Ask for differences, not for an opinion.</b> A request you can copy is below.</li><li><b>Go through the list yourself.</b> Some differences are mistakes, some are decisions. Tell the agent which is which.</li><li><b>Ask it to fix the mistakes and compare again.</b> Start from the top of the page: one missing block moves everything below it.</li></ol>
+<p>The request for step 3:</p>
+<p class="lead">Compare design.png with http://localhost:3000 at 1440 px width. List what differs, with values. Don't fix anything yet.</p>
+<h2>What a picture can't tell you</h2>
+<p>A picture shows one width and one state. It says nothing about hover, open menus, error messages or other screen sizes. Check those separately: ask the agent to open each state and take a picture of it.</p>
+<p>Sizes and colors are also measured from the pixels of the picture. If the original is a live page and not a picture, compare the two pages directly. Then the agent reads the exact font, size and color from both.</p>
+<h2>FAQ</h2>
+<h3>Can an AI agent compare a website with a Figma design?</h3>
+<p>Yes. Export the design from Figma as a PNG and give it to an agent with a tool that compares pictures with pages, such as Mokt. The agent returns a list of places that differ, with sizes, positions and colors.</p>
+<h3>Does the page have to match the design exactly?</h3>
+<p>No. A list of differences is for making decisions. Real text is longer than in the design, and some changes are made on purpose. What matters is that you know about them.</p>
+<h3>Can I check a page that isn't published yet?</h3>
+<p>Yes. Mokt runs on your computer, so it opens local addresses such as localhost.</p>
+<h3>Why not just look at two screenshots?</h3>
+<p>For one small block that is often enough. On a long page, small shifts and close colors are easy to miss, for people and for AI models.</p>
+<h2>Source</h2>
+<p>The check was made on mokt.dev/benchmark on January 2, 2027, with Mokt MCP 1.1.5, at 390 px width. Mokt is our own tool.</p>
+</main>
+<footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>

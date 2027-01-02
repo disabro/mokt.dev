@@ -135,10 +135,7 @@ code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;p
 <ul><li><b>What is it?</b> From pixels, a tab bar, a segmented control and four links look about the same.</li><li><b>Which values?</b> The blue in a screenshot is a compressed approximation of the real color, and the font size is an estimate.</li><li><b>Where is it in the code?</b> A screenshot has no class names, no text it can search for and no token names. The agent either searches blindly or writes a new component that looks close enough, and your project gets a fourth tab bar.</li></ul>
 <p>All the facts were already in the browser.</p>
 <h2>How to do it</h2>
-<ol><li>Connect Mokt to your agent (Claude Code, Codex, Cursor and others; setup is on the <a href="https://mokt.dev/">main page</a>).</li><li>Open the page in your agent and ask in your own words:</li></ol>
-<p>   &gt; Open http://localhost:3000/stats. Find the period tabs and check if we already have a component like this in the project.</p>
-<p>   Or: "do we already have something like this?", "use our component, not a new one". The agent opens the page, finds the element and calls Mokt's <code>similar</code> tool with your project folder.</p>
-<ol><li>Read the answer and ask the agent to reuse the first candidate, changing only what differs.</li></ol>
+<ol><li>Connect Mokt to your agent (Claude Code, Codex, Cursor and others; setup is on the <a href="https://mokt.dev/">main page</a>).</li><li>Open the page in your agent and ask in your own words:<p class="lead">Open http://localhost:3000/stats. Find the period tabs and check if we already have a component like this in the project.</p><p>Or: "do we already have something like this?", "use our component, not a new one". The agent opens the page, finds the element and calls Mokt's <code>similar</code> tool with your project folder.</p></li><li>Read the answer and ask the agent to reuse the first candidate, changing only what differs.</li></ol>
 <p>You don't have to name the folder: by default Mokt searches the project your agent is working in. It only reads the files, it never changes them.</p>
 <h2>What you get back</h2>
 <p>A short list instead of a rebuilt guess, for example:</p>
