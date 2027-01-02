@@ -173,4 +173,16 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 - [Como conferir se o site bate com o design quando o agente de IA diz que terminou](https://mokt.dev/pt/blog/conferir-se-o-site-bate-com-o-design.md): Dê ao agente de IA a imagem do design e a página e peça uma lista de diferenças em vez de "ficou bom". Uma conferência real da nossa página e o que ela achou.
 - [Como mostrar ao agente de IA o elemento exato da página em vez de descrevê-lo](https://mokt.dev/pt/blog/mostrar-o-elemento-certo-ao-agente-de-ia.md): "Aquele botão, não, o outro" gasta tempo. Clique no elemento no navegador, cole duas linhas no chat e diga o que mudar. Veja como funciona.
 - [Como mudar o design de um site pronto sem redesenhar tudo no Figma](https://mokt.dev/pt/blog/mudar-o-design-de-um-site-sem-figma.md): A página já existe no navegador. Mostre o elemento ao seu agente de IA, teste a mudança ali mesmo, compare antes e depois e leve para o código. Exemplo real.
+
+### Français
+
+- [Comment modifier le design d'un site existant sans tout redessiner dans Figma](https://mokt.dev/fr/blog/modifier-le-design-d-un-site-sans-figma.md): La page existe déjà dans le navigateur. Montrez l'élément à votre agent IA, essayez le changement sur place, comparez avant et après, puis passez au code.
+- [Comment vérifier qu'un site correspond à la maquette quand l'agent IA dit « c'est fait »](https://mokt.dev/fr/blog/verifier-qu-un-site-correspond-a-la-maquette.md): Donnez à votre agent IA l'image de la maquette et la page, et demandez la liste des différences. Une vraie vérification de notre page et ce qu'elle a trouvé.
+- [Comment montrer à votre agent IA l'élément exact d'une page au lieu de le décrire](https://mokt.dev/fr/blog/montrer-un-element-precis-a-un-agent-ia.md): « Ce bouton, non, l'autre » fait perdre du temps. Cliquez sur l'élément dans le navigateur, collez deux lignes dans le chat et dites ce qu'il faut changer.
+
+### Deutsch
+
+- [Wie man prüft, ob eine Website dem Design entspricht, wenn der KI-Agent „fertig“ sagt](https://mokt.dev/de/blog/website-mit-dem-design-vergleichen.md): Geben Sie dem KI-Agenten das Design als Bild und die Seite und bitten Sie um eine Liste der Unterschiede. Eine echte Prüfung unserer Seite und was sie fand.
+- [Wie man das Design einer bestehenden Website ändert, ohne sie in Figma nachzuzeichnen](https://mokt.dev/de/blog/website-design-aendern-ohne-figma.md): Die Seite ist schon im Browser. Zeigen Sie Ihrem KI-Agenten das Element, testen Sie die Änderung direkt dort und übernehmen Sie sie in den Code. Mit Beispiel.
+- [Wie man dem KI-Agenten genau das richtige Element zeigt, statt es zu beschreiben](https://mokt.dev/de/blog/ki-agent-das-richtige-element-zeigen.md): „Der Button da, nein, der andere“ kostet Zeit. Klicken Sie das Element im Browser an, fügen Sie zwei Zeilen in den Chat ein und sagen Sie, was anders soll.
 <!-- /blog -->

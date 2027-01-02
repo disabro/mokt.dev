@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérifier qu&#x27;un site correspond à la maquette</title>
+<meta name="description" content="Donnez à votre agent IA l&#x27;image de la maquette et la page, et demandez la liste des différences. Une vraie vérification de notre page et ce qu&#x27;elle a trouvé.">
+<link rel="canonical" href="https://mokt.dev/fr/blog/verifier-qu-un-site-correspond-a-la-maquette/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="Vérifier qu&#x27;un site correspond à la maquette">
+<meta property="og:description" content="Donnez à votre agent IA l&#x27;image de la maquette et la page, et demandez la liste des différences. Une vraie vérification de notre page et ce qu&#x27;elle a trouvé.">
+<meta property="og:url" content="https://mokt.dev/fr/blog/verifier-qu-un-site-correspond-a-la-maquette/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<meta property="article:tag" content="Guides">
+<meta property="article:tag" content="Vérification du design">
+<meta property="article:tag" content="Claude Code">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/fr/blog/verifier-qu-un-site-correspond-a-la-maquette.md">
+<link rel="alternate" hreflang="en" href="https://mokt.dev/blog/check-a-website-against-the-design/">
+<link rel="alternate" hreflang="ru" href="https://mokt.dev/ru/blog/kak-proverit-chto-sayt-sovpadaet-s-maketom/">
+<link rel="alternate" hreflang="pt-BR" href="https://mokt.dev/pt/blog/conferir-se-o-site-bate-com-o-design/">
+<link rel="alternate" hreflang="fr" href="https://mokt.dev/fr/blog/verifier-qu-un-site-correspond-a-la-maquette/">
+<link rel="alternate" hreflang="de" href="https://mokt.dev/de/blog/website-mit-dem-design-vergleichen/">
+<link rel="alternate" hreflang="x-default" href="https://mokt.dev/blog/check-a-website-against-the-design/">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Comment vérifier qu'un site correspond à la maquette quand l'agent IA dit « c'est fait »",
+ "description": "Donnez à votre agent IA l'image de la maquette et la page, et demandez la liste des différences. Une vraie vérification de notre page et ce qu'elle a trouvé.",
+ "url": "https://mokt.dev/fr/blog/verifier-qu-un-site-correspond-a-la-maquette/",
+ "mainEntityOfPage": "https://mokt.dev/fr/blog/verifier-qu-un-site-correspond-a-la-maquette/",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "keywords": [
+  "Guides",
+  "Vérification du design",
+  "Claude Code"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "fr",
+ "articleSection": "Guides",
+ "translationOfWork": {
+  "@type": "BlogPosting",
+  "url": "https://mokt.dev/blog/check-a-website-against-the-design/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/fr/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Comment vérifier qu'un site correspond à la maquette quand l'agent IA dit « c'est fait »",
+   "item": "https://mokt.dev/fr/blog/verifier-qu-un-site-correspond-a-la-maquette/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Un agent IA peut-il comparer un site avec une maquette Figma ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Exportez la maquette de Figma en PNG et donnez-la à un agent équipé d'un outil qui compare des images et des pages, comme Mokt. L'agent renvoie la liste des endroits qui diffèrent, avec les tailles, les positions et les couleurs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "La page doit-elle correspondre exactement à la maquette ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Non. La liste des différences sert à prendre des décisions. Le vrai texte est plus long que dans la maquette, et certains changements sont voulus. L'important est de les connaître."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Peut-on vérifier une page qui n'est pas encore publiée ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Mokt fonctionne sur votre ordinateur et ouvre donc les adresses locales comme localhost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pourquoi ne pas simplement regarder deux captures d'écran ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pour un petit bloc, cela suffit souvent. Sur une longue page, les petits décalages et les couleurs proches passent facilement inaperçus, pour une personne comme pour un modèle d'IA."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}.langs{color:var(--soft);font-size:15px;margin:-12px 0 24px}
+
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/fr/blog/">Blog</a></p>
+<h1>Comment vérifier qu'un site correspond à la maquette quand l'agent IA dit « c'est fait »</h1>
+<p class="post-meta">Guides · 2 janvier 2027 · <a href="/fr/blog/verifier-qu-un-site-correspond-a-la-maquette.md">Markdown pour les agents</a></p>
+<p class="langs"><a href="/blog/check-a-website-against-the-design/" hreflang="en" lang="en">English</a> · <a href="/ru/blog/kak-proverit-chto-sayt-sovpadaet-s-maketom/" hreflang="ru" lang="ru">Русский</a> · <a href="/pt/blog/conferir-se-o-site-bate-com-o-design/" hreflang="pt-BR" lang="pt-BR">Português</a> · <span aria-current="true">Français</span> · <a href="/de/blog/website-mit-dem-design-vergleichen/" hreflang="de" lang="de">Deutsch</a></p>
+<p class="lead">Ne demandez pas à l'agent si la page correspond à la maquette. Donnez-lui la maquette en image, donnez-lui la page et demandez une liste de différences chiffrées. Ensuite, c'est vous qui décidez quoi corriger et quoi garder.</p>
+<h2>Pourquoi « c'est fait » ne suffit pas</h2>
+<p>Un agent qui a écrit la page se laisse facilement convaincre qu'elle est bonne. Il regarde une capture d'écran, voit les mêmes blocs dans le même ordre et dit que c'est fait. Une taille de police décalée de 2 px, un gris légèrement différent ou un en-tête descendu sont difficiles à voir ainsi. Vous les trouvez plus tard, à l'œil, un par un.</p>
+<p>Une comparaison fonctionne autrement. Elle place les deux images côte à côte, parcourt toute la page et nomme chaque endroit qui diffère.</p>
+<h2>Une vraie vérification de notre page</h2>
+<p>Nous avons <a href="https://mokt.dev/fr/blog/modifier-le-design-d-un-site-sans-figma/">modifié un tableau sur notre page de mesures</a> après avoir essayé le changement dans le navigateur. Nous avions donc une image de la page avec le changement retenu, et la page mise en ligne. Nous avons demandé à l'agent de les comparer :</p>
+<p class="lead">Compare cette image avec mokt.dev/benchmark en 390 px de large. Liste les différences, les plus importantes d'abord.</p>
+<p>Sur téléphone, cette page mesure 8586 px de haut. Mokt l'a parcourue en entier et a trouvé trois vraies différences :</p>
+<ul><li><b>L'en-tête du tableau est descendu de 24 px.</b> Dans le code, il est aligné en bas ; sur l'image, il était en haut.</li><li><b>Le petit texte gris est devenu plus foncé :</b> <code>#646462</code> est devenu <code>#5e5d59</code>. Nous avons pris le gris du site au lieu d'un noir transparent.</li><li><b>La note sous le tableau avait changé.</b> Elle disait que l'intervalle était entre parenthèses, et il n'y a plus de parenthèses.</li></ul>
+<p>Il a aussi signalé quelques puces de liste dont le bord était dessiné un peu différemment. Ce n'est pas une différence de design.</p>
+<p><a href="/img/design-check-header.webp"><img src="/img/design-check-header.webp" alt="L&#x27;en-tête du tableau sur l&#x27;image retenue, à gauche, et sur le site, à droite" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px"></a></p>
+<p>Cette fois, aucune des trois n'était une erreur, et nous les avons gardées. Mais personne n'avait signalé les deux premières. Nous les avons apprises par la liste, et non par un visiteur.</p>
+<h2>Comment faire avec votre page</h2>
+<ol><li><b>Exportez la maquette en PNG.</b> Depuis Figma ou un autre outil, la page entière, à la largeur à vérifier, par exemple 390 ou 1440.</li><li><b>Donnez à l'agent l'image et l'adresse de la page.</b> Une adresse locale comme <code>http://localhost:3000</code> convient aussi.</li><li><b>Demandez des différences, pas un avis.</b> Une demande prête à copier se trouve plus bas.</li><li><b>Parcourez la liste vous-même.</b> Certaines différences sont des erreurs, d'autres des décisions. Dites à l'agent lesquelles.</li><li><b>Demandez de corriger les erreurs et de comparer à nouveau.</b> Commencez par le haut : un bloc manquant décale tout ce qui suit.</li></ol>
+<p>La demande pour l'étape 3 :</p>
+<p class="lead">Compare design.png avec http://localhost:3000 en 1440 px de large. Liste les différences, avec les valeurs. Ne corrige rien pour l'instant.</p>
+<h2>Ce qu'une image ne montre pas</h2>
+<p>Une image montre une largeur et un état. Elle ne dit rien du survol, des menus ouverts, des messages d'erreur ou des autres tailles d'écran. Vérifiez-les à part : demandez à l'agent d'ouvrir chaque état et d'en prendre une image.</p>
+<p>Les tailles et les couleurs sont aussi mesurées à partir des pixels de l'image. Si l'original est une page en ligne, comparez directement les deux pages. L'agent lit alors la police, la taille et la couleur exactes des deux côtés.</p>
+<h2>FAQ</h2>
+<h3>Un agent IA peut-il comparer un site avec une maquette Figma ?</h3>
+<p>Oui. Exportez la maquette de Figma en PNG et donnez-la à un agent équipé d'un outil qui compare des images et des pages, comme Mokt. L'agent renvoie la liste des endroits qui diffèrent, avec les tailles, les positions et les couleurs.</p>
+<h3>La page doit-elle correspondre exactement à la maquette ?</h3>
+<p>Non. La liste des différences sert à prendre des décisions. Le vrai texte est plus long que dans la maquette, et certains changements sont voulus. L'important est de les connaître.</p>
+<h3>Peut-on vérifier une page qui n'est pas encore publiée ?</h3>
+<p>Oui. Mokt fonctionne sur votre ordinateur et ouvre donc les adresses locales comme localhost.</p>
+<h3>Pourquoi ne pas simplement regarder deux captures d'écran ?</h3>
+<p>Pour un petit bloc, cela suffit souvent. Sur une longue page, les petits décalages et les couleurs proches passent facilement inaperçus, pour une personne comme pour un modèle d'IA.</p>
+<h2>Source</h2>
+<p>La vérification a été faite sur mokt.dev/benchmark le 2 janvier 2027, avec Mokt MCP 1.1.5, en 390 px de large. Mokt est notre propre outil.</p>
+</main>
+<footer lang="en"><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>

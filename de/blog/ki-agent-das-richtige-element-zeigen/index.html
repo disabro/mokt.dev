@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dem KI-Agenten das richtige Element auf der Seite zeigen</title>
+<meta name="description" content="„Der Button da, nein, der andere“ kostet Zeit. Klicken Sie das Element im Browser an, fügen Sie zwei Zeilen in den Chat ein und sagen Sie, was anders soll.">
+<link rel="canonical" href="https://mokt.dev/de/blog/ki-agent-das-richtige-element-zeigen/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="Dem KI-Agenten das richtige Element auf der Seite zeigen">
+<meta property="og:description" content="„Der Button da, nein, der andere“ kostet Zeit. Klicken Sie das Element im Browser an, fügen Sie zwei Zeilen in den Chat ein und sagen Sie, was anders soll.">
+<meta property="og:url" content="https://mokt.dev/de/blog/ki-agent-das-richtige-element-zeigen/">
+<meta property="og:image" content="https://mokt.dev/og/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<meta property="article:tag" content="Anleitungen">
+<meta property="article:tag" content="Chrome-Erweiterung">
+<meta property="article:tag" content="Claude Code">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/de/blog/ki-agent-das-richtige-element-zeigen.md">
+<link rel="alternate" hreflang="en" href="https://mokt.dev/blog/show-an-ai-agent-the-exact-element/">
+<link rel="alternate" hreflang="ru" href="https://mokt.dev/ru/blog/kak-pokazat-ii-agentu-nuzhnyy-element/">
+<link rel="alternate" hreflang="pt-BR" href="https://mokt.dev/pt/blog/mostrar-o-elemento-certo-ao-agente-de-ia/">
+<link rel="alternate" hreflang="fr" href="https://mokt.dev/fr/blog/montrer-un-element-precis-a-un-agent-ia/">
+<link rel="alternate" hreflang="de" href="https://mokt.dev/de/blog/ki-agent-das-richtige-element-zeigen/">
+<link rel="alternate" hreflang="x-default" href="https://mokt.dev/blog/show-an-ai-agent-the-exact-element/">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Wie man dem KI-Agenten genau das richtige Element zeigt, statt es zu beschreiben",
+ "description": "„Der Button da, nein, der andere“ kostet Zeit. Klicken Sie das Element im Browser an, fügen Sie zwei Zeilen in den Chat ein und sagen Sie, was anders soll.",
+ "url": "https://mokt.dev/de/blog/ki-agent-das-richtige-element-zeigen/",
+ "mainEntityOfPage": "https://mokt.dev/de/blog/ki-agent-das-richtige-element-zeigen/",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "keywords": [
+  "Anleitungen",
+  "Chrome-Erweiterung",
+  "Claude Code"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/og/og.png",
+ "inLanguage": "de",
+ "articleSection": "Anleitungen",
+ "translationOfWork": {
+  "@type": "BlogPosting",
+  "url": "https://mokt.dev/blog/show-an-ai-agent-the-exact-element/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/de/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Wie man dem KI-Agenten genau das richtige Element zeigt, statt es zu beschreiben",
+   "item": "https://mokt.dev/de/blog/ki-agent-das-richtige-element-zeigen/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Wie sage ich Claude Code, welches Element ich meine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wählen Sie es im Browser mit einem Werkzeug aus, das einen Verweis kopiert, zum Beispiel „An KI senden“ in der Mokt-Erweiterung, und fügen Sie ihn in den Chat ein. Er enthält die Adresse der Seite und die genaue Stelle des Elements."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Reicht ein Screenshot nicht?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ein Screenshot zeigt, wie das Element aussieht. Er sagt nicht, wo es in der Seite oder im Code steckt. Der Verweis sagt es, mit wenigen Zeilen Text."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sendet die Erweiterung meine Seite irgendwohin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein. Der Verweis landet in Ihrer Zwischenablage, und Sie entscheiden, wo Sie ihn einfügen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Funktioniert das mit Codex und anderen Agenten?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Der Verweis ist einfacher Text, Sie können ihn in jeden Chat einfügen. Um die Seite zu öffnen und das Element anzusehen, braucht der Agent eine Verbindung zu Mokt."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}.langs{color:var(--soft);font-size:15px;margin:-12px 0 24px}
+
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="crumbs"><a href="/de/blog/">Blog</a></p>
+<h1>Wie man dem KI-Agenten genau das richtige Element zeigt, statt es zu beschreiben</h1>
+<p class="post-meta">Anleitungen · 2. Januar 2027 · <a href="/de/blog/ki-agent-das-richtige-element-zeigen.md">Markdown für Agenten</a></p>
+<p class="langs"><a href="/blog/show-an-ai-agent-the-exact-element/" hreflang="en" lang="en">English</a> · <a href="/ru/blog/kak-pokazat-ii-agentu-nuzhnyy-element/" hreflang="ru" lang="ru">Русский</a> · <a href="/pt/blog/mostrar-o-elemento-certo-ao-agente-de-ia/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="/fr/blog/montrer-un-element-precis-a-un-agent-ia/" hreflang="fr" lang="fr">Français</a> · <span aria-current="true">Deutsch</span></p>
+<p class="lead">Klicken Sie das Element im Browser an und fügen Sie den Verweis darauf in den Chat ein. Der Agent bekommt die Adresse der Seite und die genaue Stelle des Elements, und Sie schreiben nur noch, was sich ändern soll. In der Mokt-Erweiterung für Chrome ist das der Button <b>An KI senden</b> (Share with AI).</p>
+<h2>Warum sich ein Element schwer beschreiben lässt</h2>
+<p>Sehen Sie sich den Installationsbereich auf <a href="https://mokt.dev/#start">unserer eigenen Website</a> an. Dort stehen zwei Befehle, jeder mit einem Button „Copy“. Im Code der Seite gibt es sechs solche Buttons, weil jeder Agent einen eigenen Tab mit Befehlen hat.</p>
+<p>Versuchen Sie nun, eine Änderung an einem davon zu erbitten: „der Copy-Button, der zweite, nein, im Claude-Tab, unter dem Text“. Sie wissen genau, welchen Sie meinen. Der Agent muss raten.</p>
+<p>Ein Screenshot hilft nur teilweise. Er zeigt, wie der Button aussieht, aber nicht, wo er in der Seite steckt.</p>
+<h2>Wie so ein Verweis aussieht</h2>
+<p>Hier ist der zweite Button im Browser ausgewählt:</p>
+<p><a href="/img/share-with-ai-pick.webp"><img src="/img/share-with-ai-pick.webp" alt="Der zweite Copy-Button ist auf der Seite ausgewählt" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px"></a></p>
+<p>Und das landet in der Zwischenablage:</p>
+<pre><code>Mokt pointer · https://mokt.dev/ · &quot;Mokt — See it. Mokt it.&quot; · tab 1161392449
+1. button &quot;Copy&quot; · 67×36 · div.end-pane:nth-of-type(2) &gt; details.end-more &gt; div.cmd:nth-of-type(2) &gt; button.btn.cp</code></pre>
+<p>Die erste Zeile ist die Seite. Die zweite ist das Element: was es ist, was darauf steht, wie groß es ist und wo genau es sitzt. Mehr wird nicht kopiert, weder der Code der Seite noch ein Screenshot.</p>
+<p>Danach schreiben Sie die Bitte mit eigenen Worten:</p>
+<p class="lead">Dieser Button soll nach dem Klick zwei Sekunden lang ein Häkchen zeigen.</p>
+<h2>So geht es</h2>
+<ol><li><b>Installieren Sie die <a href="https://mokt.dev/extension/">Mokt-Erweiterung für Chrome</a></b> und verbinden Sie sie mit Ihrem Agenten. Die Erweiterung zeigt die Schritte.</li><li><b>Öffnen Sie die Seite</b>, Ihre eigene Website oder eine lokale Adresse.</li><li><b>Klicken Sie auf „An KI senden“ und dann auf das Element.</b> Liegt der Rahmen auf der falschen Ebene, kommen Sie mit den Pfeiltasten eine Ebene höher oder tiefer.</li><li><b>Sie brauchen mehrere Elemente?</b> Halten Sie die Umschalttaste und klicken Sie jedes an. Sie bekommen Nummern, und Sie können schreiben: „mach 1 so wie 2“.</li><li><b>In den Chat einfügen und ergänzen, was Sie möchten.</b></li></ol>
+<p>Läuft Ihr Projekt im Entwicklungsmodus, kann der Verweis auch den Namen der Komponente und ihre Datei enthalten. Dann geht der Agent direkt an die richtige Stelle im Code.</p>
+<h2>Wann Worte reichen</h2>
+<p>Hat die Seite eine große Überschrift und soll sie kürzer werden, sagen Sie es einfach. Zeigen hilft, wenn es mehrere ähnliche Elemente gibt, wenn etwas keinen Namen hat oder wenn Sie einen ganzen Satz bräuchten, um die Stelle zu erklären.</p>
+<p>Auf Seiten mit langen Reihen gleicher Karten, etwa einem Videoraster, kann der Verweis auf mehrere Karten zugleich passen. Ergänzen Sie dort den Titel der Karte mit Worten.</p>
+<h2>FAQ</h2>
+<h3>Wie sage ich Claude Code, welches Element ich meine?</h3>
+<p>Wählen Sie es im Browser mit einem Werkzeug aus, das einen Verweis kopiert, zum Beispiel „An KI senden“ in der Mokt-Erweiterung, und fügen Sie ihn in den Chat ein. Er enthält die Adresse der Seite und die genaue Stelle des Elements.</p>
+<h3>Reicht ein Screenshot nicht?</h3>
+<p>Ein Screenshot zeigt, wie das Element aussieht. Er sagt nicht, wo es in der Seite oder im Code steckt. Der Verweis sagt es, mit wenigen Zeilen Text.</p>
+<h3>Sendet die Erweiterung meine Seite irgendwohin?</h3>
+<p>Nein. Der Verweis landet in Ihrer Zwischenablage, und Sie entscheiden, wo Sie ihn einfügen.</p>
+<h3>Funktioniert das mit Codex und anderen Agenten?</h3>
+<p>Ja. Der Verweis ist einfacher Text, Sie können ihn in jeden Chat einfügen. Um die Seite zu öffnen und das Element anzusehen, braucht der Agent eine Verbindung zu Mokt.</p>
+<h2>Quelle</h2>
+<p>Das Beispiel entstand am 2. Januar 2027 auf mokt.dev mit der Mokt-Erweiterung für Chrome. Mokt ist unser eigenes Werkzeug.</p>
+</main>
+<footer lang="en"><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>
