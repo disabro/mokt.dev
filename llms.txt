@@ -142,8 +142,11 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 ## Blog
 
 - [How to show your AI agent the exact element on a page instead of describing it](https://mokt.dev/blog/show-an-ai-agent-the-exact-element.md): "That button, no, the other one" wastes time. Click the element in your browser, paste two lines into the chat and say what to change. Here is how it works.
+- [How to save one element of a web page as a PNG with a transparent background](https://mokt.dev/blog/save-one-element-as-a-png.md): Click a card, a button or a chart on the page and get it as a PNG with its shadow and rounded corners, without the page behind it. How to do it and how to get a sharp picture.
+- [How to capture every state of a page: menus, tabs, hovers and messages](https://mokt.dev/blog/capture-every-state-of-a-website.md): A screenshot shows a page at rest. Ask your AI agent to list what is hidden, open each state and take a picture of it. What it found on our own home page, and what it missed.
 - [How to check that a website matches the design when your AI agent says it's done](https://mokt.dev/blog/check-a-website-against-the-design.md): Give your AI agent the design picture and the page, and ask for a list of differences instead of "looks good". A real check of our own page and what it found.
 - [How to change the design of a live website without redrawing it in Figma](https://mokt.dev/blog/change-a-website-without-redrawing-it-in-figma.md): The page already exists in the browser. Point your AI agent at the element, try the change right there, look at it, then put it into the code. A real example, step by step.
+- [How to inspect a hover menu or tooltip that disappears when you move the mouse](https://mokt.dev/blog/inspect-a-hover-menu-that-disappears.md): Freeze the page while the menu is open. It stays put, and you can look at it, measure it or take a picture. With a browser extension, and in Chrome DevTools without one.
 - [Sonnet 5.6 finally looks at what it built](https://mokt.dev/blog/sonnet-5-6-better-at-web-design.md): We gave old and new Claude models the same long page to rebuild and read every step they took. Sonnet 5.6 looks at its own page, finds mistakes and fixes them. Here is what it checks.
 - [Mokt 1.1.3: ready for Opus 5.6 and Sonnet 5.6](https://mokt.dev/blog/mokt-1-1-3.md): What changed in Mokt 1.1.3 for Claude Opus 5.6 and Sonnet 5.6. Saved pages with working menus and tabs, comparing a page with a design picture, and fixes.
 - [Our tool gave 100/100 to an element that didn't exist](https://mokt.dev/blog/score-100-for-nothing.md): A comparison with a typo in it came back identical, 100 out of 100. How a perfect score hid an empty check, why we removed the score, and what to ask an AI agent when it says the page is done.
@@ -164,14 +167,19 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 
 ### Русский
 
+- [Как рассмотреть меню или подсказку, которая исчезает, когда уводишь мышь](https://mokt.dev/ru/blog/kak-rassmotret-menyu-kotoroe-ischezaet.md): Заморозьте страницу, пока меню открыто. Оно останется на месте, и его можно рассмотреть, измерить или снять. Через расширение или в Chrome DevTools без него.
 - [Как поменять дизайн готового сайта и не перерисовывать его в Figma](https://mokt.dev/ru/blog/kak-pomenyat-dizayn-sayta-bez-figmy.md): Страница уже есть в браузере. Покажите ИИ-агенту элемент, попробуйте правку прямо в браузере, посмотрите до и после и перенесите её в код. Пример по шагам.
 - [Как показать ИИ-агенту нужный элемент на странице, а не описывать его словами](https://mokt.dev/ru/blog/kak-pokazat-ii-agentu-nuzhnyy-element.md): «Вот та кнопка, нет, другая» отнимает время. Кликните по элементу в браузере, вставьте две строки в чат и скажите, что поменять. Как это работает.
+- [Как сохранить один элемент страницы в PNG с прозрачным фоном](https://mokt.dev/ru/blog/kak-sohranit-element-stranicy-v-png.md): Кликните по карточке, кнопке или графику и получите PNG с тенью и скруглёнными углами, без страницы позади. Как это сделать и как получить чёткую картинку.
 - [Как проверить, что сайт совпадает с макетом, когда ИИ-агент говорит «готово»](https://mokt.dev/ru/blog/kak-proverit-chto-sayt-sovpadaet-s-maketom.md): Дайте ИИ-агенту картинку макета и страницу и попросите список отличий вместо «всё хорошо». Пример: как мы проверили свою страницу и что нашли.
+- [Как снять все состояния страницы: меню, вкладки, наведения и сообщения](https://mokt.dev/ru/blog/kak-snyat-vse-sostoyaniya-stranicy.md): На скриншоте страница в покое. Попросите ИИ-агента найти всё скрытое, открыть и снять. Что он нашёл на нашей главной и что пропустил.
+- [Как дать Claude Code браузер (а ещё Codex, Gemini CLI и Antigravity)](https://mokt.dev/ru/blog/kak-dat-claude-code-brauzer.md): Claude Code умеет работать в вашем Chrome через Claude in Chrome. Чтобы копировать страницы со стилями и сверять их с дизайном, добавьте Mokt. Что выбрать и как поставить.
 
 ### Português
 
 - [Como conferir se o site bate com o design quando o agente de IA diz que terminou](https://mokt.dev/pt/blog/conferir-se-o-site-bate-com-o-design.md): Dê ao agente de IA a imagem do design e a página e peça uma lista de diferenças em vez de "ficou bom". Uma conferência real da nossa página e o que ela achou.
 - [Como mostrar ao agente de IA o elemento exato da página em vez de descrevê-lo](https://mokt.dev/pt/blog/mostrar-o-elemento-certo-ao-agente-de-ia.md): "Aquele botão, não, o outro" gasta tempo. Clique no elemento no navegador, cole duas linhas no chat e diga o que mudar. Veja como funciona.
+- [Como dar um navegador ao Claude Code (e ao Codex, Gemini CLI e Antigravity)](https://mokt.dev/pt/blog/dar-um-navegador-ao-claude-code.md): O Claude Code usa o seu Chrome com o Claude in Chrome. Para copiar páginas com o CSS real e conferir o design, adicione o Mokt. Qual usar e como instalar.
 - [Como mudar o design de um site pronto sem redesenhar tudo no Figma](https://mokt.dev/pt/blog/mudar-o-design-de-um-site-sem-figma.md): A página já existe no navegador. Mostre o elemento ao seu agente de IA, teste a mudança ali mesmo, compare antes e depois e leve para o código. Exemplo real.
 
 ### Français
@@ -179,10 +187,12 @@ Any MCP client (Cursor, VS Code, Claude Desktop, Windsurf…) — npm package `m
 - [Comment modifier le design d'un site existant sans tout redessiner dans Figma](https://mokt.dev/fr/blog/modifier-le-design-d-un-site-sans-figma.md): La page existe déjà dans le navigateur. Montrez l'élément à votre agent IA, essayez le changement sur place, comparez avant et après, puis passez au code.
 - [Comment vérifier qu'un site correspond à la maquette quand l'agent IA dit « c'est fait »](https://mokt.dev/fr/blog/verifier-qu-un-site-correspond-a-la-maquette.md): Donnez à votre agent IA l'image de la maquette et la page, et demandez la liste des différences. Une vraie vérification de notre page et ce qu'elle a trouvé.
 - [Comment montrer à votre agent IA l'élément exact d'une page au lieu de le décrire](https://mokt.dev/fr/blog/montrer-un-element-precis-a-un-agent-ia.md): « Ce bouton, non, l'autre » fait perdre du temps. Cliquez sur l'élément dans le navigateur, collez deux lignes dans le chat et dites ce qu'il faut changer.
+- [Comment donner un navigateur à Claude Code (et à Codex, Gemini CLI et Antigravity)](https://mokt.dev/fr/blog/donner-un-navigateur-a-claude-code.md): Claude Code utilise votre Chrome avec Claude in Chrome. Pour copier des pages avec leur vrai CSS et vérifier le design, ajoutez Mokt. Lequel choisir, comment l'installer.
 
 ### Deutsch
 
 - [Wie man prüft, ob eine Website dem Design entspricht, wenn der KI-Agent „fertig“ sagt](https://mokt.dev/de/blog/website-mit-dem-design-vergleichen.md): Geben Sie dem KI-Agenten das Design als Bild und die Seite und bitten Sie um eine Liste der Unterschiede. Eine echte Prüfung unserer Seite und was sie fand.
 - [Wie man das Design einer bestehenden Website ändert, ohne sie in Figma nachzuzeichnen](https://mokt.dev/de/blog/website-design-aendern-ohne-figma.md): Die Seite ist schon im Browser. Zeigen Sie Ihrem KI-Agenten das Element, testen Sie die Änderung direkt dort und übernehmen Sie sie in den Code. Mit Beispiel.
+- [Wie man Claude Code einen Browser gibt (und Codex, Gemini CLI und Antigravity)](https://mokt.dev/de/blog/claude-code-einen-browser-geben.md): Mit Claude in Chrome nutzt Claude Code Ihren Chrome. Um Seiten mit echtem CSS zu kopieren und mit dem Design zu vergleichen, kommt Mokt dazu. Auswahl und Installation.
 - [Wie man dem KI-Agenten genau das richtige Element zeigt, statt es zu beschreiben](https://mokt.dev/de/blog/ki-agent-das-richtige-element-zeigen.md): „Der Button da, nein, der andere“ kostet Zeit. Klicken Sie das Element im Browser an, fügen Sie zwei Zeilen in den Chat ein und sagen Sie, was anders soll.
 <!-- /blog -->

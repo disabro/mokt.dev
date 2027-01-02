@@ -16,8 +16,11 @@
   <!-- blog -->
   <url><loc>https://mokt.dev/blog/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/blog/show-an-ai-agent-the-exact-element/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://mokt.dev/blog/save-one-element-as-a-png/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://mokt.dev/blog/capture-every-state-of-a-website/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/blog/check-a-website-against-the-design/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/blog/change-a-website-without-redrawing-it-in-figma/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://mokt.dev/blog/inspect-a-hover-menu-that-disappears/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/blog/sonnet-5-6-better-at-web-design/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://mokt.dev/blog/mokt-1-1-3/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://mokt.dev/blog/score-100-for-nothing/</loc><lastmod>2026-12-21</lastmod></url>
@@ -36,20 +39,27 @@
   <url><loc>https://mokt.dev/blog/copy-a-web-page-best-model/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://mokt.dev/blog/best-ai-model-for-browser-tasks/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://mokt.dev/ru/blog/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://mokt.dev/ru/blog/kak-rassmotret-menyu-kotoroe-ischezaet/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/ru/blog/kak-pomenyat-dizayn-sayta-bez-figmy/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/ru/blog/kak-pokazat-ii-agentu-nuzhnyy-element/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://mokt.dev/ru/blog/kak-sohranit-element-stranicy-v-png/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/ru/blog/kak-proverit-chto-sayt-sovpadaet-s-maketom/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://mokt.dev/ru/blog/kak-snyat-vse-sostoyaniya-stranicy/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://mokt.dev/ru/blog/kak-dat-claude-code-brauzer/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/pt/blog/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/pt/blog/conferir-se-o-site-bate-com-o-design/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/pt/blog/mostrar-o-elemento-certo-ao-agente-de-ia/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://mokt.dev/pt/blog/dar-um-navegador-ao-claude-code/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/pt/blog/mudar-o-design-de-um-site-sem-figma/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/fr/blog/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/fr/blog/modifier-le-design-d-un-site-sans-figma/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/fr/blog/verifier-qu-un-site-correspond-a-la-maquette/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/fr/blog/montrer-un-element-precis-a-un-agent-ia/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://mokt.dev/fr/blog/donner-un-navigateur-a-claude-code/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/de/blog/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/de/blog/website-mit-dem-design-vergleichen/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/de/blog/website-design-aendern-ohne-figma/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://mokt.dev/de/blog/claude-code-einen-browser-geben/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://mokt.dev/de/blog/ki-agent-das-richtige-element-zeigen/</loc><lastmod>2027-01-02</lastmod></url>
   <!-- /blog -->
 </urlset>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как удержать меню, которое исчезает при наведении</title>
+<meta name="description" content="Заморозьте страницу, пока меню открыто. Оно останется на месте, и его можно рассмотреть, измерить или снять. Через расширение или в Chrome DevTools без него.">
+<link rel="canonical" href="https://mokt.dev/ru/blog/kak-rassmotret-menyu-kotoroe-ischezaet/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="Как удержать меню, которое исчезает при наведении">
+<meta property="og:description" content="Заморозьте страницу, пока меню открыто. Оно останется на месте, и его можно рассмотреть, измерить или снять. Через расширение или в Chrome DevTools без него.">
+<meta property="og:url" content="https://mokt.dev/ru/blog/kak-rassmotret-menyu-kotoroe-ischezaet/">
+<meta property="og:image" content="https://mokt.dev/img/cover-freeze-b-ru-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<meta property="article:tag" content="Гайды">
+<meta property="article:tag" content="Расширение Chrome">
+<meta property="article:tag" content="Дизайн">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/ru/blog/kak-rassmotret-menyu-kotoroe-ischezaet.md">
+<link rel="alternate" hreflang="en" href="https://mokt.dev/blog/inspect-a-hover-menu-that-disappears/">
+<link rel="alternate" hreflang="ru" href="https://mokt.dev/ru/blog/kak-rassmotret-menyu-kotoroe-ischezaet/">
+<link rel="alternate" hreflang="x-default" href="https://mokt.dev/blog/inspect-a-hover-menu-that-disappears/">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Как рассмотреть меню или подсказку, которая исчезает, когда уводишь мышь",
+ "description": "Заморозьте страницу, пока меню открыто. Оно останется на месте, и его можно рассмотреть, измерить или снять. Через расширение или в Chrome DevTools без него.",
+ "url": "https://mokt.dev/ru/blog/kak-rassmotret-menyu-kotoroe-ischezaet/",
+ "mainEntityOfPage": "https://mokt.dev/ru/blog/kak-rassmotret-menyu-kotoroe-ischezaet/",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "keywords": [
+  "Гайды",
+  "Расширение Chrome",
+  "Дизайн"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/img/cover-freeze-b-ru-og.jpg",
+ "inLanguage": "ru",
+ "articleSection": "Гайды",
+ "translationOfWork": {
+  "@type": "BlogPosting",
+  "url": "https://mokt.dev/blog/inspect-a-hover-menu-that-disappears/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Блог",
+   "item": "https://mokt.dev/ru/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Как рассмотреть меню или подсказку, которая исчезает, когда уводишь мышь",
+   "item": "https://mokt.dev/ru/blog/kak-rassmotret-menyu-kotoroe-ischezaet/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Как удержать открытым меню при наведении в Chrome?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Заморозьте страницу, пока меню открыто, например через Alt+Shift+Z в расширении Mokt. В DevTools включите для элемента :hover кнопкой :hov."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Как сделать скриншот подсказки?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Откройте подсказку, заморозьте страницу и снимайте. Подсказка останется на месте."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Можно ли остановить анимацию в нужный момент?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да. Заморозка останавливает CSS-анимации, анимации из скриптов и видео там, где они сейчас. Попасть рукой в точный кадр трудно, попробуйте несколько раз."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Меняет ли заморозка сайт?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Нет. Она работает только в вашей вкладке и заканчивается, когда вы её снимете или закроете вкладку."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.hero{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 32px}.posts .has-cover{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}.cover img{display:block;width:100%;height:auto;border-radius:12px}@media(max-width:640px){.posts .has-cover{grid-template-columns:minmax(0,1fr);gap:14px}}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}.langs{color:var(--soft);font-size:14px;margin:16px 0 0}@media(min-width:700px){main{position:relative}.langs{position:absolute;top:34px;right:20px;margin:0}}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}h1,h2{font-family:Georgia,"Times New Roman",serif}h1{font-size:clamp(34px,5vw,54px);line-height:1.12}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="langs"><a href="/blog/inspect-a-hover-menu-that-disappears/" hreflang="en" lang="en">English</a> · <span aria-current="true">Русский</span></p>
+<p class="crumbs"><a href="/ru/blog/">Блог</a></p>
+<h1>Как рассмотреть меню или подсказку, которая исчезает, когда уводишь мышь</h1>
+<p class="post-meta">Гайды · 2 января 2027 · <a href="/ru/blog/kak-rassmotret-menyu-kotoroe-ischezaet.md">Markdown для агентов</a></p>
+<img class="hero" src="/img/cover-freeze-b-ru.webp" width="1280" height="720" alt="Как рассмотреть меню или подсказку, которая исчезает, когда уводишь мышь">
+<p class="lead">Откройте меню, не убирайте с него мышь и нажмите <b>Alt+Shift+Z</b> (на Mac — Option+Shift+Z). Для этого нужно <a href="https://mokt.dev/extension/">расширение Mokt для Chrome</a>. Страница замрёт с открытым меню. Дальше двигайте мышь куда угодно: меню останется, пока вы не снимете заморозку.</p>
+<h2>Почему оно исчезает</h2>
+<p>Меню при наведении открыто, только пока на нём мышь. Вы тянетесь сделать скриншот или открыть инструменты разработчика, мышь уходит, и меню закрывается. Так же ведут себя подсказки, превью на карточках и сообщения, которые прячутся через три секунды.</p>
+<h2>Как это выглядит</h2>
+<p>Это демо-страница. Меню «Product» открывается при наведении. Мышь уже ушла, но меню на месте, потому что включена кнопка <b>Заморозить</b> (Freeze):</p>
+<p><a href="/img/freeze-hover-menu.webp"><img src="/img/freeze-hover-menu.webp" alt="Меню остаётся открытым, пока страница заморожена" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px"></a></p>
+<p>Пока страница заморожена:</p>
+<ul><li>наведение остаётся там, где было;</li><li>таймеры, анимации и видео стоят, а потом продолжаются с того же места;</li><li>страница не отвечает на мышь и клавиатуру, поэтому ничего не закроется случайно.</li></ul>
+<h2>Как это сделать</h2>
+<ol><li><b>Поставьте <a href="https://mokt.dev/extension/">расширение Mokt</a>.</b> Оно бесплатное, аккаунт не нужен.</li><li><b>Откройте меню или подсказку</b> на странице как обычно.</li><li><b>Нажмите Alt+Shift+Z</b>, не уводя мышь. Меню Mokt появится само, с включённой заморозкой.</li><li><b>Сделайте, что нужно.</b> Снимите PNG кнопкой <b>Снимок</b> (Screenshot) или покажите меню своему агенту кнопкой <b>Отправить ИИ</b> (Share with AI).</li><li><b>Снимите заморозку</b> теми же клавишами или закройте меню Mokt.</li></ol>
+<p>Пока страница заморожена, Chrome показывает полосу о том, что Mokt выполняет отладку браузера. Так расширение удерживает наведение. После разморозки полоса уходит.</p>
+<h2>Без расширения</h2>
+<p>Часть этого умеет Chrome DevTools:</p>
+<ul><li><b>Меню сделано на CSS <code>:hover</code>.</b> Выберите элемент в панели Elements, нажмите <b>:hov</b> и включите <b>:hover</b>.</li><li><b>Меню закрывается, когда страница теряет фокус.</b> Откройте вкладку Rendering и включите <b>Emulate a focused page</b>.</li><li><b>Меню открывает скрипт.</b> Откройте панель Sources, потом меню на странице и нажмите <b>F8</b> (на Mac <b>Cmd+\</b>), чтобы поставить страницу на паузу.</li></ul>
+<p>Это бесплатно, и этого хватает, если вы знаете, какой у вас случай. Заморозка удобна, когда разбираться не хочется.</p>
+<h2>Или попросите агента</h2>
+<p>Если у вашего ИИ-агента есть инструмент для браузера, ловить ничего не нужно:</p>
+<p class="lead">Открой эту страницу, наведи мышь на «Product» в шапке и сними меню.</p>
+<p>Для всей страницы <a href="https://mokt.dev/ru/blog/kak-snyat-vse-sostoyaniya-stranicy/">попросите сразу все состояния</a>.</p>
+<h2>FAQ</h2>
+<h3>Как удержать открытым меню при наведении в Chrome?</h3>
+<p>Заморозьте страницу, пока меню открыто, например через Alt+Shift+Z в расширении Mokt. В DevTools включите для элемента :hover кнопкой :hov.</p>
+<h3>Как сделать скриншот подсказки?</h3>
+<p>Откройте подсказку, заморозьте страницу и снимайте. Подсказка останется на месте.</p>
+<h3>Можно ли остановить анимацию в нужный момент?</h3>
+<p>Да. Заморозка останавливает CSS-анимации, анимации из скриптов и видео там, где они сейчас. Попасть рукой в точный кадр трудно, попробуйте несколько раз.</p>
+<h3>Меняет ли заморозка сайт?</h3>
+<p>Нет. Она работает только в вашей вкладке и заканчивается, когда вы её снимете или закроете вкладку.</p>
+<h2>Источник</h2>
+<p>На картинке наша демо-страница с расширением Mokt 1.0.4, снято 2 января 2027 года. Mokt — наш собственный инструмент.</p>
+</main>
+<footer lang="en"><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>

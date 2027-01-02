@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to inspect a hover menu that disappears</title>
+<meta name="description" content="Freeze the page while the menu is open. It stays put, and you can look at it, measure it or take a picture. With a browser extension, and in Chrome DevTools without one.">
+<link rel="canonical" href="https://mokt.dev/blog/inspect-a-hover-menu-that-disappears/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="How to inspect a hover menu that disappears">
+<meta property="og:description" content="Freeze the page while the menu is open. It stays put, and you can look at it, measure it or take a picture. With a browser extension, and in Chrome DevTools without one.">
+<meta property="og:url" content="https://mokt.dev/blog/inspect-a-hover-menu-that-disappears/">
+<meta property="og:image" content="https://mokt.dev/img/cover-freeze-b-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<meta property="article:tag" content="Guides">
+<meta property="article:tag" content="Chrome extension">
+<meta property="article:tag" content="Design">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/blog/inspect-a-hover-menu-that-disappears.md">
+<link rel="alternate" hreflang="en" href="https://mokt.dev/blog/inspect-a-hover-menu-that-disappears/">
+<link rel="alternate" hreflang="ru" href="https://mokt.dev/ru/blog/kak-rassmotret-menyu-kotoroe-ischezaet/">
+<link rel="alternate" hreflang="x-default" href="https://mokt.dev/blog/inspect-a-hover-menu-that-disappears/">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "How to inspect a hover menu or tooltip that disappears when you move the mouse",
+ "description": "Freeze the page while the menu is open. It stays put, and you can look at it, measure it or take a picture. With a browser extension, and in Chrome DevTools without one.",
+ "url": "https://mokt.dev/blog/inspect-a-hover-menu-that-disappears/",
+ "mainEntityOfPage": "https://mokt.dev/blog/inspect-a-hover-menu-that-disappears/",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "keywords": [
+  "Guides",
+  "Chrome extension",
+  "Design"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/img/cover-freeze-b-og.jpg",
+ "inLanguage": "en",
+ "articleSection": "Guides"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "How to inspect a hover menu or tooltip that disappears when you move the mouse",
+   "item": "https://mokt.dev/blog/inspect-a-hover-menu-that-disappears/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I keep a hover menu open in Chrome?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Freeze the page while the menu is open, for example with Alt+Shift+Z in the Mokt extension. In DevTools, turn on :hover for the element with the :hov button."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I take a screenshot of a tooltip?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open the tooltip, freeze the page, then take the screenshot. The tooltip stays in place."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I freeze an animation at the right moment?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Freeze stops CSS and script animations and videos where they are. It's hard to hit an exact frame by hand, so try a few times."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does freezing change the site?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It happens only in your tab and ends when you unfreeze or close it."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.hero{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 32px}.posts .has-cover{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}.cover img{display:block;width:100%;height:auto;border-radius:12px}@media(max-width:640px){.posts .has-cover{grid-template-columns:minmax(0,1fr);gap:14px}}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}.langs{color:var(--soft);font-size:14px;margin:16px 0 0}@media(min-width:700px){main{position:relative}.langs{position:absolute;top:34px;right:20px;margin:0}}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="langs"><span aria-current="true">English</span> · <a href="/ru/blog/kak-rassmotret-menyu-kotoroe-ischezaet/" hreflang="ru" lang="ru">Русский</a></p>
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<h1>How to inspect a hover menu or tooltip that disappears when you move the mouse</h1>
+<p class="post-meta">Guides · 2 January 2027 · <a href="/blog/inspect-a-hover-menu-that-disappears.md">Markdown for agents</a></p>
+<img class="hero" src="/img/cover-freeze-b.webp" width="1280" height="720" alt="How to inspect a hover menu or tooltip that disappears when you move the mouse">
+<p class="lead">Open the menu, keep the mouse on it and press <b>Alt+Shift+Z</b> (Option+Shift+Z on a Mac) with the <a href="https://mokt.dev/extension/">Mokt extension for Chrome</a>. The page freezes with the menu open. Move the mouse wherever you like: the menu stays until you unfreeze it.</p>
+<h2>Why it disappears</h2>
+<p>A hover menu lives only while the mouse is over it. You move to take a screenshot or to open the developer tools, the mouse leaves, and the menu closes. Tooltips, previews on cards and messages that hide after three seconds behave the same way.</p>
+<h2>What it looks like</h2>
+<p>This is a demo page. The "Product" menu opens on hover. The mouse has already left it, but the menu is still there, because <b>Freeze</b> is on:</p>
+<p><a href="/img/freeze-hover-menu.webp"><img src="/img/freeze-hover-menu.webp" alt="A hover menu stays open while the page is frozen" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px"></a></p>
+<p>While the page is frozen:</p>
+<ul><li>the hover stays where it was;</li><li>timers, animations and videos stop, and continue from the same place later;</li><li>the page doesn't react to the mouse or keyboard, so nothing closes by accident.</li></ul>
+<h2>How to do it</h2>
+<ol><li><b>Install the <a href="https://mokt.dev/extension/">Mokt extension</a>.</b> It's free and needs no account.</li><li><b>Open the menu or tooltip</b> on the page as usual.</li><li><b>Press Alt+Shift+Z</b> without moving the mouse away. The Mokt menu appears by itself, with Freeze switched on.</li><li><b>Do what you need.</b> Take a PNG with <b>Screenshot</b>, or point your AI agent at the menu with <b>Share with AI</b>.</li><li><b>Unfreeze</b> with the same keys, or close the Mokt menu.</li></ol>
+<p>While the page is frozen, Chrome shows a bar saying that Mokt is debugging the browser. This is how the extension holds the hover. The bar goes away after you unfreeze.</p>
+<h2>Without an extension</h2>
+<p>Chrome DevTools can do part of this:</p>
+<ul><li><b>The menu is made with CSS <code>:hover</code>.</b> Select the element in the Elements panel, click <b>:hov</b> and turn on <b>:hover</b>.</li><li><b>The menu closes when the page loses focus.</b> Open the Rendering tab and turn on <b>Emulate a focused page</b>.</li><li><b>The menu is opened by a script.</b> Open the Sources panel, then open the menu and press <b>F8</b> (<b>Cmd+\</b> on a Mac) to pause the page.</li></ul>
+<p>This costs nothing and is enough if you know which case you have. Freeze is handy when you don't want to find out.</p>
+<h2>Ask your agent instead</h2>
+<p>If your AI agent has a browser tool, you may not need to catch anything:</p>
+<p class="lead">Open this page, hover "Product" in the header and take a picture of the menu.</p>
+<p>For a whole page, <a href="https://mokt.dev/blog/capture-every-state-of-a-website/">ask for all the states at once</a>.</p>
+<h2>FAQ</h2>
+<h3>How do I keep a hover menu open in Chrome?</h3>
+<p>Freeze the page while the menu is open, for example with Alt+Shift+Z in the Mokt extension. In DevTools, turn on :hover for the element with the :hov button.</p>
+<h3>How do I take a screenshot of a tooltip?</h3>
+<p>Open the tooltip, freeze the page, then take the screenshot. The tooltip stays in place.</p>
+<h3>Can I freeze an animation at the right moment?</h3>
+<p>Yes. Freeze stops CSS and script animations and videos where they are. It's hard to hit an exact frame by hand, so try a few times.</p>
+<h3>Does freezing change the site?</h3>
+<p>No. It happens only in your tab and ends when you unfreeze or close it.</p>
+<h2>Source</h2>
+<p>The picture shows our own demo page with the Mokt extension 1.0.4, taken on 2 January 2027. Mokt is our own tool.</p>
+</main>
+<footer><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie man Claude Code einen Browser gibt</title>
+<meta name="description" content="Mit Claude in Chrome nutzt Claude Code Ihren Chrome. Um Seiten mit echtem CSS zu kopieren und mit dem Design zu vergleichen, kommt Mokt dazu. Auswahl und Installation.">
+<link rel="canonical" href="https://mokt.dev/de/blog/claude-code-einen-browser-geben/">
+<link rel="alternate" type="application/rss+xml" title="Mokt blog" href="https://mokt.dev/blog/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mokt">
+<meta property="og:title" content="Wie man Claude Code einen Browser gibt">
+<meta property="og:description" content="Mit Claude in Chrome nutzt Claude Code Ihren Chrome. Um Seiten mit echtem CSS zu kopieren und mit dem Design zu vergleichen, kommt Mokt dazu. Auswahl und Installation.">
+<meta property="og:url" content="https://mokt.dev/de/blog/claude-code-einen-browser-geben/">
+<meta property="og:image" content="https://mokt.dev/img/cover-browser-a-de-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="Browser">
+<meta property="article:tag" content="MCP">
+<meta property="article:tag" content="Anleitungen">
+<link rel="alternate" type="text/markdown" href="https://mokt.dev/de/blog/claude-code-einen-browser-geben.md">
+<link rel="alternate" hreflang="en" href="https://mokt.dev/blog/give-claude-code-a-browser/">
+<link rel="alternate" hreflang="ru" href="https://mokt.dev/ru/blog/kak-dat-claude-code-brauzer/">
+<link rel="alternate" hreflang="pt-BR" href="https://mokt.dev/pt/blog/dar-um-navegador-ao-claude-code/">
+<link rel="alternate" hreflang="fr" href="https://mokt.dev/fr/blog/donner-un-navigateur-a-claude-code/">
+<link rel="alternate" hreflang="de" href="https://mokt.dev/de/blog/claude-code-einen-browser-geben/">
+<link rel="alternate" hreflang="x-default" href="https://mokt.dev/blog/give-claude-code-a-browser/">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Wie man Claude Code einen Browser gibt (und Codex, Gemini CLI und Antigravity)",
+ "description": "Mit Claude in Chrome nutzt Claude Code Ihren Chrome. Um Seiten mit echtem CSS zu kopieren und mit dem Design zu vergleichen, kommt Mokt dazu. Auswahl und Installation.",
+ "url": "https://mokt.dev/de/blog/claude-code-einen-browser-geben/",
+ "mainEntityOfPage": "https://mokt.dev/de/blog/claude-code-einen-browser-geben/",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "keywords": [
+  "Claude Code",
+  "Browser",
+  "MCP",
+  "Anleitungen"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Denis Zhelonkin",
+  "url": "https://www.linkedin.com/in/disabro"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Mokt",
+  "url": "https://mokt.dev",
+  "logo": "https://mokt.dev/icon-512.png"
+ },
+ "image": "https://mokt.dev/img/cover-browser-a-de-og.jpg",
+ "inLanguage": "de",
+ "articleSection": "Anleitungen",
+ "translationOfWork": {
+  "@type": "BlogPosting",
+  "url": "https://mokt.dev/blog/give-claude-code-a-browser/"
+ }
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Mokt",
+   "item": "https://mokt.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://mokt.dev/de/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Wie man Claude Code einen Browser gibt (und Codex, Gemini CLI und Antigravity)",
+   "item": "https://mokt.dev/de/blog/claude-code-einen-browser-geben/"
+  }
+ ]
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Kann Claude Code im Web surfen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Es kann eine Seite als Text lesen und mit der Erweiterung Claude in Chrome in Ihrem Chrome klicken und tippen. Mokt ergänzt die Design-Seite: Kopien mit echtem CSS, Blöcke als Dateien und den Vergleich mit dem Original."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kann Claude Code auf einer Website arbeiten, auf der ich angemeldet bin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja, auf zwei Wegen. Claude in Chrome nutzt die Anmeldungen Ihres Browsers, und Mokt auch, sobald die Mokt-Erweiterung verbunden ist. Ohne die Erweiterung nutzt Mokt einen eigenen Chrome ohne Anmeldung."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie lasse ich Claude Code einen Screenshot einer Website machen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Installieren Sie das Mokt-Plugin und schreiben Sie: „Mach ein Bild von <Adresse> bei 1440 px“. Mokt öffnet die Seite im eigenen Chrome-Fenster und liefert ein PNG."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Braucht Mokt Chrome?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Mokt nutzt Google Chrome auf Ihrem Computer und braucht Node.js 22 oder neuer. Es läuft unter macOS, Windows und Linux."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Geht das auch in Codex und Gemini CLI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Dasselbe Plugin lässt sich in Claude Code, Codex, Gemini CLI und Antigravity installieren; für jedes steht auf mokt.dev eine eigene Zeile."
+   }
+  }
+ ]
+}</script>
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/svg+xml" href="/mokt-face.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--soft:light-dark(#5e5d59,#b0aea5);--line:light-dark(rgba(20,20,19,.12),rgba(240,238,230,.12));--clay:light-dark(#b6532f,#e8957a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.top{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}.top img{height:28px}
+h1{font:400 clamp(40px,6vw,64px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:40px 0 8px}
+h2{font:400 28px/1.2 Newsreader,Georgia,serif;margin:40px 0 8px}
+p,li{color:var(--ink)}.meta{color:var(--soft);font-size:15px}a{color:var(--clay)}
+ul{padding-left:22px}li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:inherit}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px}h3{font:600 18px/1.3 "Hanken Grotesk",sans-serif;margin:28px 0 6px}.lead{font-size:19px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}li pre{margin:8px 0 4px}.crumbs{color:var(--soft);font-size:14px;margin:32px 0 0}.crumbs a{color:inherit}.post-meta{color:var(--soft);font-size:15px;margin:0 0 24px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}.posts{list-style:none;padding:0;margin:32px 0 0}.posts li{padding:20px 0;border-top:1px solid var(--line);margin:0}.posts a{color:var(--ink);text-decoration:none}.posts h2{margin:0 0 6px;font-size:26px}.posts h2 a:hover{text-decoration:underline}.hero{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 32px}.posts .has-cover{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}.cover img{display:block;width:100%;height:auto;border-radius:12px}@media(max-width:640px){.posts .has-cover{grid-template-columns:minmax(0,1fr);gap:14px}}.posts p{margin:0;color:var(--soft)}.empty{color:var(--soft)}.langs{color:var(--soft);font-size:14px;margin:16px 0 0}@media(min-width:700px){main{position:relative}.langs{position:absolute;top:34px;right:20px;margin:0}}
+
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="/"><img src="/mokt-face.svg?v=4" alt="">Mokt</a>
+<p class="langs"><a href="/blog/give-claude-code-a-browser/" hreflang="en" lang="en">English</a> · <a href="/ru/blog/kak-dat-claude-code-brauzer/" hreflang="ru" lang="ru">Русский</a> · <a href="/pt/blog/dar-um-navegador-ao-claude-code/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="/fr/blog/donner-un-navigateur-a-claude-code/" hreflang="fr" lang="fr">Français</a> · <span aria-current="true">Deutsch</span></p>
+<p class="crumbs"><a href="/de/blog/">Blog</a></p>
+<h1>Wie man Claude Code einen Browser gibt (und Codex, Gemini CLI und Antigravity)</h1>
+<p class="post-meta">Anleitungen · 2. Januar 2027 · <a href="/de/blog/claude-code-einen-browser-geben.md">Markdown für Agenten</a></p>
+<img class="hero" src="/img/cover-browser-a-de.webp" width="1280" height="720" alt="Wie man Claude Code einen Browser gibt (und Codex, Gemini CLI und Antigravity)">
+<p class="lead">Es gibt zwei Wege, und sie sind für verschiedene Aufgaben da. Über die Erweiterung Claude in Chrome von Anthropic verbindet sich Claude Code mit Ihrem Chrome: gut, um eine Web-App zu testen, Formulare auszufüllen und die Konsole zu lesen. Für Design-Arbeit, etwa eine Seite mit echtem CSS kopieren, einen Block als Datei holen oder das Ergebnis mit dem Original vergleichen, kommt Mokt dazu. Mokt läuft auch in Codex, Gemini CLI und Antigravity, und zwar auf Ihrem Computer, ohne Konto und ohne Cloud.</p>
+<h2>Was Sie davon brauchen</h2>
+<div class="scroll"><table><thead><tr><th>Sie möchten</th><th>Nehmen Sie</th></tr></thead><tbody><tr><td>Ihre App durchklicken, Formulare ausfüllen, Fehler in der Konsole lesen</td><td>Claude in Chrome: starten Sie mit <code>claude --chrome</code> (<a href="https://code.claude.com/docs/en/chrome">Dokumentation</a>, auf Englisch)</td></tr><tr><td>Eine Seite oder einen Block mit echtem CSS, Schriften und Bildern speichern</td><td>Mokt</td></tr><tr><td>Sehen, was sich zwischen Ihrer Seite und dem Design noch unterscheidet</td><td>Mokt</td></tr><tr><td>Die Komponente finden, die es in Ihrem Code schon gibt</td><td>Mokt</td></tr><tr><td>Dasselbe Werkzeug in Codex, Gemini CLI oder Antigravity nutzen</td><td>Mokt</td></tr></tbody></table></div>
+<p>Sie können beide haben. Der Rest dieser Seite handelt von Mokt.</p>
+<h2>Mit einer Bitte installieren</h2>
+<p>Fügen Sie das in Claude Code ein:</p>
+<pre><code>Install the Mokt plugin from its GitHub repository disabro/mokt: run `claude plugin marketplace add disabro/mokt` and `claude plugin install mokt@mokt`. Then tell me in one sentence what Mokt lets me do, and to restart Claude Code and say “Set up Mokt”: it checks everything and shows me a first result.</code></pre>
+<p>Starten Sie Claude Code neu und schreiben Sie „Set up Mokt“. Es prüft, ob Node.js 22 oder neuer und Google Chrome installiert sind, und macht ein erstes Bild. Dasselbe Plugin läuft in Codex, Gemini CLI und Antigravity; die Texte für die Installation stehen auf <a href="https://mokt.dev/#install">mokt.dev</a>.</p>
+<h2>Was Claude Code mit Mokt kann</h2>
+<ul><li><b>Eine Seite sehen.</b> <code>shot</code> macht ein Bild der ganzen Seite, eines Blocks oder des Fensters, in jeder Breite: 375 px fürs Handy, 1440 px für den Desktop.</li><li><b>Eine Seite sparsam verstehen.</b> <code>outline</code> liefert eine Übersicht der Seite in 1.000 bis 3.000 Tokens: Aufbau, wiederholte Elemente, was sich wodurch öffnet. Das liest der Agent statt Megabytes an HTML.</li><li><b>Klicken, mit der Maus darüberfahren und tippen.</b> <code>act</code> führt die Schritte aus und meldet, was sich geändert hat: ein geöffnetes Menü, eine andere Beschriftung, eine neue Adresse.</li><li><b>Versteckte Zustände finden.</b> <code>probe</code> fährt über alles, was auf die Maus reagiert, und listet Tooltips, Pop-ups und versteckte Buttons auf.</li><li><b>Eine Seite oder einen Block kopieren.</b> <code>page</code> speichert die ganze Seite als HTML-Datei, <code>extract</code> liefert einen Block nur mit dem CSS, das er benutzt.</li><li><b>Die eigene Arbeit prüfen.</b> <code>compare</code> misst die Website und Ihre lokale Version und listet die Unterschiede auf.</li></ul>
+<h2>Worum Sie bitten können</h2>
+<ul><li>„Mach Bilder von meiner Website bei 375 und 1440 px.“</li><li>„Öffne das Menü auf dieser Seite und zeig mir, was darin ist.“</li><li>„Was ändert sich an dieser Karte, wenn die Maus darüber ist?“</li><li>„Kopiere diesen Preisbereich in mein Projekt.“</li><li>„Stimmt meine lokale Version mit der Website überein?“</li></ul>
+<h2>Ist das sicher</h2>
+<p>Normalerweise arbeitet Mokt in einem eigenen Chrome-Fenster mit eigenem Profil und rührt Ihre Tabs und Anmeldungen nicht an. Soll der Agent dort arbeiten, wo Sie schon angemeldet sind, installieren Sie die <a href="https://mokt.dev/extension/">Mokt-Erweiterung</a> und verbinden Sie sie mit einem Schlüssel. Ohne das bleibt Ihr Chrome außer Reichweite. Mokt hat keinen Server und sendet nichts; die Ergebnisse liegen in <code>~/Downloads/mokt</code>. Es fragt nicht nach Passwörtern und umgeht weder Bezahlschranken noch Bot-Schutz.</p>
+<h2>FAQ</h2>
+<h3>Kann Claude Code im Web surfen?</h3>
+<p>Ja. Es kann eine Seite als Text lesen und mit der Erweiterung Claude in Chrome in Ihrem Chrome klicken und tippen. Mokt ergänzt die Design-Seite: Kopien mit echtem CSS, Blöcke als Dateien und den Vergleich mit dem Original.</p>
+<h3>Kann Claude Code auf einer Website arbeiten, auf der ich angemeldet bin?</h3>
+<p>Ja, auf zwei Wegen. Claude in Chrome nutzt die Anmeldungen Ihres Browsers, und Mokt auch, sobald die Mokt-Erweiterung verbunden ist. Ohne die Erweiterung nutzt Mokt einen eigenen Chrome ohne Anmeldung.</p>
+<h3>Wie lasse ich Claude Code einen Screenshot einer Website machen?</h3>
+<p>Installieren Sie das Mokt-Plugin und schreiben Sie: „Mach ein Bild von &lt;Adresse&gt; bei 1440 px“. Mokt öffnet die Seite im eigenen Chrome-Fenster und liefert ein PNG.</p>
+<h3>Braucht Mokt Chrome?</h3>
+<p>Ja. Mokt nutzt Google Chrome auf Ihrem Computer und braucht Node.js 22 oder neuer. Es läuft unter macOS, Windows und Linux.</p>
+<h3>Geht das auch in Codex und Gemini CLI?</h3>
+<p>Ja. Dasselbe Plugin lässt sich in Claude Code, Codex, Gemini CLI und Antigravity installieren; für jedes steht auf mokt.dev eine eigene Zeile.</p>
+<h2>Quelle</h2>
+<p>Namen und Verhalten der Werkzeuge stammen aus der <a href="https://mokt.dev/docs/">Mokt-Dokumentation</a> (auf Englisch). Claude in Chrome ist nach der <a href="https://code.claude.com/docs/en/chrome">Claude-Code-Dokumentation</a> beschrieben, gelesen am 21. Dezember 2026. Mokt ist unser eigenes Werkzeug.</p>
+</main>
+<footer lang="en"><span>© 2026 IE Denis Zhelonkin</span><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/docs/">Docs</a><a href="/benchmark/">Benchmark</a><a href="/ai/">For AI agents</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="/recolor/">Recolor Anything</a><a href="https://github.com/disabro/mokt">GitHub</a></footer>
+</body>
+</html>
