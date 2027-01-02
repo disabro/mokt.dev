@@ -6,7 +6,7 @@ Wenn es die Seite schon gibt, müssen Sie sie für eine Änderung nicht nachzeic
 
 ## Warum eine Seite nachzeichnen, die es schon gibt
 
-Der übliche Weg, eine Karte auf einer laufenden Website zu ändern, ist lang. Man baut die Karte in einem Design-Tool nach oder sucht eine alte Datei, die nicht mehr zur Website passt. Man ändert sie dort. Dann überträgt jemand alles von Hand zurück in den Code und prüft, ob nichts verloren ging.
+Der übliche Weg, eine Karte auf einer bestehenden Website zu ändern, ist lang. Man baut die Karte in einem Design-Tool nach oder sucht eine alte Datei, die nicht mehr zur Website passt. Man ändert sie dort. Dann überträgt jemand alles von Hand zurück in den Code und prüft, ob nichts verloren ging.
 
 Im Browser ist schon alles da, woraus die Karte besteht: die echte Schrift, der echte Text, die echte Breite auf dem Handy. Für eine kleine Änderung ist die Seite selbst ein besserer Ausgangspunkt als eine Kopie.
 

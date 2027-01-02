@@ -44,7 +44,7 @@ Die Bitte für Schritt 3:
 
 Ein Bild zeigt eine Breite und einen Zustand. Es sagt nichts über Hover, offene Menüs, Fehlermeldungen oder andere Bildschirmgrößen. Prüfen Sie das getrennt: Lassen Sie den Agenten jeden Zustand öffnen und ein Bild davon machen.
 
-Auch Größen und Farben werden aus den Pixeln des Bildes gemessen. Ist das Original eine laufende Seite, vergleichen Sie die beiden Seiten direkt. Dann liest der Agent die genaue Schrift, Größe und Farbe auf beiden.
+Auch Größen und Farben werden aus den Pixeln des Bildes gemessen. Ist das Original selbst eine Website, vergleichen Sie die beiden Seiten direkt. Dann liest der Agent die genaue Schrift, Größe und Farbe auf beiden.
 
 ## FAQ
 
